@@ -1030,7 +1030,7 @@ body{position:relative;isolation:isolate}
         <select id="selContrato">
           <option value="todos">Todos</option>
           <option value="rj">VIBRA - Rio de Janeiro</option>
-          <option value="esc">Escolar - Silva Jardim</option>
+          <option value="esc">SILVA JARDIM</option>
           <option value="escm">Escolar - Macaé</option>
           <option value="tec">Tecnip – Porto do Açu</option>
           <option value="mid">Mid – Porto do Açu</option>
@@ -1233,7 +1233,7 @@ let DATA_REF = new Date(2026, 10, 25); // 25/11/2026, inclusive
 
 const CONTRATO_LABEL = {
   rj:  'VIBRA - Rio de Janeiro',
-  esc: 'Escolar - Silva Jardim',
+  esc: 'SILVA JARDIM',
   escm: 'Escolar - Macaé',
   tec: 'Tecnip – Porto do Açu',
   mid: 'Mid – Porto do Açu',
@@ -1905,7 +1905,7 @@ function rotuloContratoCadastro(valor) {
   if(!chave)return '';
   const aliases={
     'ESCOLAR (BASE)':'ESCOLAR MACAÉ','ESCOLAR MACAE':'ESCOLAR MACAÉ',
-    'CONTRATO SILVA JARDIM':'ESCOLAR - SILVA JARDIM',
+    'CONTRATO SILVA JARDIM':'SILVA JARDIM',
     'PREFEITURA MUNICIPAL DE CONCEICAO DE MACABU':'PMCM',
     'CONTRATO ARARUAMA':'ARARUAMA',
     'PREFEITURA MUNICIPAL QUISSAMA':'PM QUISSAMA','PREFEITURA MUNICIPAL DE QUISSAMA':'PM QUISSAMA',
@@ -1927,7 +1927,7 @@ function idContratoCadastro(valor) {
   const chave=normalizarContratoCadastro(rotulo);
   if(!chave)return null;
   if(chave.includes('CONTRATO CONCEICAO DE MACABU')&&chave.includes('VENDA'))return null;
-  const aliases={'VIBRA':'rj','ESCOLAR MACAE':'escm','ESCOLAR - SILVA JARDIM':'esc','PMCM':'cad_pmcm','ARARUAMA':'cad_araruama','PM QUISSAMA':'cad_pm_quissama','PMM':'cad_pmm','PMCA':'cad_pmca','PMMAR':'cad_pmmar','TECHNIP - PORTO DO ACU':'tec','TECHNIP - MACAE':'cad_technip_macae','PREFEITURA DE MACAE - PMM - SAUDE':'cad_pmm_saude','SPOOLBASE – PORTO DO ACU':'spb','MID – PORTO DO ACU':'mid','CRC – PORTO DO ACU':'crc','RIP – PORTO DO ACU':'rip'};
+  const aliases={'VIBRA':'rj','ESCOLAR MACAE':'escm','SILVA JARDIM':'esc','PMCM':'cad_pmcm','ARARUAMA':'cad_araruama','PM QUISSAMA':'cad_pm_quissama','PMM':'cad_pmm','PMCA':'cad_pmca','PMMAR':'cad_pmmar','TECHNIP - PORTO DO ACU':'tec','TECHNIP - MACAE':'cad_technip_macae','PREFEITURA DE MACAE - PMM - SAUDE':'cad_pmm_saude','SPOOLBASE – PORTO DO ACU':'spb','MID – PORTO DO ACU':'mid','CRC – PORTO DO ACU':'crc','RIP – PORTO DO ACU':'rip'};
   if(aliases[chave])return aliases[chave];
   return 'cad_'+chave.toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_+|_+$/g,'');
 }
@@ -1963,7 +1963,7 @@ function aplicarModeloAnoCadastroNoVeiculo(veiculo){
 
 function aplicarCadastroPlanilhaFrota() {
   CONTRATO_LABEL.escm='ESCOLAR MACAÉ';
-  CONTRATO_LABEL.esc='ESCOLAR - SILVA JARDIM';
+  CONTRATO_LABEL.esc='SILVA JARDIM';
   CONTRATO_LABEL.tec='TECHNIP - PORTO DO AÇU';
   CADASTRO_CONTRATO_POR_PREFIXO.clear();
   const porPrefixo=new Map();
