@@ -3667,7 +3667,8 @@ function referenciaKmLModeloAttAba(modelo){
    usam 9 km/L; todos os demais usam 3 km/L, independentemente do modelo. */
 function expectativaKmLPorPrefixoAttAba(prefixo){
   const p=String(prefixo??'').trim();
-  return p.startsWith('500')||p.startsWith('600')?9:3;
+  const serie=Number(p.slice(0,3));
+  return /^\d{3}/.test(p)&&serie>=500&&serie<=699?9:3;
 }
 /* Aplica a régua a todos os veículos já carregados, sem alterar cadastro ou contrato. */
 for(const v of [...FROTA,...FROTA_ORIGINAL]){
