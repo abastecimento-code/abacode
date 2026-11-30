@@ -3663,12 +3663,16 @@ function referenciaKmLModeloAttAba(modelo){
   const referencias=[...new Set(FROTA.filter(v=>v.exp!=null&&normalizarModeloKmLAttAba(v.modelo)===chave).map(v=>Number(v.exp)).filter(Number.isFinite))];
   return referencias.length===1?referencias[0]:null;
 }
-/* Atualiza também as referências dos veículos já carregados, mantendo os
-   dados operacionais e os contratos intactos. */
+/* Régua de expectativa definida pelo usuário: prefixos iniciados em 500 ou 600
+   usam 9 km/L; todos os demais usam 3 km/L, independentemente do modelo. */
+function expectativaKmLPorPrefixoAttAba(prefixo){
+  const p=String(prefixo??'').trim();
+  return p.startsWith('500')||p.startsWith('600')?9:3;
+}
+/* Aplica a régua a todos os veículos já carregados, sem alterar cadastro ou contrato. */
 for(const v of [...FROTA,...FROTA_ORIGINAL]){
   aplicarModeloAnoCadastroNoVeiculo(v);
-  const expectativa=referenciaKmLModeloAttAba(v.modeloCadastro||v.modelo);
-  if(expectativa!==null)v.exp=expectativa;
+  v.exp=expectativaKmLPorPrefixoAttAba(v.p);
 }
 function garantirVeiculoSemContratoAttAba(prefixo){
   const p=String(prefixo).replace(/^0+/,'')||'0';
@@ -3678,11 +3682,11 @@ function garantirVeiculoSemContratoAttAba(prefixo){
   const atualizarExistente=v=>{
     const indice=FROTA.indexOf(v);
     aplicarModeloAnoCadastroNoVeiculo(v);
-    if(v.exp==null)v.exp=referenciaKmLModeloAttAba(v.modeloCadastro||v.modelo);
+    v.exp=expectativaKmLPorPrefixoAttAba(v.p);
     const original=FROTA_ORIGINAL[indice];
     if(original){
       aplicarModeloAnoCadastroNoVeiculo(original);
-      if(original.exp==null)original.exp=referenciaKmLModeloAttAba(original.modeloCadastro||original.modelo);
+      original.exp=expectativaKmLPorPrefixoAttAba(original.p);
       original.contrato=v.contrato;
       original.cadastroSomente=!!v.cadastroSomente;
     }
@@ -3705,7 +3709,7 @@ function garantirVeiculoSemContratoAttAba(prefixo){
   const contrato=correspondentes.length>1?'Sem contrato':(CADASTRO_CONTRATO_POR_PREFIXO.get(p)||'Sem contrato');
   const veiculo={p,modelo:'Veículo sem cadastro',modeloCadastro:'Veículo sem cadastro',ano:'—',contrato,euro:'—',km:null,litros:null,custo:null,exp:null,abast:0,cadastroSomente:false};
   aplicarModeloAnoCadastroNoVeiculo(veiculo);
-  if(veiculo.exp==null)veiculo.exp=referenciaKmLModeloAttAba(veiculo.modeloCadastro||veiculo.modelo);
+  veiculo.exp=expectativaKmLPorPrefixoAttAba(veiculo.p);
   FROTA.push(veiculo);
   FROTA_ORIGINAL.push({...veiculo});
   CONTRATO_POR_PREFIXO[p]=veiculo.contrato;
