@@ -911,6 +911,9 @@ body.aba-auth-required .page{visibility:hidden;pointer-events:none}
 .aba-treatment-event span{display:block;margin-top:3px;font-size:9px;color:#9ca3af;white-space:pre-wrap}
 @media(max-width:640px){.aba-treatment-grid{grid-template-columns:1fr}.aba-treatment-field.full{grid-column:auto}.aba-treatment-panel{padding:13px}}
 
+
+/* CONFRONTO GLOBUS × RASTREADOR × EXPECTATIVA */
+.aba-compare{grid-column:1/-1;margin:4px 0 8px;padding:15px;border:1px solid rgba(239,68,68,.25);border-radius:12px;background:linear-gradient(145deg,#18191e,#0f1014)}.aba-compare-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}.aba-compare-title{font-size:12px;font-weight:800;color:#fff}.aba-compare-sub{font-size:9px;color:#9ca3af;margin-top:3px}.aba-compare-month{display:flex;align-items:center;gap:7px;font-size:9px;color:#a1a1aa;font-weight:800}.aba-compare-month select,.aba-compare-field input,.aba-compare-field select,.aba-compare-field textarea{background:#101217;color:#f4f4f5;border:1px solid #3a3d46;border-radius:7px;padding:8px;font:10px var(--f-ui)}.aba-compare-sources,.aba-compare-deltas,.aba-compare-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.aba-compare-source{min-width:0;padding:11px;border:1px solid #34363e;border-radius:9px;background:rgba(255,255,255,.025)}.aba-compare-source h4{font-size:9px;letter-spacing:.8px;color:#b8bbc4;margin-bottom:7px}.aba-compare-source.globus{border-top:2px solid #5b8def}.aba-compare-source.tracker{border-top:2px solid #20a99a}.aba-compare-source.expect{border-top:2px solid #d94b5b}.aba-compare-value{font:700 19px var(--f-num);color:#fff}.aba-compare-caption{font-size:9px;color:#8f929c;margin-top:4px}.aba-compare-deltas{margin-top:9px}.aba-compare-delta{padding:9px 10px;border-radius:8px;background:#202229}.aba-compare-delta span{display:block;font-size:8px;color:#a1a1aa;text-transform:uppercase}.aba-compare-delta b{display:block;margin-top:4px;font:700 13px var(--f-num);color:#f4f4f5}.aba-compare-controls{margin-top:11px}.aba-compare-field{display:flex;flex-direction:column;gap:5px;min-width:0}.aba-compare-field label{font-size:8px;color:#a1a1aa;font-weight:800;text-transform:uppercase}.aba-compare-field input,.aba-compare-field select,.aba-compare-field textarea{width:100%;min-width:0}.aba-compare-field textarea{min-height:48px;resize:vertical}.aba-compare-warning{margin-top:10px;padding:9px 11px;border-radius:8px;background:rgba(217,45,63,.09);border:1px solid rgba(217,45,63,.22);color:#f0b5bc;font-size:9px;line-height:1.5}.aba-compare-reliability{display:inline-flex;padding:3px 7px;border-radius:999px;background:rgba(255,255,255,.08);font-size:8px;font-weight:800;color:#d1d5db}@media(max-width:680px){.aba-compare-sources,.aba-compare-deltas,.aba-compare-controls{grid-template-columns:1fr}.aba-compare-month{width:100%;justify-content:space-between}}
 </style>
 </head>
 <body>
@@ -4755,6 +4758,41 @@ Object.defineProperty(window, 'DIVERGENCIAS_FROTA', { get: () => DIVERGENCIAS_FR
     return data;
   }
 
+
+  let trackerCadastroCache=null;
+  const trackerDataCache=Object.create(null);
+  async function getTrackerMonthData(prefix){
+    const key=String(prefix);
+    if(!trackerCadastroCache){const r=await fetch('dados/rastreador-cadastro.json',{cache:'no-cache'});if(!r.ok)throw new Error('Cadastro do rastreador indisponível.');trackerCadastroCache=await r.json();}
+    if(trackerDataCache[key])return trackerDataCache[key];
+    const v=(trackerCadastroCache.contracts||[]).flatMap(c=>c.vehicles||[]).find(x=>String(x.prefix)===key);
+    if(!v||v.status!=='integrated'||!v.data_file)return null;
+    const r=await fetch(v.data_file,{cache:'no-cache'});if(!r.ok)throw new Error('Relatório do rastreador indisponível.');
+    trackerDataCache[key]=await r.json();return trackerDataCache[key];
+  }
+  function monthBounds(key){if(!/^\\d{4}-\\d{2}$/.test(key||''))return null;const [y,m]=key.split('-').map(Number);return {start:new Date(y,m-1,1),end:new Date(y,m,0),days:new Date(y,m,0).getDate()};}
+  function comparisonSnapshot(prefix,key,data,row){
+    const bounds=monthBounds(key),exp=Number(prefix)>=500&&Number(prefix)<=699?9:3;
+    if(!bounds)return {bounds:null,expectedKmL:exp};
+    const fills=fillsNoPeriodo(String(prefix),bounds.start,bounds.end),globus=fills.length?agregarPeriodo(fills):null;
+    const tm=data?.months?.find(m=>m.key===key)||null,days=(data?.days||[]).filter(d=>d.date?.startsWith(key));
+    const imported=tm?Number(tm.total_km):null,override=row?.comparison_month===key+'-01'&&row?.tracker_km_override!=null?Number(row.tracker_km_override):null;
+    const tracker=override!=null?override:imported;
+    return {bounds,globus,trackerMonth:tm,trackerKmImported:imported,trackerKm:tracker,trackerRecords:tm?.records??null,trackerDaysWithEvents:data?days.length:null,expectedKmL:exp,expectedLiters:tracker!=null?tracker/exp:null,kmDivergence:tracker!=null&&globus?.km!=null?tracker-globus.km:null,litersDivergence:tracker!=null&&globus?.litros!=null?globus.litros-tracker/exp:null};
+  }
+  function fmtCompare(v,s=''){return v==null||!Number.isFinite(Number(v))?'—':Number(v).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})+s;}
+  function updateComparisonPreview(panel,prefix,data,row){
+    const key=panel.querySelector('#abaComparisonMonth')?.value||'',x=comparisonSnapshot(prefix,key,data,row),manual=panel.querySelector('#abaTrackerKmOverride')?.value.trim();
+    if(manual!==''){x.trackerKm=Number(manual);x.expectedLiters=x.trackerKm/x.expectedKmL;x.kmDivergence=x.globus?.km!=null?x.trackerKm-x.globus.km:null;x.litersDivergence=x.globus?.litros!=null?x.globus.litros-x.expectedLiters:null;}
+    const set=(id,v)=>{const e=panel.querySelector('#'+id);if(e)e.textContent=v;};
+    set('abaCmpGlobusKm',fmtCompare(x.globus?.km,' km'));set('abaCmpGlobusLiters',fmtCompare(x.globus?.litros,' L'));set('abaCmpGlobusKmL',fmtCompare(x.globus?.kmL,' km/L'));
+    set('abaCmpTrackerKm',fmtCompare(x.trackerKm,' km'));set('abaCmpTrackerDays',x.trackerDaysWithEvents==null?'Sem base mensal':x.trackerDaysWithEvents+' dia(s) com eventos · '+(x.trackerRecords??0)+' registros');
+    set('abaCmpExpected',fmtCompare(x.expectedLiters,' L'));set('abaCmpDeltaKm',fmtCompare(x.kmDivergence,' km'));set('abaCmpDeltaLiters',fmtCompare(x.litersDivergence,' L'));set('abaCmpPeriod',x.bounds?x.bounds.days+' dias no calendário':'Selecione um mês');
+    const rel=panel.querySelector('#abaTrackerReliability')?.value||'nao_avaliada',missing=Number(panel.querySelector('#abaTrackerMissingDays')?.value||0);
+    set('abaCmpReliability',({nao_avaliada:'Não avaliada',consistente:'Cobertura consistente',parcial:'Cobertura parcial',insuficiente:'Cobertura insuficiente'})[rel]);
+    const warn=panel.querySelector('#abaCmpWarning');if(warn){const a=[];if(x.trackerKm==null)a.push('Não há quilometragem do rastreador disponível neste mês.');if(rel==='nao_avaliada')a.push('A cobertura não foi validada; não trate a quilometragem como total definitivo.');if(rel==='parcial'||rel==='insuficiente')a.push('A distância deve ser tratada como mínimo observado, não como rodagem total comprovada.');if(missing)a.push(missing+' dia(s) sinalizados sem relatório.');a.push('Dia sem evento pode significar ausência de deslocamento ou falha de comunicação; não é automaticamente 0 km.');warn.textContent=a.join(' ');}
+  }
+
   function statusLabel(status) {
     return ({pendente:'Pendente',em_andamento:'Em andamento',aguardando:'Aguardando',concluida:'Concluída',suspensa:'Suspensa'})[status] || status || 'Pendente';
   }
@@ -4773,11 +4811,37 @@ Object.defineProperty(window, 'DIVERGENCIAS_FROTA', { get: () => DIVERGENCIAS_FR
       const row = Array.isArray(rows) && rows.length ? rows[0] : null;
       const vehicle = typeof FROTA !== 'undefined' ? FROTA.find(v => String(v.p) === String(prefix)) : null;
       const contract = vehicle ? ((typeof CONTRATO_LABEL !== 'undefined' && CONTRATO_LABEL[vehicle.contrato]) || vehicle.contrato || '—') : '—';
+      let trackerData=null;try{trackerData=await getTrackerMonthData(prefix);}catch(e){console.warn('Base do rastreador indisponível',e);}
+      const globusMonths=agruparPorMes(fillsAteReferencia(String(prefix))).map(m=>m.key),trackerMonths=(trackerData?.months||[]).map(m=>m.key);
+      const monthOptions=[...new Set([...globusMonths,...trackerMonths])].sort(),savedMonth=row?.comparison_month?String(row.comparison_month).slice(0,7):'';
+      const selectedMonth=savedMonth&&monthOptions.includes(savedMonth)?savedMonth:(monthOptions[monthOptions.length-1]||'');
+      const monthSelectHtml=monthOptions.map(m=>'<option value="'+m+'" '+(m===selectedMonth?'selected':'')+'>'+m.slice(5,7)+'/'+m.slice(0,4)+'</option>').join('');
+      const comparison=comparisonSnapshot(prefix,selectedMonth,trackerData,row),importedKm=comparison.trackerKmImported==null?'':String(comparison.trackerKmImported);
+      const overrideValue=row?.comparison_month===selectedMonth+'-01'&&row?.tracker_km_override!=null?String(row.tracker_km_override):'';
+      const reliabilityHtml=[['nao_avaliada','Não avaliada'],['consistente','Cobertura consistente'],['parcial','Cobertura parcial'],['insuficiente','Cobertura insuficiente']].map(([v,l])=>'<option value="'+v+'" '+((row?.tracker_reliability||'nao_avaliada')===v?'selected':'')+'>'+l+'</option>').join('');
+
       panel.innerHTML = `
         <div class="aba-treatment-head"><div><h3>Tratativa e plano de ação</h3><p>Prefixo ${safe(prefix)} · ${safe(contract)} · registro sincronizado no banco</p></div><span class="aba-treatment-state">${safe(statusLabel(row?.status || 'pendente'))}</span></div>
         <form id="abaTreatmentForm">
           <div class="aba-treatment-grid">
             <div class="aba-treatment-field full"><label for="abaReport">Relatório / diagnóstico</label><textarea id="abaReport" placeholder="Descreva o sinal identificado, evidências e contexto operacional…">${safe(row?.report || '')}</textarea></div>
+            <section class="aba-compare">
+              <div class="aba-compare-top"><div><div class="aba-compare-title">CONFRONTO OPERACIONAL · GLOBUS × RASTREADOR</div><div class="aba-compare-sub">Fontes independentes no mesmo mês · cálculos automáticos</div></div><label class="aba-compare-month">MÊS <select id="abaComparisonMonth">${monthSelectHtml}</select></label></div>
+              <div class="aba-compare-sources">
+                <div class="aba-compare-source globus"><h4>GLOBUS · ABASTECIMENTOS</h4><div class="aba-compare-value" id="abaCmpGlobusKm">${fmtCompare(comparison.globus?.km,' km')}</div><div class="aba-compare-caption">KM atribuídos aos abastecimentos do mês</div><div class="aba-compare-value" style="font-size:15px;margin-top:8px" id="abaCmpGlobusLiters">${fmtCompare(comparison.globus?.litros,' L')}</div><div class="aba-compare-caption">Litros · KM/L: <b id="abaCmpGlobusKmL">${fmtCompare(comparison.globus?.kmL,' km/L')}</b></div></div>
+                <div class="aba-compare-source tracker"><h4>RASTREADOR · MOVIMENTAÇÃO</h4><div class="aba-compare-value" id="abaCmpTrackerKm">${fmtCompare(comparison.trackerKm,' km')}</div><div class="aba-compare-caption" id="abaCmpTrackerDays">${comparison.trackerDaysWithEvents==null?'Sem base mensal':comparison.trackerDaysWithEvents+' dia(s) com eventos · '+(comparison.trackerRecords??0)+' registros'}</div><div class="aba-compare-caption">Arquivo: ${importedKm!==''?fmtCompare(Number(importedKm),' km'):'não disponível'}</div></div>
+                <div class="aba-compare-source expect"><h4>EXPECTATIVA · PARÂMETRO</h4><div class="aba-compare-value">${comparison.expectedKmL} km/L</div><div class="aba-compare-caption">Regra aplicada ao prefixo ${safe(prefix)}</div><div class="aba-compare-value" style="font-size:15px;margin-top:8px" id="abaCmpExpected">${fmtCompare(comparison.expectedLiters,' L')}</div><div class="aba-compare-caption">Litros esperados pela KM do rastreador</div></div>
+              </div>
+              <div class="aba-compare-deltas"><div class="aba-compare-delta"><span>Diferença de KM · Rastreador − Globus</span><b id="abaCmpDeltaKm">${fmtCompare(comparison.kmDivergence,' km')}</b></div><div class="aba-compare-delta"><span>Diferença de litros · Globus − esperado</span><b id="abaCmpDeltaLiters">${fmtCompare(comparison.litersDivergence,' L')}</b></div><div class="aba-compare-delta"><span>Referência temporal</span><b id="abaCmpPeriod">${comparison.bounds?comparison.bounds.days+' dias no calendário':'Selecione um mês'}</b></div></div>
+              <div class="aba-compare-controls">
+                <div class="aba-compare-field"><label for="abaTrackerKmOverride">KM do rastreador · ajuste manual</label><input id="abaTrackerKmOverride" type="number" min="0" step="0.1" value="${safe(overrideValue)}" placeholder="${importedKm!==''?'Automático: '+importedKm+' km':'Informe KM se houver relatório'}"></div>
+                <div class="aba-compare-field"><label for="abaTrackerReliability">Confiabilidade do relatório</label><select id="abaTrackerReliability">${reliabilityHtml}</select></div>
+                <div class="aba-compare-field"><label for="abaTrackerMissingDays">Dias sinalizados sem relatório</label><input id="abaTrackerMissingDays" type="number" min="0" step="1" value="${Number(row?.tracker_missing_days||0)}"></div>
+                <div class="aba-compare-field" style="grid-column:1/-1"><label for="abaTrackerNotes">Observações sobre cobertura / falhas</label><textarea id="abaTrackerNotes" placeholder="Falhas conhecidas, períodos sem comunicação ou ressalvas…">${safe(row?.tracker_notes||'')}</textarea></div>
+              </div>
+              <div class="aba-compare-warning" id="abaCmpWarning">A quilometragem reportada não deve ser tratada como total definitivo enquanto a cobertura não for validada.</div>
+              <div class="aba-compare-sub" style="margin-top:8px">Confiabilidade: <span class="aba-compare-reliability" id="abaCmpReliability">Não avaliada</span> · Dados ausentes permanecem como “—”.</div>
+            </section>
             <div class="aba-treatment-field full"><label for="abaActionPlan">Plano de ação</label><textarea id="abaActionPlan" placeholder="Ações necessárias, verificações e providências…">${safe(row?.action_plan || '')}</textarea></div>
             <div class="aba-treatment-field"><label for="abaTreatmentStatus">Situação</label><select id="abaTreatmentStatus">
               ${[['pendente','Pendente'],['em_andamento','Em andamento'],['aguardando','Aguardando'],['concluida','Concluída'],['suspensa','Suspensa']].map(([v,l])=>'<option value="'+v+'" '+((row?.status||'pendente')===v?'selected':'')+'>'+l+'</option>').join('')}
@@ -4792,6 +4856,9 @@ Object.defineProperty(window, 'DIVERGENCIAS_FROTA', { get: () => DIVERGENCIAS_FR
         <div class="aba-treatment-history"><h4>HISTÓRICO DE ACOMPANHAMENTO</h4><div id="abaTreatmentHistory"><span class="aba-treatment-feedback">Carregando histórico…</span></div></div>`;
       const form = panel.querySelector('#abaTreatmentForm');
       const progress = panel.querySelector('#abaProgress');
+      ['abaComparisonMonth','abaTrackerKmOverride','abaTrackerReliability','abaTrackerMissingDays'].forEach(id=>{const el=panel.querySelector('#'+id);el?.addEventListener('input',()=>updateComparisonPreview(panel,prefix,trackerData,row));el?.addEventListener('change',()=>updateComparisonPreview(panel,prefix,trackerData,row));});
+      updateComparisonPreview(panel,prefix,trackerData,row);
+
       progress.addEventListener('input', () => panel.querySelector('#abaProgressValue').textContent = progress.value + '%');
       form.addEventListener('submit', async event => {
         event.preventDefault();
@@ -4809,7 +4876,12 @@ Object.defineProperty(window, 'DIVERGENCIAS_FROTA', { get: () => DIVERGENCIAS_FR
           responsible:panel.querySelector('#abaResponsible').value.trim(),
           next_review:panel.querySelector('#abaNextReview').value || null,
           result:panel.querySelector('#abaResult').value.trim(),
-          updated_by:currentUserId
+          updated_by:currentUserId,
+          comparison_month:panel.querySelector('#abaComparisonMonth').value ? panel.querySelector('#abaComparisonMonth').value+'-01' : null,
+          tracker_km_override:panel.querySelector('#abaTrackerKmOverride').value.trim()==='' ? null : Number(panel.querySelector('#abaTrackerKmOverride').value),
+          tracker_missing_days:Number(panel.querySelector('#abaTrackerMissingDays').value||0),
+          tracker_reliability:panel.querySelector('#abaTrackerReliability').value,
+          tracker_notes:panel.querySelector('#abaTrackerNotes').value.trim()
         };
         try {
           if (row?.id) {
