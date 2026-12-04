@@ -3267,8 +3267,6 @@ function renderDrill() {
     sub.textContent = 'Lançamentos registrados em ' + state.drillDiaKey;
     body.innerHTML = renderNivel5(state.drillPrefixo, state.drillDiaKey);
   }
-}
-
   if (state.drillPrefixo && window.abaRenderTreatmentPanel) window.abaRenderTreatmentPanel(state.drillPrefixo, body);
 }
 
@@ -4773,8 +4771,8 @@ Object.defineProperty(window, 'DIVERGENCIAS_FROTA', { get: () => DIVERGENCIAS_FR
     try {
       const rows = await dbRequest('vehicle_treatments?select=*&vehicle_prefix=eq.' + encodeURIComponent(String(prefix)) + '&limit=1');
       const row = Array.isArray(rows) && rows.length ? rows[0] : null;
-      const vehicle = Array.isArray(window.FROTA) ? window.FROTA.find(v => String(v.p) === String(prefix)) : null;
-      const contract = vehicle ? (window.CONTRATO_LABEL?.[vehicle.contrato] || vehicle.contrato || '—') : '—';
+      const vehicle = typeof FROTA !== 'undefined' ? FROTA.find(v => String(v.p) === String(prefix)) : null;
+      const contract = vehicle ? ((typeof CONTRATO_LABEL !== 'undefined' && CONTRATO_LABEL[vehicle.contrato]) || vehicle.contrato || '—') : '—';
       panel.innerHTML = `
         <div class="aba-treatment-head"><div><h3>Tratativa e plano de ação</h3><p>Prefixo ${safe(prefix)} · ${safe(contract)} · registro sincronizado no banco</p></div><span class="aba-treatment-state">${safe(statusLabel(row?.status || 'pendente'))}</span></div>
         <form id="abaTreatmentForm">
