@@ -4856,7 +4856,17 @@ Object.defineProperty(window, 'DIVERGENCIAS_FROTA', { get: () => DIVERGENCIAS_FR
         <div class="aba-treatment-history"><h4>HISTÓRICO DE ACOMPANHAMENTO</h4><div id="abaTreatmentHistory"><span class="aba-treatment-feedback">Carregando histórico…</span></div></div>`;
       const form = panel.querySelector('#abaTreatmentForm');
       const progress = panel.querySelector('#abaProgress');
-      ['abaComparisonMonth','abaTrackerKmOverride','abaTrackerReliability','abaTrackerMissingDays'].forEach(id=>{const el=panel.querySelector('#'+id);el?.addEventListener('input',()=>updateComparisonPreview(panel,prefix,trackerData,row));el?.addEventListener('change',()=>updateComparisonPreview(panel,prefix,trackerData,row));});
+      const monthControl=panel.querySelector('#abaComparisonMonth');
+      monthControl?.addEventListener('change',()=>{
+        panel.querySelector('#abaTrackerKmOverride').value='';
+        if(monthControl.value!==String(row?.comparison_month||'').slice(0,7)){
+          panel.querySelector('#abaTrackerMissingDays').value='0';
+          panel.querySelector('#abaTrackerReliability').value='nao_avaliada';
+          panel.querySelector('#abaTrackerNotes').value='';
+        }
+        updateComparisonPreview(panel,prefix,trackerData,row);
+      });
+      ['abaTrackerKmOverride','abaTrackerReliability','abaTrackerMissingDays'].forEach(id=>{const el=panel.querySelector('#'+id);el?.addEventListener('input',()=>updateComparisonPreview(panel,prefix,trackerData,row));el?.addEventListener('change',()=>updateComparisonPreview(panel,prefix,trackerData,row));});
       updateComparisonPreview(panel,prefix,trackerData,row);
 
       progress.addEventListener('input', () => panel.querySelector('#abaProgressValue').textContent = progress.value + '%');
