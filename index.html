@@ -4770,7 +4770,7 @@ Object.defineProperty(window, 'DIVERGENCIAS_FROTA', { get: () => DIVERGENCIAS_FR
     const r=await fetch(v.data_file,{cache:'no-cache'});if(!r.ok)throw new Error('Relatório do rastreador indisponível.');
     trackerDataCache[key]=await r.json();return trackerDataCache[key];
   }
-  function monthBounds(key){if(!/^\\d{4}-\\d{2}$/.test(key||''))return null;const [y,m]=key.split('-').map(Number);return {start:new Date(y,m-1,1),end:new Date(y,m,0),days:new Date(y,m,0).getDate()};}
+  function monthBounds(key){if(!/^\d{4}-\d{2}$/.test(key||''))return null;const [y,m]=key.split('-').map(Number);return {start:new Date(y,m-1,1),end:new Date(y,m,0),days:new Date(y,m,0).getDate()};}
   function comparisonSnapshot(prefix,key,data,row){
     const bounds=monthBounds(key),exp=Number(prefix)>=500&&Number(prefix)<=699?9:3;
     if(!bounds)return {bounds:null,expectedKmL:exp};
@@ -4812,7 +4812,7 @@ Object.defineProperty(window, 'DIVERGENCIAS_FROTA', { get: () => DIVERGENCIAS_FR
       const vehicle = typeof FROTA !== 'undefined' ? FROTA.find(v => String(v.p) === String(prefix)) : null;
       const contract = vehicle ? ((typeof CONTRATO_LABEL !== 'undefined' && CONTRATO_LABEL[vehicle.contrato]) || vehicle.contrato || '—') : '—';
       let trackerData=null;try{trackerData=await getTrackerMonthData(prefix);}catch(e){console.warn('Base do rastreador indisponível',e);}
-      const globusMonths=agruparPorMes(fillsAteReferencia(String(prefix))).map(m=>m.key),trackerMonths=(trackerData?.months||[]).map(m=>m.key);
+      const globusMonths=[...new Set(Object.keys(FILLS).flatMap(p=>agruparPorMes(fillsAteReferencia(p)).map(m=>m.key)))],trackerMonths=(trackerData?.months||[]).map(m=>m.key);
       const monthOptions=[...new Set([...globusMonths,...trackerMonths])].sort(),savedMonth=row?.comparison_month?String(row.comparison_month).slice(0,7):'';
       const selectedMonth=savedMonth&&monthOptions.includes(savedMonth)?savedMonth:(monthOptions[monthOptions.length-1]||'');
       const monthSelectHtml=monthOptions.map(m=>'<option value="'+m+'" '+(m===selectedMonth?'selected':'')+'>'+m.slice(5,7)+'/'+m.slice(0,4)+'</option>').join('');
