@@ -3963,9 +3963,18 @@ function numeroGlobus(txt) {
   return Number.isFinite(n) ? n : null;
 }
 
+function metadadosEmissaoGlobus(texto) {
+  const m=String(texto||'').match(/Emissao:\s*(\d{2})\/(\d{2})\/(\d{4})[\s\S]{0,100}?(\d{2}):(\d{2}):(\d{2})/i);
+  if(!m)return {fonteEmissao:null,prioridadeFonte:null};
+  const [,dd,mm,yyyy,hh,mi,ss]=m;
+  const prioridadeFonte=Date.parse(yyyy+'-'+mm+'-'+dd+'T'+hh+':'+mi+':'+ss+'-03:00');
+  return {fonteEmissao:dd+'/'+mm+'/'+yyyy+' '+hh+':'+mi+':'+ss,prioridadeFonte:Number.isFinite(prioridadeFonte)?prioridadeFonte:null};
+}
+
 function parsearRelatorioGerencialGlobus(linhas, texto) {
   const faixa = texto.match(/Periodo\s*:\s*(\d{2}\/\d{2}\/\d{4})\s+ate\s+(\d{2}\/\d{2}\/\d{4})/i);
   if (!faixa) throw new Error('Não consegui identificar o período do relatório gerencial do Globus.');
+  const metadadosEmissao=metadadosEmissaoGlobus(texto);
   const parseCompleta = s => { const [d,m,y] = s.split('/').map(Number); const dt = new Date(y,m-1,d); return dt.getFullYear()===y && dt.getMonth()===m-1 && dt.getDate()===d ? dt : null; };
   const inicio=parseCompleta(faixa[1]), fim=parseCompleta(faixa[2]);
   if (!inicio || !fim || inicio>fim) throw new Error('O intervalo de datas do relatório é inválido.');
@@ -3987,7 +3996,7 @@ function parsearRelatorioGerencialGlobus(linhas, texto) {
     if(hodometroInicial==null||hodometroFinal==null||kmAcumulado==null) camposInvalidos.push('hodômetro');
     if(idealKmL==null||kmPorLitro==null||perdaPct==null) camposInvalidos.push('médias');
     if(camposInvalidos.length) erros.push({linha:idx+1,prefixo,data:dataCompleta,campos:camposInvalidos,bruto}); if(!dataObj) return;
-    registros.push({prefixo,dataCompleta,data:dataCompleta.slice(0,5),ano:dataObj.getFullYear(),hora:'',origem,litros,precoL,valorTotal,cupom,fornecedorCodigo,fornecedor:fornecedorCodigo?fornecedorCodigo+' - '+fornecedorNome:'',motorista:'',produtos:{combustivel:litros,motor:null,graxa:null,hidraulico:null,diferencial:null,cambio:null,freio:null,outros:null},hodometroInicial,hodometroFinal,km,kmAcumulado,idealKmL,kmPorLitro,kmPorLitroCalculado:litros>0&&km!=null?km/litros:null,perdaPct,tipoLinha:litros>0?'ABASTECIMENTO':'SEM_COMBUSTIVEL',divergenciaHodometro:hodometroInicial!=null&&hodometroFinal!=null&&km!=null&&Math.abs((hodometroFinal-hodometroInicial)-km)>0.01,divergenciaKmL:litros>0&&km!=null&&kmPorLitro!=null&&Math.abs(kmPorLitro-km/litros)>0.002,linha:idx+1,bruto,camposInvalidos});
+    registros.push({prefixo,dataCompleta,data:dataCompleta.slice(0,5),ano:dataObj.getFullYear(),hora:'',origem,litros,precoL,valorTotal,cupom,fornecedorCodigo,fornecedor:fornecedorCodigo?fornecedorCodigo+' - '+fornecedorNome:'',motorista:'',produtos:{combustivel:litros,motor:null,graxa:null,hidraulico:null,diferencial:null,cambio:null,freio:null,outros:null},hodometroInicial,hodometroFinal,km,kmAcumulado,idealKmL,kmPorLitro,kmPorLitroCalculado:litros>0&&km!=null?km/litros:null,perdaPct,tipoLinha:litros>0?'ABASTECIMENTO':'SEM_COMBUSTIVEL',divergenciaHodometro:hodometroInicial!=null&&hodometroFinal!=null&&km!=null&&Math.abs((hodometroFinal-hodometroInicial)-km)>0.01,divergenciaKmL:litros>0&&km!=null&&kmPorLitro!=null&&Math.abs(kmPorLitro-km/litros)>0.002,linha:idx+1,bruto,camposInvalidos,fonteEmissao:metadadosEmissao.fonteEmissao,prioridadeFonte:metadadosEmissao.prioridadeFonte});
   });
   const eventos=registros.filter(x=>x.tipoLinha==='ABASTECIMENTO'); if(!eventos.length) throw new Error('Não encontrei linhas de abastecimento neste relatório gerencial.');
   if(registros.some(e=>{const d=parseCompleta(e.dataCompleta);return d<inicio||d>fim;})) throw new Error('Há linhas fora do período declarado no relatório.');
@@ -4011,6 +4020,7 @@ function parsearRelatorioGlobus(texto) {
 
   const faixa = texto.match(/Datas:\s*(\d{2}\/\d{2}\/\d{4})\s+\d{2}:\d{2}\s+a\s+(\d{2}\/\d{2}\/\d{4})\s+\d{2}:\d{2}/);
   if (!faixa) throw new Error('Não consegui identificar o período declarado no cabeçalho do relatório.');
+  const metadadosEmissao=metadadosEmissaoGlobus(texto);
   const parseDataCompleta = s => {
     const [d, m, y] = s.split('/').map(Number);
     const dt = new Date(y, m - 1, d);
@@ -4092,6 +4102,7 @@ function parsearRelatorioGlobus(texto) {
       kmPorLitroCalculado: temCombustivel && km != null ? km / produtos.combustivel : null,
       divergenciaKmL: temCombustivel && km != null && kmPorLitro != null && Math.abs(kmPorLitro - (km / produtos.combustivel)) > 0.002,
       linha: i + 1, bruto: linha, camposInvalidos,
+      fonteEmissao:metadadosEmissao.fonteEmissao,prioridadeFonte:metadadosEmissao.prioridadeFonte,
     };
     linhasGlobus.push(evento);
   }
