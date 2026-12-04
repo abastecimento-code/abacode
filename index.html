@@ -4816,7 +4816,7 @@ Object.defineProperty(window, 'DIVERGENCIAS_FROTA', { get: () => DIVERGENCIAS_FR
     const imported=tm&&tm.total_km!=null&&Number.isFinite(Number(tm.total_km))?Number(tm.total_km):null;
     const tracker=imported,trackerStatus=tm?.coverage_status||(tm?'reported':'not_reported');
     const comparable=trackerStatus==='reported'||trackerStatus==='complete';
-    const trackerDaysWithEvents=tm?.days_with_events??(days.length?days.length:null);
+    const trackerDaysWithEvents=tm?.days_with_events===null?null:(tm?.days_with_events??(days.length?days.length:null));
     return {bounds,globus,trackerMonth:tm,trackerKmImported:imported,trackerKm:tracker,trackerRecords:tm?.records??null,trackerDaysWithEvents,trackerStatus,expectedKmL:exp,expectedLiters:tracker!=null&&comparable?tracker/exp:null,kmDivergence:comparable&&tracker!=null&&globus?.km!=null?tracker-globus.km:null,litersDivergence:comparable&&tracker!=null&&globus?.litros!=null?globus.litros-tracker/exp:null};
   }
   function fmtCompare(v,s=''){return v==null||!Number.isFinite(Number(v))?'—':Number(v).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})+s;}
