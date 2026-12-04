@@ -871,10 +871,66 @@ body{position:relative;isolation:isolate}
 .attaba-metrica span{font-size:10px;color:var(--tx2);text-transform:uppercase;letter-spacing:.5px}
 .attaba-sucesso{border-left:4px solid var(--green)!important;background:#f2fbf6!important}
 .attaba-alerta{border-left:4px solid var(--amber)!important;background:#fffaf0!important}
+
+/* ===== ABA CODE · AUTENTICAÇÃO E TRATATIVAS ===== */
+body.aba-auth-required .page{visibility:hidden;pointer-events:none}
+#abaAuthGate{position:fixed;inset:0;z-index:5000;display:flex;align-items:center;justify-content:center;padding:22px;background:rgba(5,7,11,.94);backdrop-filter:blur(14px)}
+#abaAuthGate[hidden]{display:none}
+.aba-auth-card{width:min(430px,100%);padding:28px;border:1px solid rgba(255,255,255,.14);border-radius:18px;background:linear-gradient(145deg,#17191e,#090a0d);box-shadow:0 28px 90px rgba(0,0,0,.55);color:#f4f4f5}
+.aba-auth-kicker{font:700 10px var(--f-num);letter-spacing:2px;color:#ef3348;text-transform:uppercase}
+.aba-auth-card h2{font-size:22px;margin:9px 0 5px;color:#fff}
+.aba-auth-card p{font-size:12px;color:#a1a1aa;margin-bottom:20px}
+.aba-auth-card label{display:block;margin:12px 0 6px;font-size:10px;font-weight:800;letter-spacing:1px;color:#c4c4cc;text-transform:uppercase}
+.aba-auth-card input{width:100%;height:43px;padding:10px 12px;border:1px solid #393b43;border-radius:9px;background:#0e1014;color:#fff;font:13px var(--f-ui);outline:none}
+.aba-auth-card input:focus{border-color:#e52c42;box-shadow:0 0 0 3px rgba(229,44,66,.16)}
+.aba-auth-card button{width:100%;height:43px;margin-top:18px;border:0;border-radius:9px;background:#c91f35;color:#fff;font:800 12px var(--f-ui);letter-spacing:.6px;cursor:pointer}
+.aba-auth-card button:disabled{opacity:.55;cursor:wait}
+#abaAuthMessage{min-height:18px;margin-top:12px;color:#fca5a5;font-size:11px;white-space:pre-wrap}
+#abaLogout{position:fixed;right:18px;top:18px;z-index:1200;padding:8px 12px;border:1px solid rgba(255,255,255,.2);border-radius:8px;background:rgba(12,14,18,.85);color:#eee;font:700 10px var(--f-ui);cursor:pointer}
+#abaLogout[hidden]{display:none}
+.aba-treatment-panel{margin:18px 0 4px;padding:18px;border:1px solid rgba(148,163,184,.24);border-radius:14px;background:linear-gradient(145deg,rgba(22,24,30,.96),rgba(12,14,18,.96));color:#e5e7eb;box-shadow:0 16px 40px rgba(0,0,0,.22)}
+.aba-treatment-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.aba-treatment-head h3{font-size:15px;color:#fff}
+.aba-treatment-head p{font-size:10px;color:#9ca3af;margin-top:3px}
+.aba-treatment-state{padding:4px 9px;border-radius:999px;background:rgba(239,51,72,.14);color:#fda4af;font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.7px}
+.aba-treatment-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.aba-treatment-field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.aba-treatment-field.full{grid-column:1/-1}
+.aba-treatment-field label{font-size:9px;font-weight:800;letter-spacing:.8px;color:#a1a1aa;text-transform:uppercase}
+.aba-treatment-field input,.aba-treatment-field select,.aba-treatment-field textarea{width:100%;min-width:0;border:1px solid #393d46;border-radius:8px;background:#101217;color:#f4f4f5;padding:9px 10px;font:11px var(--f-ui);outline:none}
+.aba-treatment-field textarea{min-height:76px;resize:vertical}
+.aba-treatment-field input:focus,.aba-treatment-field select:focus,.aba-treatment-field textarea:focus{border-color:#d92d3f}
+.aba-treatment-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:13px}
+.aba-treatment-save{border:0;border-radius:8px;padding:10px 15px;background:#c91f35;color:#fff;font:800 10px var(--f-ui);cursor:pointer}
+.aba-treatment-save:disabled{opacity:.5;cursor:wait}
+.aba-treatment-feedback{font-size:10px;color:#a1a1aa}
+.aba-treatment-history{margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.1)}
+.aba-treatment-history h4{font-size:11px;color:#fff;margin-bottom:9px}
+.aba-treatment-event{padding:9px 11px;margin-top:7px;border-left:2px solid #c91f35;border-radius:6px;background:rgba(255,255,255,.035)}
+.aba-treatment-event b{display:block;font-size:10px;color:#f3f4f6}
+.aba-treatment-event span{display:block;margin-top:3px;font-size:9px;color:#9ca3af;white-space:pre-wrap}
+@media(max-width:640px){.aba-treatment-grid{grid-template-columns:1fr}.aba-treatment-field.full{grid-column:auto}.aba-treatment-panel{padding:13px}}
+
 </style>
 </head>
 <body>
 <canvas id="silk-canvas" aria-hidden="true"></canvas>
+
+<div id="abaAuthGate" role="dialog" aria-modal="true" aria-labelledby="abaAuthTitle">
+  <form class="aba-auth-card" id="abaAuthForm">
+    <div class="aba-auth-kicker">ABA CODE · ACESSO RESTRITO</div>
+    <h2 id="abaAuthTitle">Painel administrativo</h2>
+    <p>Entre com seu ID administrativo para acessar as tratativas e o histórico dos veículos.</p>
+    <label for="abaLoginId">ID</label>
+    <input id="abaLoginId" name="id" autocomplete="username" value="abaadm" required maxlength="32">
+    <label for="abaLoginPassword">Senha</label>
+    <input id="abaLoginPassword" name="password" type="password" autocomplete="current-password" required minlength="12" maxlength="128">
+    <button id="abaLoginButton" type="submit">ENTRAR NO PAINEL</button>
+    <div id="abaAuthMessage" role="status" aria-live="polite"></div>
+  </form>
+</div>
+<button id="abaLogout" type="button" hidden>Sair da conta</button>
+
 <div id="bloqueioDados" hidden role="alert" style="max-width:900px;margin:48px auto;padding:24px 28px;background:#fff2dc;border:1px solid #ffcf80;border-left:5px solid #b86b00;border-radius:12px;color:#342b20;font:14px/1.55 system-ui,sans-serif;white-space:pre-wrap;"></div>
 <div class="page">
   <aside class="sidebar">
@@ -3213,6 +3269,9 @@ function renderDrill() {
   }
 }
 
+  if (state.drillPrefixo && window.abaRenderTreatmentPanel) window.abaRenderTreatmentPanel(state.drillPrefixo, body);
+}
+
 function alternarEvolucaoVerso(event) {
   if (event) event.stopPropagation();
   const stage=document.getElementById('veiculosStage');
@@ -3243,6 +3302,7 @@ function renderEvolucaoVerso() {
   alvo.innerHTML=(state.drillNivel>1?'<div class="evolucao-face-head"><div><strong>'+titulo+'</strong><span>'+subtitulo+'</span></div><button type="button" class="flip-trigger flip-voltar" onclick="drillVoltar()" aria-label="Voltar um nível na evolução">← <span>Voltar</span></button></div>':'')+conteudo;
   alvo.querySelector('#selContratoDrill')?.addEventListener('change',e=>{state.drillContrato=e.target.value;renderEvolucaoVerso();});
   alvo.querySelector('#selMesAnalise')?.addEventListener('change',e=>{state.drillMesKey=e.target.value;renderEvolucaoVerso();});
+  if (state.drillPrefixo && window.abaRenderTreatmentPanel) window.abaRenderTreatmentPanel(state.drillPrefixo, alvo);
 }
 function abrirModalInvestigacao() {
   const m=document.getElementById('modalInvestigacao');
@@ -4596,6 +4656,254 @@ Object.defineProperty(window, 'DIVERGENCIAS_FROTA', { get: () => DIVERGENCIAS_FR
   window.addEventListener('pagehide', pausarOndas);
   window.addEventListener('pageshow', iniciarOndas);
   iniciarOndas();
+})();
+</script>
+
+
+<script>
+/* ABA TREATMENT DASHBOARD v1 — auth e tratativas no painel individual */
+(() => {
+  'use strict';
+  const PROJECT_URL = 'https://cdrbydpucseesypjubwa.supabase.co';
+  const PUBLIC_KEY = 'sb_publishable_Z_KY1U3syviKOYei2BeoXw_VFEOYZxT';
+  const AUTH_URL = PROJECT_URL + '/functions/v1/aba-auth';
+  const SESSION_KEY = 'aba_code_admin_session_v1';
+  let session = null;
+  let currentUserId = null;
+
+  const $ = id => document.getElementById(id);
+  const safe = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const requestHeaders = () => ({
+    'apikey': PUBLIC_KEY,
+    'Authorization': 'Bearer ' + (session?.access_token || PUBLIC_KEY),
+    'Content-Type': 'application/json'
+  });
+
+  async function authRequest(action, payload) {
+    const response = await fetch(AUTH_URL, {
+      method: 'POST',
+      headers: {'apikey': PUBLIC_KEY, 'Content-Type':'application/json'},
+      body: JSON.stringify({action, ...payload})
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok || !result.success) throw new Error(result.error || 'Não foi possível autenticar.');
+    return result;
+  }
+
+  async function refreshSession(refreshToken) {
+    const response = await fetch(PROJECT_URL + '/auth/v1/token?grant_type=refresh_token', {
+      method:'POST',
+      headers:{'apikey':PUBLIC_KEY,'Content-Type':'application/json'},
+      body:JSON.stringify({refresh_token:refreshToken})
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok || !data.access_token) throw new Error('Sessão expirada. Entre novamente.');
+    return {
+      access_token:data.access_token,
+      refresh_token:data.refresh_token,
+      expires_at:Date.now() + (Number(data.expires_in || 3600) * 1000),
+      user_id:data.user?.id || currentUserId
+    };
+  }
+
+  function saveSession(next) {
+    session = next;
+    currentUserId = next.user_id || currentUserId;
+    sessionStorage.setItem(SESSION_KEY, JSON.stringify(next));
+    document.body.classList.remove('aba-auth-required');
+    $('abaAuthGate').hidden = true;
+    $('abaLogout').hidden = false;
+  }
+
+  function clearSession() {
+    session = null;
+    currentUserId = null;
+    sessionStorage.removeItem(SESSION_KEY);
+    $('abaLogout').hidden = true;
+    $('abaAuthGate').hidden = false;
+    document.body.classList.add('aba-auth-required');
+    $('abaLoginPassword').value = '';
+  }
+
+  async function ensureSession() {
+    const raw = sessionStorage.getItem(SESSION_KEY);
+    if (!raw) return false;
+    try {
+      const saved = JSON.parse(raw);
+      currentUserId = saved.user_id || null;
+      if (!saved.refresh_token) throw new Error('Sessão inválida.');
+      const next = await refreshSession(saved.refresh_token);
+      saveSession(next);
+      return true;
+    } catch {
+      clearSession();
+      return false;
+    }
+  }
+
+  async function dbRequest(path, options={}) {
+    if (!session?.access_token) throw new Error('Faça login para acessar as tratativas.');
+    const response = await fetch(PROJECT_URL + '/rest/v1/' + path, {
+      ...options,
+      headers: {...requestHeaders(), ...(options.headers || {})}
+    });
+    const body = await response.text();
+    let data = null;
+    try { data = body ? JSON.parse(body) : null; } catch { data = body; }
+    if (!response.ok) {
+      if (response.status === 401) clearSession();
+      throw new Error(data?.message || data?.hint || data?.details || 'Falha ao acessar o banco de tratativas (HTTP ' + response.status + ').');
+    }
+    return data;
+  }
+
+  function statusLabel(status) {
+    return ({pendente:'Pendente',em_andamento:'Em andamento',aguardando:'Aguardando',concluida:'Concluída',suspensa:'Suspensa'})[status] || status || 'Pendente';
+  }
+
+  async function renderTreatmentPanel(prefix, target) {
+    if (!target || !session) return;
+    target.querySelector('#abaTreatmentPanel')?.remove();
+    const panel = document.createElement('section');
+    panel.id = 'abaTreatmentPanel';
+    panel.className = 'aba-treatment-panel';
+    panel.innerHTML = '<div class="aba-treatment-head"><div><h3>Tratativa e plano de ação</h3><p>Registro permanente · prefixo ' + safe(prefix) + '</p></div><span class="aba-treatment-state">Carregando</span></div><div class="aba-treatment-feedback">Consultando banco de tratativas…</div>';
+    target.appendChild(panel);
+
+    try {
+      const rows = await dbRequest('vehicle_treatments?select=*&vehicle_prefix=eq.' + encodeURIComponent(String(prefix)) + '&limit=1');
+      const row = Array.isArray(rows) && rows.length ? rows[0] : null;
+      const vehicle = Array.isArray(window.FROTA) ? window.FROTA.find(v => String(v.p) === String(prefix)) : null;
+      const contract = vehicle ? (window.CONTRATO_LABEL?.[vehicle.contrato] || vehicle.contrato || '—') : '—';
+      panel.innerHTML = `
+        <div class="aba-treatment-head"><div><h3>Tratativa e plano de ação</h3><p>Prefixo ${safe(prefix)} · ${safe(contract)} · registro sincronizado no banco</p></div><span class="aba-treatment-state">${safe(statusLabel(row?.status || 'pendente'))}</span></div>
+        <form id="abaTreatmentForm">
+          <div class="aba-treatment-grid">
+            <div class="aba-treatment-field full"><label for="abaReport">Relatório / diagnóstico</label><textarea id="abaReport" placeholder="Descreva o sinal identificado, evidências e contexto operacional…">${safe(row?.report || '')}</textarea></div>
+            <div class="aba-treatment-field full"><label for="abaActionPlan">Plano de ação</label><textarea id="abaActionPlan" placeholder="Ações necessárias, verificações e providências…">${safe(row?.action_plan || '')}</textarea></div>
+            <div class="aba-treatment-field"><label for="abaTreatmentStatus">Situação</label><select id="abaTreatmentStatus">
+              ${[['pendente','Pendente'],['em_andamento','Em andamento'],['aguardando','Aguardando'],['concluida','Concluída'],['suspensa','Suspensa']].map(([v,l])=>'<option value="'+v+'" '+((row?.status||'pendente')===v?'selected':'')+'>'+l+'</option>').join('')}
+            </select></div>
+            <div class="aba-treatment-field"><label for="abaResponsible">Responsável</label><input id="abaResponsible" maxlength="160" value="${safe(row?.responsible || '')}" placeholder="Responsável pela tratativa"></div>
+            <div class="aba-treatment-field"><label for="abaProgress">Progresso · <output id="abaProgressValue">${Number(row?.progress || 0)}%</output></label><input id="abaProgress" type="range" min="0" max="100" step="5" value="${Number(row?.progress || 0)}"></div>
+            <div class="aba-treatment-field"><label for="abaNextReview">Próxima revisão</label><input id="abaNextReview" type="date" value="${safe(row?.next_review || '')}"></div>
+            <div class="aba-treatment-field full"><label for="abaResult">Resultado / conclusão</label><textarea id="abaResult" placeholder="Registre o resultado obtido, validações e conclusão…">${safe(row?.result || '')}</textarea></div>
+          </div>
+          <div class="aba-treatment-actions"><button class="aba-treatment-save" id="abaTreatmentSave" type="submit">SALVAR TRATATIVA</button><span class="aba-treatment-feedback" id="abaTreatmentFeedback">Última atualização: ${row?.updated_at ? safe(new Date(row.updated_at).toLocaleString('pt-BR')) : 'ainda não registrada'}</span></div>
+        </form>
+        <div class="aba-treatment-history"><h4>HISTÓRICO DE ACOMPANHAMENTO</h4><div id="abaTreatmentHistory"><span class="aba-treatment-feedback">Carregando histórico…</span></div></div>`;
+      const form = panel.querySelector('#abaTreatmentForm');
+      const progress = panel.querySelector('#abaProgress');
+      progress.addEventListener('input', () => panel.querySelector('#abaProgressValue').textContent = progress.value + '%');
+      form.addEventListener('submit', async event => {
+        event.preventDefault();
+        const button = panel.querySelector('#abaTreatmentSave');
+        const feedback = panel.querySelector('#abaTreatmentFeedback');
+        button.disabled = true;
+        feedback.textContent = 'Salvando no banco…';
+        const payload = {
+          vehicle_prefix:String(prefix),
+          contract_name:String(contract),
+          report:panel.querySelector('#abaReport').value.trim(),
+          action_plan:panel.querySelector('#abaActionPlan').value.trim(),
+          status:panel.querySelector('#abaTreatmentStatus').value,
+          progress:Number(progress.value),
+          responsible:panel.querySelector('#abaResponsible').value.trim(),
+          next_review:panel.querySelector('#abaNextReview').value || null,
+          result:panel.querySelector('#abaResult').value.trim(),
+          updated_by:currentUserId
+        };
+        try {
+          if (row?.id) {
+            await dbRequest('vehicle_treatments?id=eq.' + encodeURIComponent(row.id), {
+              method:'PATCH',
+              headers:{'Prefer':'return=representation'},
+              body:JSON.stringify(payload)
+            });
+          } else {
+            payload.created_by = currentUserId;
+            await dbRequest('vehicle_treatments', {
+              method:'POST',
+              headers:{'Prefer':'return=representation'},
+              body:JSON.stringify(payload)
+            });
+          }
+          feedback.textContent = 'Tratativa salva. Histórico atualizado automaticamente.';
+          await renderTreatmentPanel(prefix, target);
+        } catch (error) {
+          feedback.textContent = 'Não foi possível salvar: ' + error.message;
+          button.disabled = false;
+        }
+      });
+
+      const history = await dbRequest('vehicle_treatment_history?select=id,event_type,title,details,created_at& treatment_id=eq.' + encodeURIComponent(row?.id || '00000000-0000-0000-0000-000000000000') + '&order=created_at.desc&limit=30'.replace('& treatment_id','&treatment_id'));
+      const historyTarget = panel.querySelector('#abaTreatmentHistory');
+      if (!row?.id || !history?.length) {
+        historyTarget.innerHTML = '<span class="aba-treatment-feedback">Nenhuma movimentação registrada ainda. O histórico será criado automaticamente ao salvar.</span>';
+      } else {
+        historyTarget.innerHTML = history.map(item => '<div class="aba-treatment-event"><b>' + safe(item.title) + ' · ' + safe(new Date(item.created_at).toLocaleString('pt-BR')) + '</b><span>' + safe(item.details) + '</span></div>').join('');
+      }
+    } catch (error) {
+      panel.innerHTML = '<div class="aba-treatment-head"><div><h3>Tratativa e plano de ação</h3><p>Prefixo ' + safe(prefix) + '</p></div><span class="aba-treatment-state">Indisponível</span></div><div class="aba-treatment-feedback">Não foi possível carregar os dados: ' + safe(error.message) + '</div>';
+    }
+  }
+
+  async function onLogin(event) {
+    event.preventDefault();
+    const button = $('abaLoginButton');
+    const message = $('abaAuthMessage');
+    const id = $('abaLoginId').value.trim();
+    const password = $('abaLoginPassword').value;
+    button.disabled = true;
+    message.style.color = '#d4d4d8';
+    message.textContent = 'Validando acesso…';
+    try {
+      const data = await authRequest('login', {id, password});
+      saveSession({
+        access_token:data.access_token,
+        refresh_token:data.refresh_token,
+        expires_at:Date.now() + (Number(data.expires_in || 3600) * 1000),
+        user_id:data.user?.id
+      });
+      $('abaLoginPassword').value = '';
+      message.textContent = '';
+      if (window.state?.drillPrefixo) {
+        const target = document.getElementById('drillBody');
+        if (target) renderTreatmentPanel(state.drillPrefixo, target);
+      }
+    } catch (error) {
+      message.style.color = '#fca5a5';
+      message.textContent = error.message;
+    } finally {
+      button.disabled = false;
+    }
+  }
+
+  async function logout() {
+    try {
+      if (session?.access_token) {
+        await fetch(PROJECT_URL + '/auth/v1/logout', {
+          method:'POST',
+          headers:{'apikey':PUBLIC_KEY,'Authorization':'Bearer '+session.access_token}
+        });
+      }
+    } catch {}
+    clearSession();
+  }
+
+  $('abaAuthForm').addEventListener('submit', onLogin);
+  $('abaLogout').addEventListener('click', logout);
+  document.body.classList.add('aba-auth-required');
+
+  window.abaRenderTreatmentPanel = renderTreatmentPanel;
+  window.abaAdminLogout = logout;
+
+  ensureSession().then(ok => {
+    if (!ok) {
+      $('abaAuthGate').hidden = false;
+      $('abaLogout').hidden = true;
+    }
+  });
 })();
 </script>
 
