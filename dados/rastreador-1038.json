@@ -27,7 +27,8 @@
       "max_speed_kmh": 79,
       "consumption": "0,00",
       "expense": "0,00",
-      "coverage_note": "Relatório mensal recebido normalmente. O resumo oficial informa 1.780,7 km; a soma das distâncias individuais exibidas, arredondadas a 0,1 km, resulta em 1.780,5 km. Para o KPI mensal prevalece o total do resumo original. Comparativo Globus: 1.768 km; diferença entre fontes: +12,7 km, com boa aderência geral."
+      "coverage_note": "Relatório mensal recebido normalmente. O resumo oficial informa 1.780,7 km; a soma das distâncias individuais exibidas, arredondadas a 0,1 km, resulta em 1.780,5 km. Para o KPI mensal prevalece o total do resumo original. Comparativo Globus: 1.768 km; diferença entre fontes: +12,7 km, com boa aderência geral.",
+      "source_file": "dados/fontes/rastreador-1038-julho.txt"
     },
     {
       "key": "2026-08",
