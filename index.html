@@ -4834,7 +4834,7 @@ Object.defineProperty(window, 'DIVERGENCIAS_FROTA', { get: () => DIVERGENCIAS_FR
         }
       });
 
-      const history = await dbRequest('vehicle_treatment_history?select=id,event_type,title,details,created_at& treatment_id=eq.' + encodeURIComponent(row?.id || '00000000-0000-0000-0000-000000000000') + '&order=created_at.desc&limit=30'.replace('& treatment_id','&treatment_id'));
+      const history = await dbRequest('vehicle_treatment_history?select=id,event_type,title,details,created_at&treatment_id=eq.' + encodeURIComponent(row?.id || '00000000-0000-0000-0000-000000000000') + '&order=created_at.desc&limit=30');
       const historyTarget = panel.querySelector('#abaTreatmentHistory');
       if (!row?.id || !history?.length) {
         historyTarget.innerHTML = '<span class="aba-treatment-feedback">Nenhuma movimentação registrada ainda. O histórico será criado automaticamente ao salvar.</span>';
