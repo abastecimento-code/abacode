@@ -1567,7 +1567,7 @@ function parseFills(raw, prefixo) {
     const kmPorLitroGlobus=num(r.kmPorLitroGlobus ?? r.kmPorLitro);
     const hodometroInicial=num(r.hodometroInicial),hodometroFinal=num(r.hodometroFinal),kmAcumulado=num(r.kmAcumulado);
     const divergenciaHodometro=hodometroInicial!=null&&hodometroFinal!=null&&km!=null&&Math.abs((hodometroFinal-hodometroInicial)-km)>0.01;
-    const divergenciaKmL=kmPorLitroGlobus!=null&&kmPorLitroCalculado!=null&&Math.abs(kmPorLitroGlobus-kmPorLitroCalculado)>0.002;
+    const divergenciaKmL=kmPorLitroGlobus!=null&&kmPorLitroCalculado!=null&&Math.abs(kmPorLitroGlobus-kmPorLitroCalculado)>0.0051;
     return {...r,data,ano,litros,precoL,valor,km,kmPorLitroCalculado,kmPorLitroGlobus,hodometroInicial,hodometroFinal,kmAcumulado,tipo,prefixo,linhaFonte:r.linhaFonte||indice+1,errosFonte,divergenciaHodometro,divergenciaKmL};
   });
 }
@@ -3996,7 +3996,7 @@ function parsearRelatorioGerencialGlobus(linhas, texto) {
     if(hodometroInicial==null||hodometroFinal==null||kmAcumulado==null) camposInvalidos.push('hodômetro');
     if(idealKmL==null||kmPorLitro==null||perdaPct==null) camposInvalidos.push('médias');
     if(camposInvalidos.length) erros.push({linha:idx+1,prefixo,data:dataCompleta,campos:camposInvalidos,bruto}); if(!dataObj) return;
-    registros.push({prefixo,dataCompleta,data:dataCompleta.slice(0,5),ano:dataObj.getFullYear(),hora:'',origem,litros,precoL,valorTotal,cupom,fornecedorCodigo,fornecedor:fornecedorCodigo?fornecedorCodigo+' - '+fornecedorNome:'',motorista:'',produtos:{combustivel:litros,motor:null,graxa:null,hidraulico:null,diferencial:null,cambio:null,freio:null,outros:null},hodometroInicial,hodometroFinal,km,kmAcumulado,idealKmL,kmPorLitro,kmPorLitroCalculado:litros>0&&km!=null?km/litros:null,perdaPct,tipoLinha:litros>0?'ABASTECIMENTO':'SEM_COMBUSTIVEL',divergenciaHodometro:hodometroInicial!=null&&hodometroFinal!=null&&km!=null&&Math.abs((hodometroFinal-hodometroInicial)-km)>0.01,divergenciaKmL:litros>0&&km!=null&&kmPorLitro!=null&&Math.abs(kmPorLitro-km/litros)>0.002,linha:idx+1,bruto,camposInvalidos,fonteEmissao:metadadosEmissao.fonteEmissao,prioridadeFonte:metadadosEmissao.prioridadeFonte});
+    registros.push({prefixo,dataCompleta,data:dataCompleta.slice(0,5),ano:dataObj.getFullYear(),hora:'',origem,litros,precoL,valorTotal,cupom,fornecedorCodigo,fornecedor:fornecedorCodigo?fornecedorCodigo+' - '+fornecedorNome:'',motorista:'',produtos:{combustivel:litros,motor:null,graxa:null,hidraulico:null,diferencial:null,cambio:null,freio:null,outros:null},hodometroInicial,hodometroFinal,km,kmAcumulado,idealKmL,kmPorLitro,kmPorLitroCalculado:litros>0&&km!=null?km/litros:null,perdaPct,tipoLinha:litros>0?'ABASTECIMENTO':'SEM_COMBUSTIVEL',divergenciaHodometro:hodometroInicial!=null&&hodometroFinal!=null&&km!=null&&Math.abs((hodometroFinal-hodometroInicial)-km)>0.01,divergenciaKmL:litros>0&&km!=null&&kmPorLitro!=null&&Math.abs(kmPorLitro-km/litros)>0.0051,linha:idx+1,bruto,camposInvalidos,fonteEmissao:metadadosEmissao.fonteEmissao,prioridadeFonte:metadadosEmissao.prioridadeFonte});
   });
   const eventos=registros.filter(x=>x.tipoLinha==='ABASTECIMENTO'); if(!eventos.length) throw new Error('Não encontrei linhas de abastecimento neste relatório gerencial.');
   if(registros.some(e=>{const d=parseCompleta(e.dataCompleta);return d<inicio||d>fim;})) throw new Error('Há linhas fora do período declarado no relatório.');
