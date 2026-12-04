@@ -199,7 +199,105 @@ function processarFonte(fonte) {
   };
 }
 
+
+function aplicarSobreposicaoIndividualizada(resultados) {
+  const caminho = path.join(root, 'dados/globus-individuais.json');
+  if (!fs.existsSync(caminho)) {
+    throw new Error('Sobreposição individualizada ausente: dados/globus-individuais.json. A reconstrução foi interrompida para não republicar valores arredondados antigos.');
+  }
+  const overlay = JSON.parse(fs.readFileSync(caminho, 'utf8'));
+  const todos = resultados.flatMap(r => r.pacote.lancamentos);
+  const usados = new Set();
+  const porPacote = new Map(resultados.map(r => [r, 0]));
+  let registrosSincronizados = 0;
+  let ambiguidadesResolvidas = 0;
+  const normalizar = valor => valor == null ? 0 : Number(valor);
+
+  for (const individual of overlay.lancamentos || []) {
+    let candidatos = todos.filter(e =>
+      !usados.has(e) &&
+      e.prefixo === individual.prefixo &&
+      e.data === individual.data &&
+      e.ano === individual.ano &&
+      Math.abs(Number(e.litros) - Number(individual.litros)) < 0.005
+    );
+    let alvo = candidatos.length === 1 ? candidatos[0] : null;
+    if (!alvo && candidatos.length > 1) {
+      const exatos = candidatos.filter(e =>
+        normalizar(e.km) === normalizar(individual.km) &&
+        normalizar(e.hodometroInicial) === normalizar(individual.hodometroInicial) &&
+        normalizar(e.hodometroFinal) === normalizar(individual.hodometroFinal)
+      );
+      if (exatos.length === 1) {
+        alvo = exatos[0];
+        ambiguidadesResolvidas++;
+      } else if (individual.cupom) {
+        const porCupom = candidatos.filter(e => e.cupom === individual.cupom);
+        if (porCupom.length === 1) {
+          alvo = porCupom[0];
+          ambiguidadesResolvidas++;
+        }
+      }
+    }
+    if (!alvo) {
+      throw new Error('Sobreposição individual sem pareamento único: prefixo ' +
+        individual.prefixo + ', data ' + individual.data + ', litros ' + individual.litros +
+        ', candidatos ' + candidatos.length + '. Nenhum pacote foi publicado.');
+    }
+
+    const pacoteResultado = resultados.find(r => r.pacote.lancamentos.includes(alvo));
+    usados.add(alvo);
+    Object.assign(alvo, individual, {
+      hora: individual.hora ?? alvo.hora,
+      produtos: { ...(alvo.produtos || {}), ...(individual.produtos || {}) },
+    });
+    if (pacoteResultado) porPacote.set(pacoteResultado, (porPacote.get(pacoteResultado) || 0) + 1);
+    registrosSincronizados++;
+  }
+
+  if (registrosSincronizados !== (overlay.lancamentos || []).length) {
+    throw new Error('Sobreposição incompleta: ' + registrosSincronizados + '/' + (overlay.lancamentos || []).length);
+  }
+
+  for (const resultado of resultados) {
+    const lancamentos = resultado.pacote.lancamentos;
+    resultado.resumo.divergenciaHodometroAbastecimentos = lancamentos.filter(e =>
+      e.hodometroInicial !== null && e.hodometroInicial !== undefined &&
+      e.hodometroFinal !== null && e.hodometroFinal !== undefined &&
+      e.km !== null && e.km !== undefined &&
+      Math.abs((e.hodometroFinal - e.hodometroInicial) - e.km) > 0.01
+    ).length;
+    resultado.resumo.divergenciaKmL = lancamentos.filter(e =>
+      e.kmPorLitro !== null && e.kmPorLitro !== undefined &&
+      e.km !== null && e.km !== undefined && e.litros > 0 &&
+      Math.abs(e.kmPorLitro - (e.km / e.litros)) > 0.0051
+    ).length;
+    resultado.pacote.sobreposicaoIndividualizada = {
+      arquivo: 'dados/globus-individuais.json',
+      registros: porPacote.get(resultado) || 0,
+      consolidadoEm: overlay.consolidadoEm,
+    };
+    resultado.pacote.correcoesAplicadas = [{
+      arquivoFonte: 'dados/globus-individuais.json',
+      registros: porPacote.get(resultado) || 0,
+      prefixos: overlay.prefixos,
+      consolidadoEm: overlay.consolidadoEm,
+    }];
+  }
+
+  return {
+    arquivo: 'dados/globus-individuais.json',
+    prefixos: overlay.prefixos,
+    registrosSincronizados,
+    ambiguidadesResolvidas,
+    semCorrespondencia: 0,
+    consolidadoEm: overlay.consolidadoEm,
+    correcoes: overlay.correcoes || [],
+  };
+}
+
 const resultados = fontes.map(processarFonte);
+const sobreposicaoIndividualizada = aplicarSobreposicaoIndividualizada(resultados);
 const todos = resultados.flatMap(r => r.pacote.lancamentos);
 const todasLinhasSemCombustivel = resultados.flatMap(r => r.pacote.linhasSemCombustivel);
 const prefixos = [...new Set(todos.map(e => e.prefixo))]
@@ -209,7 +307,10 @@ const resumo = {
   prefixos: prefixos.length,
   kmAusente: todos.filter(e => e.km == null).length,
   kmPorLitroAusente: todos.filter(e => e.kmPorLitro == null).length,
-  precoEValorNaoDisponiveis: true,
+  precoEValorNaoDisponiveis: todos.every(e => e.precoL == null || e.valor == null),
+  precoEValorDisponivelParcialmente: todos.some(e => e.precoL != null && e.valor != null),
+  registrosIndividualizadosSincronizados: sobreposicaoIndividualizada.registrosSincronizados,
+  prefixosIndividualizados: sobreposicaoIndividualizada.prefixos,
   kmAcumuladoAusente: todos.filter(e => e.kmAcumulado == null).length,
   linhasSemCombustivel: resultados.reduce((soma, r) => soma + r.resumo.linhasSemCombustivel, 0),
   linhasSemCombustivelComHodometro: resultados.reduce((soma, r) => soma + r.resumo.linhasSemCombustivelComHodometro, 0),
@@ -236,7 +337,9 @@ const manifesto = {
   versao: 1,
   corte: periodoComum.corte,
   geradoEm: new Date().toISOString().slice(0, 10),
-  origem: 'Relatórios gerenciais Globus ABA - Abastecimento / Quilometragem',
+  origem: 'Relatórios gerenciais Globus ABA + sobreposição dos relatórios individualizados por prefixo',
+  sobreposicaoIndividualizada,
+  correcoes: [{arquivo: sobreposicaoIndividualizada.arquivo, registrosSincronizados: sobreposicaoIndividualizada.registrosSincronizados, prefixos: sobreposicaoIndividualizada.prefixos, consolidadoEm: sobreposicaoIndividualizada.consolidadoEm}, ...sobreposicaoIndividualizada.correcoes],
   periodoInicio: periodoComum.inicio,
   periodoFim: periodoComum.fim,
   arquivos: resultados.map((r, i) => ({
@@ -250,6 +353,7 @@ const manifesto = {
     linhasSemCombustivelComDivergenciaHodometro: r.resumo.linhasSemCombustivelComDivergenciaHodometro,
     divergenciaHodometroAbastecimentos: r.resumo.divergenciaHodometroAbastecimentos,
     divergenciaKmL: r.resumo.divergenciaKmL,
+    sobreposicaoIndividualizada: r.pacote.sobreposicaoIndividualizada?.registros || 0,
   })),
   resumo,
   prefixos,
