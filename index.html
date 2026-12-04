@@ -1118,7 +1118,7 @@ body.aba-auth-required .page{visibility:hidden;pointer-events:none}
     </div>
 
     <div class="info">
-      <b>Km</b>, <b>Litros</b> e <b>QTD ABA</b> = acumulado até <span id="dataRefResumo">25/11/2026</span>, inclusive · <b>km/L da última semana</b> = Σ KM ÷ Σ litros nas linhas daquela semana, igual à Evolução · <b>período semanal efetivo varia por veículo</b> ·
+      <b>Km</b>, <b>Litros</b> e <b>QTD ABA</b> = acumulado até <span id="dataRefResumo">25/11/2026</span>, inclusive · Prefixo 1038 reconciliado com relatório individual emitido em 04/12 (43 lançamentos; último em 20/11) · <b>km/L da última semana</b> = Σ KM ÷ Σ litros nas linhas daquela semana, igual à Evolução · <b>período semanal efetivo varia por veículo</b> ·
       <b>EXP</b> = referência por modelo · <b>Status</b> = ±0,25 km/L sobre a EXP
     </div>
     <div class="info-nota" id="totalAbastecimentosGlobus">2.841 abastecimentos ativos · período efetivo varia por veículo; uma semana sem lançamento, por si só, não indica falha.</div>
@@ -1288,7 +1288,7 @@ const PRECO_EXTERNO = 6.92;
 const ECONOMIA_L = PRECO_EXTERNO - PRECO_INTERNO;
 
 /** Data de referência — fim do período coberto pelos relatórios Globus */
-let DATA_REF = new Date(2026, 11, 4); // 04/12/2026, inclusive
+let DATA_REF = new Date(2026, 10, 25); // 25/11/2026 — corte da base geral Globus publicada
 
 const CONTRATO_LABEL = {
   rj:  'VIBRA - Rio de Janeiro',
@@ -1353,7 +1353,7 @@ const TANQUES = {
 
 /* ═══════════════════════════════════════════════════════
    FROTA — 150 veículos iniciais · totais extraídos fielmente dos TXTs
-   Período de análise: 01/07/2026 → 25/11/2026 (base geral; prefixo 1038 corrigido por relatório individual emitido em 04/12)
+   Período de análise: 01/07/2026 → 25/11/2026 (base geral; prefixo 1038 reconciliado com relatório individual emitido em 04/12; 43 lançamentos, último em 20/11)
    ═══════════════════════════════════════════════════════ */
 const FROTA = [
   /* ───── VIBRA (rj) — 16 ───── */
@@ -2895,11 +2895,33 @@ function r200RenderContratos() {
   return html+'</div>';
 }
 
+function r200RenderGlobusComparison(m) {
+  const g=m&&m.globus,c=m&&m.comparison;
+  if(!g||!c)return '';
+  const f2=v=>Number(v).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+  const dinheiro=v=>Number(v).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+  const status={
+    aligned:'Aderência próxima',
+    review:'Divergência a revisar',
+    not_comparable:'Não comparável · cobertura parcial',
+    no_tracker_report:'Sem relatório do rastreador',
+    no_globus_entries:'Sem lançamentos Globus'
+  }[c.status]||'Conciliação pendente';
+  const gkm=g.km==null?'—':r200Km(g.km);
+  const gkml=g.km_l==null?'—':f2(g.km_l)+' km/L';
+  const trackerKm=m.total_km==null?'Sem relatório':r200Km(m.total_km)+(m.coverage_status==='partial'?' · parcial':'');
+  const delta=c.delta_km==null?'Não calcular':(c.delta_km>0?'+':'')+r200Km(c.delta_km);
+  const trackerMeta=m.records==null?(m.coverage_status==='not_reported'?'Nenhum relatório recebido':'Resumo mensal; detalhe diário não consolidado'):m.records+' eventos no arquivo';
+  const globusMeta=g.abastecimentos+' abastecimento(s)'+(g.litros==null?'':' · '+f2(g.litros)+' L');
+  const detail=g.custo==null?(g.note||'Sem lançamentos no período'):dinheiro(g.custo)+' em '+g.abastecimentos+' abastecimento(s)'+(g.ultima_data?' · último lançamento '+r200Br(g.ultima_data):'');
+  return '<section class="monthly-overview" style="margin:10px 0 14px"><div class="monthly-topline"><div><div class="monthly-eyebrow">CONCILIAÇÃO DE FONTES</div><div class="monthly-vehicle">Globus × Rastreador · Prefixo 1038</div></div><div class="monthly-month-select">'+r200Esc(status)+'</div></div><div class="monthly-kpis"><div class="monthly-kpi"><span>GLOBUS · DISTÂNCIA</span><strong>'+gkm+'</strong><em>'+r200Esc(globusMeta)+'</em></div><div class="monthly-kpi"><span>GLOBUS · EFICIÊNCIA</span><strong>'+gkml+'</strong><em>KM do Globus ÷ litros dos lançamentos</em></div><div class="monthly-kpi"><span>RASTREADOR · DISTÂNCIA</span><strong>'+r200Esc(trackerKm)+'</strong><em>'+r200Esc(trackerMeta)+'</em></div><div class="monthly-kpi"><span>DIFERENÇA · RASTREADOR − GLOBUS</span><strong>'+r200Esc(delta)+'</strong><em>'+(c.delta_pct==null?'Sem base válida para variação':(c.delta_pct>0?'+':'')+f2(c.delta_pct)+'%')+'</em></div></div><div class="monthly-history">'+r200Esc(detail)+'</div>'+(c.note?'<div class="audit-nota" style="margin:10px 0 0">'+r200Esc(c.note)+'</div>':'')+'</section>';
+}
+
 function r200Render() {
   if(R200_VIEW.level==='contratos') return r200RenderContratos();
   if(!R200_RAST_DATA) return '';
   const data=R200_RAST_DATA, months=data.months;
-  const latestReported=[...months].reverse().find(x=>x.coverage_status==='reported'||x.coverage_status==='complete');
+  const latestReported=[...months].reverse().find(x=>['reported','complete','partial'].includes(x.coverage_status));
   const monthKey=R200_VIEW.month||(latestReported?.key||months[months.length-1].key);
   R200_VIEW.month=monthKey;
   const m=months.find(x=>x.key===monthKey)||months[months.length-1];
@@ -2912,14 +2934,14 @@ function r200Render() {
     const contractName=CONTRATO_LABEL[v?.contract]||'Contrato não identificado';
     const coverage=m.coverage_status||'reported';
     if(coverage==='not_reported') {
-      html+='<section class="monthly-overview"><div class="monthly-topline"><div><div class="monthly-eyebrow">'+r200Esc(contractName)+'</div><div class="monthly-vehicle">Prefixo '+r200Esc(data.vehicle.prefix)+' · Rastreador</div></div><label class="monthly-month-select">MÊS ANALISADO <select id="r200MonthSelect">'+monthSelect+'</select></label></div><div class="monthly-kpis"><div class="monthly-kpi"><span>SITUAÇÃO DO RELATÓRIO</span><strong>Sem relatório</strong><em>Nenhum arquivo recebido neste período</em></div><div class="monthly-kpi"><span>QUILOMETRAGEM</span><strong>—</strong><em>Não equivale a 0 km</em></div><div class="monthly-kpi"><span>REGISTROS</span><strong>—</strong><em>Sem base para comparação</em></div><div class="monthly-kpi"><span>PERÍODO</span><strong>'+r200Esc(m.label)+'</strong><em>'+r200Esc(m.expected_days||new Date(Number(monthKey.slice(0,4)),Number(monthKey.slice(5,7)),0).getDate())+' dias no calendário</em></div></div></section><div class="audit-nota">'+r200Esc(m.coverage_note||'Sem relatório recebido. Não inferir veículo parado ou distância zero.')+'</div>';
+      html+='<section class="monthly-overview"><div class="monthly-topline"><div><div class="monthly-eyebrow">'+r200Esc(contractName)+'</div><div class="monthly-vehicle">Prefixo '+r200Esc(data.vehicle.prefix)+' · Rastreador</div></div><label class="monthly-month-select">MÊS ANALISADO <select id="r200MonthSelect">'+monthSelect+'</select></label></div><div class="monthly-kpis"><div class="monthly-kpi"><span>SITUAÇÃO DO RELATÓRIO</span><strong>Sem relatório</strong><em>Nenhum arquivo recebido neste período</em></div><div class="monthly-kpi"><span>QUILOMETRAGEM</span><strong>—</strong><em>Não equivale a 0 km</em></div><div class="monthly-kpi"><span>REGISTROS</span><strong>—</strong><em>Sem base para comparação</em></div><div class="monthly-kpi"><span>PERÍODO</span><strong>'+r200Esc(m.label)+'</strong><em>'+r200Esc(m.expected_days||new Date(Number(monthKey.slice(0,4)),Number(monthKey.slice(5,7)),0).getDate())+' dias no calendário</em></div></div></section>'+r200RenderGlobusComparison(m)+'<div class="audit-nota">'+r200Esc(m.coverage_note||'Sem relatório recebido. Não inferir veículo parado ou distância zero.')+'</div>';
       return html+'</div>';
     }
     const daysWithEvents=m.days_with_events===null?null:(m.days_with_events??monthDays.length);
     const recordsLabel=m.records==null?'—':m.records;
     const sourceLabel=m.source_file?r200Esc(m.source_file.split('/').pop()):r200Esc(m.source||'Resumo mensal');
     html+='<section class="monthly-overview"><div class="monthly-topline"><div><div class="monthly-eyebrow">'+r200Esc(contractName)+'</div><div class="monthly-vehicle">Prefixo '+r200Esc(data.vehicle.prefix)+' · Rastreador</div></div><label class="monthly-month-select">MÊS ANALISADO <select id="r200MonthSelect">'+monthSelect+'</select></label></div>';
-    html+='<div class="monthly-kpis"><div class="monthly-kpi"><span>QUILOMETRAGEM DO MÊS</span><strong>'+(m.total_km==null?'—':r200Km(m.total_km)+(coverage==='partial'?' · parcial':''))+'</strong><em>'+(coverage==='partial'?'Distância registrada; mês incompleto':'Soma da coluna Distância no relatório')+'</em></div><div class="monthly-kpi"><span>REGISTROS</span><strong>'+recordsLabel+'</strong><em>'+(m.records==null?'Detalhe diário não consolidado':'Eventos no relatório original')+'</em></div><div class="monthly-kpi"><span>DIAS COM REGISTROS</span><strong>'+(daysWithEvents==null?'—':daysWithEvents)+'</strong><em>'+(daysWithEvents==null?'Resumo mensal sem detalhamento diário':'Dias com eventos registrados')+'</em></div><div class="monthly-kpi"><span>ARQUIVO-FONTE</span><strong style="font-size:13px;white-space:normal">'+sourceLabel+'</strong><em>'+(m.source?'Relatório original':'Resumo mensal recebido')+'</em></div></div><div class="monthly-history">Período analisado: <b>'+r200Br(data.period.start)+' a '+r200Br(data.period.end)+'</b> · '+data.sources.length+' relatórios recebidos; setembro com cobertura parcial.</div></section>';
+    html+='<div class="monthly-kpis"><div class="monthly-kpi"><span>QUILOMETRAGEM DO MÊS</span><strong>'+(m.total_km==null?'—':r200Km(m.total_km)+(coverage==='partial'?' · parcial':''))+'</strong><em>'+(coverage==='partial'?'Distância registrada; mês incompleto':'Soma da coluna Distância no relatório')+'</em></div><div class="monthly-kpi"><span>REGISTROS</span><strong>'+recordsLabel+'</strong><em>'+(m.records==null?'Detalhe diário não consolidado':'Eventos no relatório original')+'</em></div><div class="monthly-kpi"><span>DIAS COM REGISTROS</span><strong>'+(daysWithEvents==null?'—':daysWithEvents)+'</strong><em>'+(daysWithEvents==null?'Resumo mensal sem detalhamento diário':'Dias com eventos registrados')+'</em></div><div class="monthly-kpi"><span>ARQUIVO-FONTE</span><strong style="font-size:13px;white-space:normal">'+sourceLabel+'</strong><em>'+(m.source?'Relatório original':'Resumo mensal recebido')+'</em></div></div><div class="monthly-history">Período analisado: <b>'+r200Br(data.period.start)+' a '+r200Br(data.period.end)+'</b> · Julho e agosto com relatórios normais; setembro parcial; outubro, novembro e 01–04/12 sem relatório.</div></section>'+r200RenderGlobusComparison(m);
     if(m.coverage_note) html+='<div class="audit-nota" style="margin:10px 0 14px">'+r200Esc(m.coverage_note)+'</div>';
     if(monthDays.length===0) {
       html+='<div class="audit-nota">O resumo mensal foi recebido, mas os eventos diários não estão consolidados neste arquivo. O total mensal é preservado sem criar semanas ou dias artificiais.</div>';
