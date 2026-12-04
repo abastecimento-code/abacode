@@ -27,8 +27,23 @@
       "max_speed_kmh": 79,
       "consumption": "0,00",
       "expense": "0,00",
-      "coverage_note": "Relatório mensal recebido normalmente. O resumo oficial informa 1.780,7 km; a soma das distâncias individuais exibidas, arredondadas a 0,1 km, resulta em 1.780,5 km. Para o KPI mensal prevalece o total do resumo original. Comparativo Globus: 1.768 km; diferença entre fontes: +12,7 km, com boa aderência geral.",
-      "source_file": "dados/fontes/rastreador-1038-julho.txt"
+      "coverage_note": "Relatório mensal do rastreador recebido normalmente: 1.780,7 km em 119 eventos e 21 dias com eventos. Globus: 1.768 km em 5 abastecimentos. Diferença de 12,7 km (0,72%), com aderência próxima.",
+      "source_file": "dados/fontes/rastreador-1038-julho.txt",
+      "globus": {
+        "status": "reported",
+        "km": 1768,
+        "litros": 481.22,
+        "custo": 3267.6,
+        "abastecimentos": 5,
+        "km_l": 3.674,
+        "ultima_data": "2026-07-31"
+      },
+      "comparison": {
+        "status": "aligned",
+        "delta_km": 12.7,
+        "delta_pct": 0.72,
+        "note": "Relatórios recebidos normalmente. Diferença de 12,7 km (0,72%) entre as fontes: aderência próxima no mês."
+      }
     },
     {
       "key": "2026-08",
@@ -43,7 +58,22 @@
       "idle_time": "21:38:38",
       "consumption": "0,00",
       "expense": "0,00",
-      "coverage_note": "Relatório mensal recebido normalmente. O resumo mensal informa 4.002,0 km; o detalhamento diário não foi reconstituído nesta atualização. Comparativo Globus: 3.422 km; diferença entre fontes: +580 km. Conferir cobertura temporal e sequência dos hodômetros/abastecimentos no Globus antes de interpretar a divergência; isoladamente, ela não comprova irregularidade."
+      "coverage_note": "Relatório mensal do rastreador recebido normalmente: 4.002,0 km. O resumo mensal foi preservado; o detalhamento diário não está reconstituído neste arquivo. Globus: 3.422 km em 9 abastecimentos. Diferença de 580 km (16,95%), que exige conciliação entre as fontes; não comprova irregularidade isoladamente.",
+      "globus": {
+        "status": "reported",
+        "km": 3422,
+        "litros": 785.71,
+        "custo": 5353.33,
+        "abastecimentos": 9,
+        "km_l": 4.355,
+        "ultima_data": "2026-08-25"
+      },
+      "comparison": {
+        "status": "review",
+        "delta_km": 580,
+        "delta_pct": 16.95,
+        "note": "Os dois relatórios mensais foram recebidos normalmente. A diferença de 580 km (16,95%) merece conciliação de datas, critérios de distância e sequência dos hodômetros. É uma divergência a investigar, não prova isolada de irregularidade."
+      }
     },
     {
       "key": "2026-09",
@@ -59,7 +89,22 @@
       "max_speed_kmh": 1,
       "consumption": "0,00",
       "expense": "0,00",
-      "coverage_note": "Somente 2 eventos em 01/09 estão integrados. O relatório teve falhas de comunicação em grande parte do mês; 0,1 km representa apenas os registros recebidos, não o total mensal. Não comparar setembro como mês completo."
+      "coverage_note": "Relatório parcial. Foram integrados somente 2 eventos em 01/09, totalizando 0,1 km; houve falhas de comunicação na maior parte dos dias do mês. O valor registrado não representa o total mensal e não deve ser comparado como mês completo com os 4.838 km do Globus.",
+      "globus": {
+        "status": "reported",
+        "km": 4838,
+        "litros": 1110.46,
+        "custo": 7720.65,
+        "abastecimentos": 12,
+        "km_l": 4.357,
+        "ultima_data": "2026-09-30"
+      },
+      "comparison": {
+        "status": "not_comparable",
+        "delta_km": null,
+        "delta_pct": null,
+        "note": "Setembro teve cobertura parcial e falhas de comunicação na maior parte do mês. Os 0,1 km do rastreador correspondem somente aos 2 eventos recebidos em 01/09; não representam a quilometragem mensal. Não calcular diferença mensal."
+      }
     },
     {
       "key": "2026-10",
@@ -70,7 +115,22 @@
       "records": null,
       "days_with_events": 0,
       "expected_days": 31,
-      "coverage_note": "Nenhum relatório recebido entre 01/10/2026 e 31/10/2026. Não interpretar como 0 km. Não inferir veículo parado, distância zero ou consumo zero."
+      "coverage_note": "Nenhum relatório do rastreador recebido entre 01/10/2026 e 31/10/2026. O Globus registra 4.488 km em 10 abastecimentos. Não interpretar a ausência do rastreador como 0 km.",
+      "globus": {
+        "status": "reported",
+        "km": 4488,
+        "litros": 773.6,
+        "custo": 5439.5,
+        "abastecimentos": 10,
+        "km_l": 5.801,
+        "ultima_data": "2026-10-30"
+      },
+      "comparison": {
+        "status": "no_tracker_report",
+        "delta_km": null,
+        "delta_pct": null,
+        "note": "O Globus registra 4.488 km em 10 abastecimentos. Não houve relatório do rastreador em outubro; portanto, não existe comparação entre fontes."
+      }
     },
     {
       "key": "2026-11",
@@ -81,7 +141,22 @@
       "records": null,
       "days_with_events": 0,
       "expected_days": 30,
-      "coverage_note": "Nenhum relatório recebido entre 01/11/2026 e 30/11/2026. Não interpretar como 0 km. Não inferir veículo parado, distância zero ou consumo zero."
+      "coverage_note": "Nenhum relatório do rastreador recebido entre 01/11/2026 e 30/11/2026. O Globus registra 3.542 km em 7 abastecimentos, com último lançamento em 20/11. Não interpretar a ausência do rastreador como 0 km.",
+      "globus": {
+        "status": "reported",
+        "km": 3542,
+        "litros": 677.07,
+        "custo": 4809.19,
+        "abastecimentos": 7,
+        "km_l": 5.231,
+        "ultima_data": "2026-11-20"
+      },
+      "comparison": {
+        "status": "no_tracker_report",
+        "delta_km": null,
+        "delta_pct": null,
+        "note": "O Globus registra 3.542 km em 7 abastecimentos, com último lançamento em 20/11. Não houve relatório do rastreador em novembro; portanto, não existe comparação entre fontes."
+      }
     },
     {
       "key": "2026-12",
@@ -92,7 +167,23 @@
       "records": null,
       "days_with_events": 0,
       "expected_days": 4,
-      "coverage_note": "Nenhum relatório recebido entre 01/12/2026 e 04/12/2026. Não interpretar como 0 km. Não inferir veículo parado, distância zero ou consumo zero."
+      "coverage_note": "Nenhum relatório do rastreador recebido entre 01/12/2026 e 04/12/2026. O arquivo Globus 1038 emitido em 04/12 não contém lançamento de abastecimento em dezembro. Não inferir distância zero ou veículo parado.",
+      "globus": {
+        "status": "no_entries",
+        "km": null,
+        "litros": null,
+        "custo": null,
+        "abastecimentos": 0,
+        "km_l": null,
+        "ultima_data": null,
+        "note": "Nenhum lançamento de abastecimento de dezembro aparece no relatório individual emitido em 04/12."
+      },
+      "comparison": {
+        "status": "no_globus_entries",
+        "delta_km": null,
+        "delta_pct": null,
+        "note": "De 01/12 a 04/12 não há lançamento Globus de abastecimento no arquivo 1038 e não houve relatório do rastreador. Isso não permite concluir que o veículo percorreu 0 km."
+      }
     }
   ],
   "days": [
@@ -3154,5 +3245,23 @@
       "ignition_off": "01/09/2026 11:39",
       "end_address": "Avenida Eduardo Peruzi Martins, Macaé, Rio de Janeiro, Brasil"
     }
-  ]
+  ],
+  "globus_source": {
+    "file": "1038 CORRIGIDO.TXT",
+    "issued_at": "2026-12-04 16:09:37",
+    "report_period_start": "2026-07-01",
+    "report_period_end": "2026-12-04",
+    "detailed_records": 43,
+    "detailed_totals": {
+      "km": 18058,
+      "litros": 3828.06,
+      "custo": 26590.27
+    },
+    "printed_report_totals": {
+      "km": 18058,
+      "litros": 3828.07,
+      "custo": 26590.27
+    },
+    "reconciliation_note": "A soma dos 43 lançamentos detalhados resulta em 3.828,06 L; o total impresso no rodapé do relatório é 3.828,07 L. Diferença de 0,01 L por arredondamento. O painel mantém a soma das linhas detalhadas para que o total seja reproduzível."
+  }
 }
