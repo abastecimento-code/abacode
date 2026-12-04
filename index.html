@@ -1750,8 +1750,8 @@ async function carregarLotesGlobus(){
   for(const lote of GLOBUS_LOTES){
     if(!['ACEITO','ACEITO_PARCIAL'].includes(lote.estado))continue;
     for(const e of lote.eventosAceitos||[]){
-      const r=integrarEventoGlobusNaBase({...e,loteSha256:lote.sha256,arquivoFonte:e.arquivoFonte||lote.nomeArquivo},'Importação local Globus');
-      if(r!=='IGUAL')n++;
+      const r=integrarEventoGlobusNaBase({...e,loteSha256:lote.sha256,arquivoFonte:e.arquivoFonte||lote.nomeArquivo,prioridadeFonte:e.prioridadeFonte??(Date.parse(lote.recebidoEm)||0)},'Importação local Globus');
+      if(['ADICIONADO','CORRIGIDO','AMBIGUO'].includes(r))n++;
     }
   }
   atualizarStatusGlobus();
@@ -3638,6 +3638,8 @@ function mesmoAbastecimentoAttAba(a,b){
   return igualCampoAttAba(a.hora,b.hora,false)&&mesmosCamposOperacionaisAttAba(a,b);
 }
 function aplicarCorrecaoGlobusAttAba(alvo,novo){
+  const prioridadeAlvo=Number(alvo.prioridadeFonte)||0,prioridadeNova=Number(novo.prioridadeFonte)||0;
+  if(prioridadeNova<prioridadeAlvo)return false;
   const mesclado={...alvo,...novo};
   // O TXT atual não fornece preço, valor, cupom, fornecedor ou motorista.
   // Preservar somente esses campos externos; métricas ausentes no TXT ficam ausentes.
@@ -3648,6 +3650,7 @@ function aplicarCorrecaoGlobusAttAba(alvo,novo){
   mesclado.errosFonte=[];
   mesclado.avisosFonte=novo.avisosFonte||alvo.avisosFonte||[];
   Object.assign(alvo,mesclado,{correcaoRetroativa:true});
+  return true;
 }
 function integrarEventoGlobusNaBase(evento,origemPadrao){
   const prefixo=String(evento.prefixo||'').replace(/^0+/,'')||'0';
@@ -3675,8 +3678,12 @@ function integrarEventoGlobusNaBase(evento,origemPadrao){
   const candidatos=FILLS[prefixo].filter(f=>identidadeAbastecimentoAttAba(novo,{...f,prefixo}));
   if(candidatos.length===1){
     const alvo=candidatos[0];
-    if(mesmoAbastecimentoAttAba(novo,{...alvo,prefixo}))return 'IGUAL';
-    aplicarCorrecaoGlobusAttAba(alvo,novo);
+    if(mesmoAbastecimentoAttAba(novo,{...alvo,prefixo})){
+      const prioridadeNova=Number(novo.prioridadeFonte)||0,prioridadeAlvo=Number(alvo.prioridadeFonte)||0;
+      if(prioridadeNova>prioridadeAlvo){alvo.prioridadeFonte=prioridadeNova;if(novo.fonteEmissao)alvo.fonteEmissao=novo.fonteEmissao;if(novo.arquivoFonte)alvo.arquivoFonte=novo.arquivoFonte;}
+      return 'IGUAL';
+    }
+    if(!aplicarCorrecaoGlobusAttAba(alvo,novo))return 'IGNORADO_MAIS_ANTIGO';
     return 'CORRIGIDO';
   }
   if(candidatos.length>1){
@@ -3685,8 +3692,12 @@ function integrarEventoGlobusNaBase(evento,origemPadrao){
     const exatos=candidatos.filter(f=>correspondeCamposConhecidosAttAba(novo,{...f,prefixo}));
     if(exatos.length===1){
       const alvo=exatos[0];
-      if(mesmoAbastecimentoAttAba(novo,{...alvo,prefixo}))return 'IGUAL';
-      aplicarCorrecaoGlobusAttAba(alvo,novo);
+      if(mesmoAbastecimentoAttAba(novo,{...alvo,prefixo})){
+        const prioridadeNova=Number(novo.prioridadeFonte)||0,prioridadeAlvo=Number(alvo.prioridadeFonte)||0;
+        if(prioridadeNova>prioridadeAlvo){alvo.prioridadeFonte=prioridadeNova;if(novo.fonteEmissao)alvo.fonteEmissao=novo.fonteEmissao;if(novo.arquivoFonte)alvo.arquivoFonte=novo.arquivoFonte;}
+        return 'IGUAL';
+      }
+      if(!aplicarCorrecaoGlobusAttAba(alvo,novo))return 'IGNORADO_MAIS_ANTIGO';
       return 'CORRIGIDO';
     }
     novo.reconciliacaoPendente=true;
@@ -3794,10 +3805,10 @@ function garantirVeiculoSemContratoAttAba(prefixo){
   if(sel&&!Array.from(sel.options).some(o=>o.value==='Sem contrato'))sel.add(new Option('Sem contrato','Sem contrato'));
   return true;
 }
-function aplicarCorrecoesAttAba(correcoes){
+function aplicarCorrecoesAttAba(correcoes,prioridadeLote=0){
   let aplicadas=0;
   (correcoes||[]).forEach(c=>{
-    const r=integrarEventoGlobusNaBase(c.eventoNovo,'ATT ABA · correção');
+    const r=integrarEventoGlobusNaBase({...c.eventoNovo,prioridadeFonte:c.eventoNovo?.prioridadeFonte??prioridadeLote},'ATT ABA · correção');
     if(r==='CORRIGIDO')aplicadas++;
   });
   return aplicadas;
@@ -3820,10 +3831,10 @@ async function carregarLotesAttAba(){
     }
     (l.prefixosRelatorio||[]).forEach(p=>garantirVeiculoSemContratoAttAba(p));
     (l.eventosAceitos||[]).forEach(e=>{
-      const r=integrarEventoGlobusNaBase({...e,arquivoFonte:e.arquivoFonte||l.nomeArquivo,loteSha256:l.sha256},'ATT ABA');
-      if(r!=='IGUAL')total++;
+      const r=integrarEventoGlobusNaBase({...e,arquivoFonte:e.arquivoFonte||l.nomeArquivo,loteSha256:l.sha256,prioridadeFonte:e.prioridadeFonte??(Date.parse(l.recebidoEm)||0)},'ATT ABA');
+      if(['ADICIONADO','CORRIGIDO','AMBIGUO'].includes(r))total++;
     });
-    aplicarCorrecoesAttAba(l.eventosAtualizados||[]);
+    aplicarCorrecoesAttAba(l.eventosAtualizados||[],Date.parse(l.recebidoEm)||0);
   }
   ATTABA_STATUS=ATTABA_LOTES.length+' lote(s) importado(s) neste navegador · '+total+' lançamento(s) novo(s)/corrigido(s).';atualizarCardAttAba();return total;
 }
