@@ -121,8 +121,8 @@
           "prefix": "1038",
           "model": "Marcopolo/Volare DW9 EO",
           "year": "2020/2021",
-          "data_file": null,
-          "status": "awaiting_data"
+          "data_file": "dados/rastreador-1038.json",
+          "status": "integrated"
         },
         {
           "prefix": "1071",
