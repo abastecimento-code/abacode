@@ -4828,6 +4828,7 @@ Object.defineProperty(window, 'DIVERGENCIAS_FROTA', { get: () => DIVERGENCIAS_FR
     set('abaCmpGlobusKmL',fmtCompare(x.globus?.kmL,' km/L'));
     set('abaCmpTrackerKm',trackerKmCaption(x));
     set('abaCmpTrackerDays',trackerCoverageCaption(x));
+    set('abaCmpTrackerSource',trackerSourceCaption(x));
     set('abaCmpExpected',fmtCompare(x.expectedLiters,' L'));
     set('abaCmpExpectedCaption',trackerExpectedCaption(x));
     set('abaCmpDeltaKm',trackerDeltaCaption(x,x.kmDivergence,' km'));
@@ -4837,7 +4838,7 @@ Object.defineProperty(window, 'DIVERGENCIAS_FROTA', { get: () => DIVERGENCIAS_FR
 
   function trackerCoverageCaption(x){
     if(x.trackerStatus==='not_reported')return 'Nenhum relatório recebido neste período';
-    if(x.trackerStatus==='partial')return 'Cobertura parcial · '+(x.trackerDaysWithEvents==null?'dias com registros não consolidados':x.trackerDaysWithEvents+' dia(s) com registros')+' · '+(x.trackerRecords==null?'eventos não informados':x.trackerRecords+' eventos');
+    if(x.trackerStatus==='partial')return 'Cobertura parcial · '+(x.trackerDaysWithEvents==null?'dias com registros não consolidados':x.trackerDaysWithEvents+' dia(s) com registros')+' · '+(x.trackerRecords==null?'eventos não informados':x.trackerRecords+' eventos')+' · falhas de comunicação em grande parte do mês';
     if(x.trackerDaysWithEvents==null)return 'Relatório mensal recebido · resumo consolidado';
     return x.trackerDaysWithEvents+' dia(s) com eventos · '+(x.trackerRecords==null?'detalhe diário não consolidado':x.trackerRecords+' registros');
   }
@@ -4860,6 +4861,13 @@ Object.defineProperty(window, 'DIVERGENCIAS_FROTA', { get: () => DIVERGENCIAS_FR
     if(x.trackerStatus==='not_reported')return 'Sem relatório do rastreador';
     if(x.trackerStatus==='partial')return 'Mês com cobertura parcial';
     return x.bounds?x.bounds.days+' dias no calendário':'Selecione um mês';
+  }
+  function trackerSourceCaption(x){
+    if(x.trackerStatus==='not_reported')return 'Fonte: nenhum relatório recebido';
+    const m=x.trackerMonth||{};
+    if(m.source_file)return 'Fonte: '+m.source_file.split('/').pop();
+    if(m.source)return 'Fonte: '+m.source;
+    return 'Fonte: resumo mensal';
   }
 
   function statusLabel(status) {
@@ -4896,7 +4904,7 @@ Object.defineProperty(window, 'DIVERGENCIAS_FROTA', { get: () => DIVERGENCIAS_FR
               <div class="aba-compare-top"><div><div class="aba-compare-title">CONFRONTO OPERACIONAL · GLOBUS × RASTREADOR × EXPECTATIVA</div><div class="aba-compare-sub">Comparação automática das fontes no mesmo mês</div></div><label class="aba-compare-month">MÊS <select id="abaComparisonMonth">${monthSelectHtml}</select></label></div>
               <div class="aba-compare-sources">
                 <div class="aba-compare-source globus"><h4>GLOBUS · ABASTECIMENTOS</h4><div class="aba-compare-value" id="abaCmpGlobusKm">${fmtCompare(comparison.globus?.km,' km')}</div><div class="aba-compare-caption">KM atribuídos aos abastecimentos do mês</div><div class="aba-compare-value" style="font-size:15px;margin-top:8px" id="abaCmpGlobusLiters">${fmtCompare(comparison.globus?.litros,' L')}</div><div class="aba-compare-caption">Litros · KM/L: <b id="abaCmpGlobusKmL">${fmtCompare(comparison.globus?.kmL,' km/L')}</b></div></div>
-                <div class="aba-compare-source tracker"><h4>RASTREADOR · MOVIMENTAÇÃO</h4><div class="aba-compare-value" id="abaCmpTrackerKm">${trackerKmCaption(comparison)}</div><div class="aba-compare-caption" id="abaCmpTrackerDays">${trackerCoverageCaption(comparison)}</div><div class="aba-compare-caption">Arquivo: ${importedKm!==''?fmtCompare(Number(importedKm),' km'):'não disponível'}</div></div>
+                <div class="aba-compare-source tracker"><h4>RASTREADOR · MOVIMENTAÇÃO</h4><div class="aba-compare-value" id="abaCmpTrackerKm">${trackerKmCaption(comparison)}</div><div class="aba-compare-caption" id="abaCmpTrackerDays">${trackerCoverageCaption(comparison)}</div><div class="aba-compare-caption" id="abaCmpTrackerSource">${trackerSourceCaption(comparison)}</div></div>
                 <div class="aba-compare-source expect"><h4>EXPECTATIVA · PARÂMETRO</h4><div class="aba-compare-value">${comparison.expectedKmL} km/L</div><div class="aba-compare-caption">Regra aplicada ao prefixo ${safe(prefix)}</div><div class="aba-compare-value" style="font-size:15px;margin-top:8px" id="abaCmpExpected">${fmtCompare(comparison.expectedLiters,' L')}</div><div class="aba-compare-caption" id="abaCmpExpectedCaption">${trackerExpectedCaption(comparison)}</div></div>
               </div>
               <div class="aba-compare-deltas"><div class="aba-compare-delta"><span>Diferença de KM · Rastreador − Globus</span><b id="abaCmpDeltaKm">${trackerDeltaCaption(comparison,comparison.kmDivergence,' km')}</b></div><div class="aba-compare-delta"><span>Diferença de litros · Globus − esperado</span><b id="abaCmpDeltaLiters">${trackerDeltaCaption(comparison,comparison.litersDivergence,' L')}</b></div><div class="aba-compare-delta"><span>Referência temporal</span><b id="abaCmpPeriod">${trackerPeriodCaption(comparison)}</b></div></div>
