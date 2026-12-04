@@ -1,0 +1,79 @@
+{
+  "vehicle": {
+    "prefix": "1038",
+    "plate": "1038 - URBANO - SILVA JARDIM (RIV4J35)"
+  },
+  "period": {
+    "start": "2026-09-01",
+    "end": "2026-09-30"
+  },
+  "sources": [
+    "Relatório de utilizações - Setembro/2026 (dados fornecidos na conversa)"
+  ],
+  "months": [
+    {
+      "key": "2026-09",
+      "label": "Setembro",
+      "source": "Relatório de utilizações - Setembro/2026",
+      "records": 2,
+      "total_km": 0.1
+    }
+  ],
+  "days": [
+    {
+      "date": "2026-09-01",
+      "date_br": "01/09/2026",
+      "records": 2,
+      "total_km": 0.1,
+      "zero_distance_records": 1
+    }
+  ],
+  "records": [
+    {
+      "source": "Relatório de utilizações - Setembro/2026",
+      "source_row": 1,
+      "date": "2026-09-01",
+      "date_br": "01/09/2026",
+      "time": "10:42",
+      "plate": "1038 - URBANO - SILVA JARDIM (RIV4J35)",
+      "driver": "",
+      "restart": "00:00:00",
+      "start_address": "Avenida Eduardo Peruzi Martins, Macaé, Rio de Janeiro, Brasil",
+      "ignition_on": "01/09/2026 10:42",
+      "horimeter": "00:52:00",
+      "distance_km": 0.1,
+      "distance_raw": "0,1",
+      "distance_fht_km": 0,
+      "moving_time": "00:06:00",
+      "idle_time": "00:46:00",
+      "max_speed_kmh": 1,
+      "consumption": "0,00",
+      "expense": "0,00",
+      "ignition_off": "01/09/2026 11:34",
+      "end_address": "Avenida Eduardo Peruzi Martins, Macaé, Rio de Janeiro, Brasil"
+    },
+    {
+      "source": "Relatório de utilizações - Setembro/2026",
+      "source_row": 2,
+      "date": "2026-09-01",
+      "date_br": "01/09/2026",
+      "time": "11:36",
+      "plate": "1038 - URBANO - SILVA JARDIM (RIV4J35)",
+      "driver": "",
+      "restart": "00:02:00",
+      "start_address": "Avenida Eduardo Peruzi Martins, Macaé, Rio de Janeiro, Brasil",
+      "ignition_on": "01/09/2026 11:36",
+      "horimeter": "00:03:00",
+      "distance_km": 0,
+      "distance_raw": "0",
+      "distance_fht_km": 0,
+      "moving_time": "00:00:00",
+      "idle_time": "00:03:00",
+      "max_speed_kmh": 0,
+      "consumption": "0,00",
+      "expense": "0,00",
+      "ignition_off": "01/09/2026 11:39",
+      "end_address": "Avenida Eduardo Peruzi Martins, Macaé, Rio de Janeiro, Brasil"
+    }
+  ]
+}
