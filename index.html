@@ -4944,43 +4944,43 @@ Object.defineProperty(window, 'DIVERGENCIAS_FROTA', { get: () => DIVERGENCIAS_FR
             <section class="aba-compare">
               <div class="aba-compare-top">
                 <div><div class="aba-compare-title">ANÁLISE COMPARATIVA · RESULTADO × META × RASTREADOR</div><div class="aba-compare-sub">O Globus calcula o consumo com quilômetros e litros abastecidos. O rastreador confirma a distância percorrida. A expectativa é a meta corporativa aplicada ao prefixo.</div></div>
-                <label class="aba-compare-month">PERÍODO <select id="abaComparisonMonth">\${monthSelectHtml}</select></label>
+                <label class="aba-compare-month">PERÍODO <select id="abaComparisonMonth">${monthSelectHtml}</select></label>
               </div>
               <div class="aba-compare-guide"><b>Como interpretar:</b> compare o KM/L do Globus com a meta. Depois confira se a quilometragem do Globus está próxima da quilometragem do rastreador. O rastreador não informa litros abastecidos e, sozinho, não calcula KM/L.</div>
               <div class="aba-compare-sources">
                 <div class="aba-compare-source globus">
                   <h4>1 · RESULTADO REAL — GLOBUS</h4>
-                  <div class="aba-compare-metric-label">Distância calculada nos abastecimentos</div><div class="aba-compare-value" id="abaCmpGlobusKm">\${fmtCompare(comparison.globusKm,' km')}</div>
-                  <div class="aba-compare-metric-label">Combustível abastecido</div><div class="aba-compare-value small" id="abaCmpGlobusLiters">\${fmtCompare(comparison.globusLiters,' L')}</div>
-                  <div class="aba-compare-metric-label">Consumo médio calculado</div><div class="aba-compare-value" id="abaCmpGlobusKmL">\${fmtCompare(comparison.globusKmL,' km/L')}</div>
+                  <div class="aba-compare-metric-label">Distância calculada nos abastecimentos</div><div class="aba-compare-value" id="abaCmpGlobusKm">${fmtCompare(comparison.globusKm,' km')}</div>
+                  <div class="aba-compare-metric-label">Combustível abastecido</div><div class="aba-compare-value small" id="abaCmpGlobusLiters">${fmtCompare(comparison.globusLiters,' L')}</div>
+                  <div class="aba-compare-metric-label">Consumo médio calculado</div><div class="aba-compare-value" id="abaCmpGlobusKmL">${fmtCompare(comparison.globusKmL,' km/L')}</div>
                   <div class="aba-compare-explain">Este é o consumo observado: quilômetros registrados no Globus divididos pelos litros abastecidos no mesmo período.</div>
                 </div>
                 <div class="aba-compare-source tracker">
                   <h4>2 · DISTÂNCIA — RASTREADOR</h4>
-                  <div class="aba-compare-metric-label">Quilometragem identificada</div><div class="aba-compare-value" id="abaCmpTrackerKm">\${trackerKmCaption(comparison)}</div>
-                  <div class="aba-compare-caption" id="abaCmpTrackerDays">\${trackerCoverageCaption(comparison)}</div>
-                  <div class="aba-compare-explain" id="abaCmpTrackerSource">\${trackerSourceCaption(comparison)}. Serve para conferir a distância, não para calcular combustível.</div>
+                  <div class="aba-compare-metric-label">Quilometragem identificada</div><div class="aba-compare-value" id="abaCmpTrackerKm">${trackerKmCaption(comparison)}</div>
+                  <div class="aba-compare-caption" id="abaCmpTrackerDays">${trackerCoverageCaption(comparison)}</div>
+                  <div class="aba-compare-explain" id="abaCmpTrackerSource">${trackerSourceCaption(comparison)}. Serve para conferir a distância, não para calcular combustível.</div>
                 </div>
                 <div class="aba-compare-source expect">
                   <h4>3 · META CORPORATIVA — EXPECTATIVA</h4>
-                  <div class="aba-compare-metric-label">Consumo esperado para este prefixo</div><div class="aba-compare-value" id="abaCmpExpectedKmL">\${fmtCompare(comparison.expectedKmL,' km/L')}</div>
-                  <div class="aba-compare-metric-label">Litros esperados pela KM do Globus</div><div class="aba-compare-value small" id="abaCmpExpectedGlobus">\${fmtCompare(comparison.expectedLitersGlobus,' L')}</div>
+                  <div class="aba-compare-metric-label">Consumo esperado para este prefixo</div><div class="aba-compare-value" id="abaCmpExpectedKmL">${fmtCompare(comparison.expectedKmL,' km/L')}</div>
+                  <div class="aba-compare-metric-label">Litros esperados pela KM do Globus</div><div class="aba-compare-value small" id="abaCmpExpectedGlobus">${fmtCompare(comparison.expectedLitersGlobus,' L')}</div>
                   <div class="aba-compare-caption">Cálculo: KM do Globus ÷ meta de KM/L.</div>
-                  <div class="aba-compare-metric-label">Litros teóricos pela KM do rastreador</div><div class="aba-compare-value small" id="abaCmpExpectedTracker">\${fmtCompare(comparison.expectedLitersTracker,' L')}</div>
+                  <div class="aba-compare-metric-label">Litros teóricos pela KM do rastreador</div><div class="aba-compare-value small" id="abaCmpExpectedTracker">${fmtCompare(comparison.expectedLitersTracker,' L')}</div>
                   <div class="aba-compare-caption">Referência independente; só aparece com relatório completo do rastreador.</div>
                 </div>
               </div>
               <div class="aba-compare-result">
                 <div class="aba-compare-result-title">O QUE A COMPARAÇÃO MOSTRA</div>
                 <div class="aba-compare-result-grid">
-                  <div class="aba-compare-result-item"><span>Diferença de distância · Rastreador − Globus</span><b id="abaCmpDeltaKm">\${trackerDeltaCaption(comparison,comparison.kmDifference,' km')}</b></div>
-                  <div class="aba-compare-result-item"><span>Diferença de combustível · Globus − esperado pela KM Globus</span><b id="abaCmpDeltaLiters">\${fmtCompare(comparison.litersDifference,' L')}</b></div>
-                  <div class="aba-compare-result-item"><span>Desempenho frente à meta de KM/L</span><b id="abaCmpPerformance">\${comparison.performancePct==null?'—':fmtCompare(comparison.performancePct,'%')}</b></div>
+                  <div class="aba-compare-result-item"><span>Diferença de distância · Rastreador − Globus</span><b id="abaCmpDeltaKm">${trackerDeltaCaption(comparison,comparison.kmDifference,' km')}</b></div>
+                  <div class="aba-compare-result-item"><span>Diferença de combustível · Globus − esperado pela KM Globus</span><b id="abaCmpDeltaLiters">${fmtCompare(comparison.litersDifference,' L')}</b></div>
+                  <div class="aba-compare-result-item"><span>Desempenho frente à meta de KM/L</span><b id="abaCmpPerformance">${comparison.performancePct==null?'—':fmtCompare(comparison.performancePct,'%')}</b></div>
                 </div>
-                <div class="aba-compare-conclusion neutral" id="abaCmpConclusion">\${comparison.consumptionConclusion}</div>
-                <div class="aba-compare-foot"><b id="abaCmpConsumptionStatus">\${consumptionStatusCaption(comparison)}</b> · Diferença positiva de litros significa que o Globus registrou mais combustível que o esperado; negativa significa menos. Divergência de quilometragem é alerta de conciliação, não prova automática de irregularidade.</div>
+                <div class="aba-compare-conclusion neutral" id="abaCmpConclusion">${comparison.consumptionConclusion}</div>
+                <div class="aba-compare-foot"><b id="abaCmpConsumptionStatus">${consumptionStatusCaption(comparison)}</b> · Diferença positiva de litros significa que o Globus registrou mais combustível que o esperado; negativa significa menos. Divergência de quilometragem é alerta de conciliação, não prova automática de irregularidade.</div>
               </div>
-              <div class="aba-compare-foot">Período selecionado: <b id="abaCmpPeriod">\${trackerPeriodCaption(comparison)}</b>. Sem relatório ou com cobertura parcial, a distância do rastreador não é tratada como zero e o confronto entre fontes fica indisponível.</div>
+              <div class="aba-compare-foot">Período selecionado: <b id="abaCmpPeriod">${trackerPeriodCaption(comparison)}</b>. Sem relatório ou com cobertura parcial, a distância do rastreador não é tratada como zero e o confronto entre fontes fica indisponível.</div>
             </section>
             <div class="aba-treatment-field full"><label for="abaActionPlan">Plano de ação</label><textarea id="abaActionPlan" placeholder="Ações necessárias, verificações e providências…">${safe(row?.action_plan || (String(prefix)==='1038'?'Corrigir a leitura do hodômetro no lançamento de origem do Globus com base na sequência das DANFEs posteriores; reprocessar os indicadores semanais e acumulados do prefixo 1038; manter os litros, valores e cupons originais; conferir a continuidade do hodômetro nas próximas DANFEs; registrar a correção no histórico da tratativa. Não aplicar ajuste manual de quilometragem no comparativo.':''))}</textarea></div>
             <div class="aba-treatment-field"><label for="abaTreatmentStatus">Situação</label><select id="abaTreatmentStatus">
