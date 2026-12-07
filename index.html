@@ -939,6 +939,38 @@ body.aba-auth-required .page{visibility:hidden;pointer-events:none}
 .aba-compare-conclusion.good{border-left:3px solid #20a99a}.aba-compare-conclusion.warn{border-left:3px solid #d94b5b}.aba-compare-conclusion.neutral{border-left:3px solid #9ca3af}
 .aba-compare-foot{font-size:9px;color:#9ca3af;line-height:1.5;margin-top:9px}
 @media(max-width:680px){.aba-compare-sources,.aba-compare-result-grid{grid-template-columns:1fr}.aba-compare-month{width:100%;justify-content:space-between}}
+
+/* Reorganização gerencial da ficha de tratativa */
+.aba-compare-clean{padding:18px 20px;background:linear-gradient(145deg,#17191f,#101116);border:1px solid rgba(148,163,184,.2);border-radius:14px}
+.aba-compare-clean .aba-compare-top{align-items:center;margin-bottom:16px}
+.aba-compare-clean .aba-compare-title{font-size:15px;letter-spacing:0}
+.aba-compare-clean .aba-compare-sub{font-size:11px;color:#aeb4bf}
+.aba-compare-clean .aba-compare-month{font-size:9px;white-space:nowrap}
+.aba-compare-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.aba-kpi{padding:13px 15px;border:1px solid #343944;border-radius:10px;background:rgba(255,255,255,.035);min-width:0}
+.aba-kpi span{display:block;font-size:9px;font-weight:800;letter-spacing:.8px;color:#aeb4bf}
+.aba-kpi b{display:block;margin:7px 0 3px;font:700 24px var(--f-num);color:#fff;overflow-wrap:anywhere}
+.aba-kpi small{font-size:10px;color:#a1a1aa}
+.aba-kpi.kpi-result{border-top:3px solid #5b8def}.aba-kpi.kpi-meta{border-top:3px solid #d94b5b}.aba-kpi.kpi-performance{border-top:3px solid #20a99a}
+.aba-compare-section-title,.aba-treatment-section-label{font-size:9px;font-weight:800;letter-spacing:1px;color:#9ca3af;margin:0 0 9px}
+.aba-compare-clean .aba-compare-sources{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.aba-compare-clean .aba-compare-source{padding:12px 13px;background:rgba(255,255,255,.025)}
+.aba-compare-clean .aba-compare-source h4{font-size:9px;margin-bottom:11px}
+.aba-source-line{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.aba-source-line:last-child{border-bottom:0}
+.aba-source-line span{font-size:10px;color:#aeb4bf;line-height:1.35}
+.aba-source-line b{font:700 13px var(--f-num);color:#f4f4f5;text-align:right;overflow-wrap:anywhere}
+.aba-compare-clean .aba-compare-caption{font-size:9px;line-height:1.45}
+.aba-compare-clean .aba-compare-result{margin-top:11px;padding:13px 15px;background:#20232b;border-color:#373c47}
+.aba-compare-clean .aba-compare-result-title{font-size:9px;letter-spacing:.9px}
+.aba-compare-clean .aba-compare-result-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.aba-compare-clean .aba-compare-result-item span{font-size:9px;text-transform:none;letter-spacing:0}
+.aba-compare-clean .aba-compare-result-item b{font-size:13px}
+.aba-compare-clean .aba-compare-conclusion{font-size:11px;padding:10px 12px}
+.aba-treatment-section-label{margin:8px 0 2px;color:#d1d5db}
+.aba-treatment-grid{row-gap:13px}
+@media(max-width:760px){.aba-compare-kpis,.aba-compare-clean .aba-compare-sources{grid-template-columns:1fr}.aba-compare-clean .aba-compare-result-grid{grid-template-columns:1fr}.aba-compare-clean .aba-compare-top{align-items:flex-start}.aba-compare-clean .aba-compare-month{width:100%;justify-content:space-between}}
+
 </style>
 </head>
 <body>
@@ -4940,48 +4972,49 @@ Object.defineProperty(window, 'DIVERGENCIAS_FROTA', { get: () => DIVERGENCIAS_FR
         <div class="aba-treatment-head"><div><h3>Tratativa e plano de ação</h3><p>Prefixo ${safe(prefix)} · ${safe(contract)} · registro sincronizado no banco</p></div><span class="aba-treatment-state">${safe(statusLabel(row?.status || 'pendente'))}</span></div>
         <form id="abaTreatmentForm">
           <div class="aba-treatment-grid">
-            <div class="aba-treatment-field full"><label for="abaReport">Relatório / diagnóstico</label><textarea id="abaReport" placeholder="Descreva o sinal identificado, evidências e contexto operacional…">${safe(row?.report || (String(prefix)==='1038'?'ANÁLISE ATUALIZADA EM 04/12/2026 — PREFIXO 1038\n\nGLOBUS — FONTE DE ABASTECIMENTO\nO arquivo 1038 CORRIGIDO.TXT contém 43 lançamentos entre 03/07 e 20/11: 18.058 km, 3.828,06 L pela soma das linhas detalhadas e R$ 26.590,27. O rodapé do relatório informa 3.828,07 L; a diferença de 0,01 L decorre do arredondamento do total impresso.\n\nOs abastecimentos de 18/11 (713 km e 111,22 L) e 20/11 (536 km e 102,06 L) somam 1.249 km e 213,28 L, equivalentes a 5,856 km/L calculados exclusivamente sobre esses lançamentos Globus. Esse resultado não é distância do rastreador.\n\nRASTREADOR — FONTE DE MOVIMENTAÇÃO\nJulho e agosto tiveram relatórios mensais normais. Julho: 1.780,7 km no rastreador contra 1.768 km no Globus (+12,7 km; +0,72%). Agosto: 4.002 km no rastreador contra 3.422 km no Globus (+580 km; +16,95%), divergência que exige conciliação. Setembro foi parcial: somente 2 eventos em 01/09, totalizando 0,1 km, com falhas de comunicação na maior parte dos dias. Outubro e novembro não reportaram; de 01/12 a 04/12 também não houve relatório.\n\nCONCLUSÃO\nJulho apresenta aderência próxima. Agosto deve ser revisado. Setembro não permite comparação mensal por cobertura parcial. Outubro, novembro e 01–04/12 não têm base do rastreador para comparação. Ausência de relatório não significa veículo parado ou 0 km. A situação Concluída refere-se à correção anterior do hodômetro; a divergência de agosto é um achado separado para conciliação.':''))}</textarea></div>
-            <section class="aba-compare">
+
+            <section class="aba-compare aba-compare-clean">
               <div class="aba-compare-top">
-                <div><div class="aba-compare-title">ANÁLISE COMPARATIVA · RESULTADO × META × RASTREADOR</div><div class="aba-compare-sub">O Globus calcula o consumo com quilômetros e litros abastecidos. O rastreador confirma a distância percorrida. A expectativa é a meta corporativa aplicada ao prefixo.</div></div>
-                <label class="aba-compare-month">PERÍODO <select id="abaComparisonMonth">${monthSelectHtml}</select></label>
+                <div><div class="aba-compare-title">ANÁLISE DO VEÍCULO</div><div class="aba-compare-sub">Resultado do abastecimento, referência corporativa e conferência da distância.</div></div>
+                <label class="aba-compare-month">MÊS ANALISADO <select id="abaComparisonMonth">${monthSelectHtml}</select></label>
               </div>
-              <div class="aba-compare-guide"><b>Como interpretar:</b> compare o KM/L do Globus com a meta. Depois confira se a quilometragem do Globus está próxima da quilometragem do rastreador. O rastreador não informa litros abastecidos e, sozinho, não calcula KM/L.</div>
+              <div class="aba-compare-kpis">
+                <div class="aba-kpi kpi-result"><span>CONSUMO GLOBUS</span><b id="abaCmpGlobusKmL">${fmtCompare(comparison.globusKmL,' km/L')}</b><small>Resultado calculado</small></div>
+                <div class="aba-kpi kpi-meta"><span>META DO PREFIXO</span><b id="abaCmpExpectedKmL">${fmtCompare(comparison.expectedKmL,' km/L')}</b><small>Referência corporativa</small></div>
+                <div class="aba-kpi kpi-performance"><span>VARIAÇÃO FRENTE À META</span><b id="abaCmpPerformance">${comparison.performancePct==null?'—':fmtCompare(comparison.performancePct,'%')}</b><small id="abaCmpConsumptionStatus">${consumptionStatusCaption(comparison)}</small></div>
+              </div>
+              <div class="aba-compare-section-title">CONFERÊNCIA DAS FONTES</div>
               <div class="aba-compare-sources">
                 <div class="aba-compare-source globus">
-                  <h4>1 · RESULTADO REAL — GLOBUS</h4>
-                  <div class="aba-compare-metric-label">Distância calculada nos abastecimentos</div><div class="aba-compare-value" id="abaCmpGlobusKm">${fmtCompare(comparison.globusKm,' km')}</div>
-                  <div class="aba-compare-metric-label">Combustível abastecido</div><div class="aba-compare-value small" id="abaCmpGlobusLiters">${fmtCompare(comparison.globusLiters,' L')}</div>
-                  <div class="aba-compare-metric-label">Consumo médio calculado</div><div class="aba-compare-value" id="abaCmpGlobusKmL">${fmtCompare(comparison.globusKmL,' km/L')}</div>
-                  <div class="aba-compare-explain">Este é o consumo observado: quilômetros registrados no Globus divididos pelos litros abastecidos no mesmo período.</div>
+                  <h4>GLOBUS · ABASTECIMENTOS</h4>
+                  <div class="aba-source-line"><span>Distância registrada</span><b id="abaCmpGlobusKm">${fmtCompare(comparison.globusKm,' km')}</b></div>
+                  <div class="aba-source-line"><span>Combustível abastecido</span><b id="abaCmpGlobusLiters">${fmtCompare(comparison.globusLiters,' L')}</b></div>
                 </div>
                 <div class="aba-compare-source tracker">
-                  <h4>2 · DISTÂNCIA — RASTREADOR</h4>
-                  <div class="aba-compare-metric-label">Quilometragem identificada</div><div class="aba-compare-value" id="abaCmpTrackerKm">${trackerKmCaption(comparison)}</div>
-                  <div class="aba-compare-caption" id="abaCmpTrackerDays">${trackerCoverageCaption(comparison)}</div>
-                  <div class="aba-compare-explain" id="abaCmpTrackerSource">${trackerSourceCaption(comparison)}. Serve para conferir a distância, não para calcular combustível.</div>
+                  <h4>RASTREADOR · MOVIMENTAÇÃO</h4>
+                  <div class="aba-source-line"><span>Distância identificada</span><b id="abaCmpTrackerKm">${trackerKmCaption(comparison)}</b></div>
+                  <p class="aba-compare-caption" id="abaCmpTrackerDays">${trackerCoverageCaption(comparison)}</p>
+                  <p class="aba-compare-caption" id="abaCmpTrackerSource">${trackerSourceCaption(comparison)}</p>
                 </div>
                 <div class="aba-compare-source expect">
-                  <h4>3 · META CORPORATIVA — EXPECTATIVA</h4>
-                  <div class="aba-compare-metric-label">Consumo esperado para este prefixo</div><div class="aba-compare-value" id="abaCmpExpectedKmL">${fmtCompare(comparison.expectedKmL,' km/L')}</div>
-                  <div class="aba-compare-metric-label">Litros esperados pela KM do Globus</div><div class="aba-compare-value small" id="abaCmpExpectedGlobus">${fmtCompare(comparison.expectedLitersGlobus,' L')}</div>
-                  <div class="aba-compare-caption">Cálculo: KM do Globus ÷ meta de KM/L.</div>
-                  <div class="aba-compare-metric-label">Litros teóricos pela KM do rastreador</div><div class="aba-compare-value small" id="abaCmpExpectedTracker">${fmtCompare(comparison.expectedLitersTracker,' L')}</div>
-                  <div class="aba-compare-caption">Referência independente; só aparece com relatório completo do rastreador.</div>
+                  <h4>EXPECTATIVA · META</h4>
+                  <div class="aba-source-line"><span>Litros previstos pela distância Globus</span><b id="abaCmpExpectedGlobus">${fmtCompare(comparison.expectedLitersGlobus,' L')}</b></div>
+                  <div class="aba-source-line"><span>Litros teóricos pela distância rastreador</span><b id="abaCmpExpectedTracker">${fmtCompare(comparison.expectedLitersTracker,' L')}</b></div>
                 </div>
               </div>
               <div class="aba-compare-result">
-                <div class="aba-compare-result-title">O QUE A COMPARAÇÃO MOSTRA</div>
+                <div class="aba-compare-result-title">LEITURA DA ANÁLISE</div>
                 <div class="aba-compare-result-grid">
-                  <div class="aba-compare-result-item"><span>Diferença de distância · Rastreador − Globus</span><b id="abaCmpDeltaKm">${trackerDeltaCaption(comparison,comparison.kmDifference,' km')}</b></div>
-                  <div class="aba-compare-result-item"><span>Diferença de combustível · Globus − esperado pela KM Globus</span><b id="abaCmpDeltaLiters">${fmtCompare(comparison.litersDifference,' L')}</b></div>
-                  <div class="aba-compare-result-item"><span>Desempenho frente à meta de KM/L</span><b id="abaCmpPerformance">${comparison.performancePct==null?'—':fmtCompare(comparison.performancePct,'%')}</b></div>
+                  <div class="aba-compare-result-item"><span>Diferença de distância · rastreador x Globus</span><b id="abaCmpDeltaKm">${trackerDeltaCaption(comparison,comparison.kmDifference,' km')}</b></div>
+                  <div class="aba-compare-result-item"><span>Diferença de combustível x esperado</span><b id="abaCmpDeltaLiters">${fmtCompare(comparison.litersDifference,' L')}</b></div>
                 </div>
                 <div class="aba-compare-conclusion neutral" id="abaCmpConclusion">${comparison.consumptionConclusion}</div>
-                <div class="aba-compare-foot"><b id="abaCmpConsumptionStatus">${consumptionStatusCaption(comparison)}</b> · Diferença positiva de litros significa que o Globus registrou mais combustível que o esperado; negativa significa menos. Divergência de quilometragem é alerta de conciliação, não prova automática de irregularidade.</div>
+                <div class="aba-compare-foot" id="abaCmpPeriod">${trackerPeriodCaption(comparison)}. Sem relatório ou com cobertura parcial, não há confronto válido de distância.</div>
               </div>
-              <div class="aba-compare-foot">Período selecionado: <b id="abaCmpPeriod">${trackerPeriodCaption(comparison)}</b>. Sem relatório ou com cobertura parcial, a distância do rastreador não é tratada como zero e o confronto entre fontes fica indisponível.</div>
             </section>
+            <div class="aba-treatment-section-label">REGISTRO DA ANÁLISE</div>
+            ${''}
+            <div class="aba-treatment-field full"><label for="abaReport">Relatório / diagnóstico</label><textarea id="abaReport" placeholder="Descreva o sinal identificado, evidências e contexto operacional…">${safe(row?.report || (String(prefix)==='1038'?'ANÁLISE ATUALIZADA EM 04/12/2026 — PREFIXO 1038\n\nGLOBUS — FONTE DE ABASTECIMENTO\nO arquivo 1038 CORRIGIDO.TXT contém 43 lançamentos entre 03/07 e 20/11: 18.058 km, 3.828,06 L pela soma das linhas detalhadas e R$ 26.590,27. O rodapé do relatório informa 3.828,07 L; a diferença de 0,01 L decorre do arredondamento do total impresso.\n\nOs abastecimentos de 18/11 (713 km e 111,22 L) e 20/11 (536 km e 102,06 L) somam 1.249 km e 213,28 L, equivalentes a 5,856 km/L calculados exclusivamente sobre esses lançamentos Globus. Esse resultado não é distância do rastreador.\n\nRASTREADOR — FONTE DE MOVIMENTAÇÃO\nJulho e agosto tiveram relatórios mensais normais. Julho: 1.780,7 km no rastreador contra 1.768 km no Globus (+12,7 km; +0,72%). Agosto: 4.002 km no rastreador contra 3.422 km no Globus (+580 km; +16,95%), divergência que exige conciliação. Setembro foi parcial: somente 2 eventos em 01/09, totalizando 0,1 km, com falhas de comunicação na maior parte dos dias. Outubro e novembro não reportaram; de 01/12 a 04/12 também não houve relatório.\n\nCONCLUSÃO\nJulho apresenta aderência próxima. Agosto deve ser revisado. Setembro não permite comparação mensal por cobertura parcial. Outubro, novembro e 01–04/12 não têm base do rastreador para comparação. Ausência de relatório não significa veículo parado ou 0 km. A situação Concluída refere-se à correção anterior do hodômetro; a divergência de agosto é um achado separado para conciliação.':''))}</textarea></div>
             <div class="aba-treatment-field full"><label for="abaActionPlan">Plano de ação</label><textarea id="abaActionPlan" placeholder="Ações necessárias, verificações e providências…">${safe(row?.action_plan || (String(prefix)==='1038'?'Corrigir a leitura do hodômetro no lançamento de origem do Globus com base na sequência das DANFEs posteriores; reprocessar os indicadores semanais e acumulados do prefixo 1038; manter os litros, valores e cupons originais; conferir a continuidade do hodômetro nas próximas DANFEs; registrar a correção no histórico da tratativa. Não aplicar ajuste manual de quilometragem no comparativo.':''))}</textarea></div>
             <div class="aba-treatment-field"><label for="abaTreatmentStatus">Situação</label><select id="abaTreatmentStatus">
               ${[['pendente','Pendente'],['em_andamento','Em andamento'],['aguardando','Aguardando'],['concluida','Concluída'],['suspensa','Suspensa']].map(([v,l])=>'<option value="'+v+'" '+((row?.status||'pendente')===v?'selected':'')+'>'+l+'</option>').join('')}
