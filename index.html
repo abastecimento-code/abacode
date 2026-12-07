@@ -971,6 +971,39 @@ body.aba-auth-required .page{visibility:hidden;pointer-events:none}
 .aba-treatment-grid{row-gap:13px}
 @media(max-width:760px){.aba-compare-kpis,.aba-compare-clean .aba-compare-sources{grid-template-columns:1fr}.aba-compare-clean .aba-compare-result-grid{grid-template-columns:1fr}.aba-compare-clean .aba-compare-top{align-items:flex-start}.aba-compare-clean .aba-compare-month{width:100%;justify-content:space-between}}
 
+
+/* PAINEL INTEGRADO DO VEÍCULO — quatro áreas simultâneas */
+.aba-vehicle-dashboard{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;align-items:stretch;margin:2px 0 8px}
+.aba-vehicle-panel{min-width:0;overflow:hidden;padding:15px;border:1px solid rgba(148,163,184,.2);border-radius:13px;background:linear-gradient(150deg,rgba(25,27,33,.97),rgba(14,15,19,.97));color:#f4f4f5;box-shadow:0 12px 28px rgba(0,0,0,.14)}
+.aba-vehicle-panel>header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:13px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.09)}
+.aba-vehicle-panel>header>div{display:flex;align-items:flex-start;gap:9px;min-width:0}
+.aba-vehicle-index{display:grid;place-items:center;flex:0 0 27px;height:27px;border:1px solid rgba(220,48,67,.45);border-radius:7px;color:#f07180;font:800 10px var(--f-num)}
+.aba-vehicle-panel h3{margin:1px 0 4px;color:#fff;font-size:13px;font-weight:800;letter-spacing:.1px}
+.aba-vehicle-panel header p{margin:0;color:#9ca3af;font-size:9px;line-height:1.4}
+.aba-vehicle-source{padding:4px 7px;border:1px solid rgba(255,255,255,.12);border-radius:5px;color:#b8bdc7;font-size:8px;font-weight:800;letter-spacing:.65px;white-space:nowrap}
+.aba-vehicle-empty{display:flex;flex-direction:column;gap:6px;justify-content:center;min-height:112px;padding:13px;border:1px dashed rgba(148,163,184,.25);border-radius:9px;background:rgba(255,255,255,.018)}
+.aba-vehicle-empty b{color:#e5e7eb;font-size:10px;line-height:1.45}
+.aba-vehicle-empty span{color:#9ca3af;font-size:9px;line-height:1.55}
+.aba-vehicle-foot,.aba-vehicle-note{margin-top:10px;color:#9299a5;font-size:9px;line-height:1.55}
+.aba-vehicle-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.aba-vehicle-metrics>div{min-width:0;padding:10px;border:1px solid rgba(255,255,255,.08);border-radius:8px;background:rgba(255,255,255,.025)}
+.aba-vehicle-metrics span{display:block;color:#9ca3af;font-size:8px;font-weight:800;letter-spacing:.5px}
+.aba-vehicle-metrics b{display:block;margin-top:6px;color:#f4f4f5;font:700 15px var(--f-num);overflow-wrap:anywhere}
+.aba-vehicle-bars{display:grid;gap:10px;margin-top:14px}
+.aba-vehicle-bars>div{display:grid;grid-template-columns:86px minmax(0,1fr);gap:9px;align-items:center}
+.aba-vehicle-bars label{color:#b9bec8;font-size:9px}
+.aba-vehicle-bars span{height:8px;overflow:hidden;border-radius:10px;background:#292c34}
+.aba-vehicle-bars i{display:block;height:100%;border-radius:10px;background:#d83a4e}
+.aba-vehicle-bars i.globus{background:#8b929f}
+.aba-panel-fuel{grid-column:1/-1}
+.aba-panel-fuel>.aba-vehicle-panel-body{min-width:0}
+.aba-panel-fuel .monthly-overview{margin-top:0}
+.aba-panel-fuel .monthly-weeks-grid{grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}
+.aba-panel-fuel .monthly-flow-chart{max-width:100%;overflow-x:auto}
+.aba-panel-fuel .monthly-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:900px){.aba-vehicle-dashboard{grid-template-columns:1fr}.aba-panel-fuel{grid-column:auto}}
+@media(max-width:600px){.aba-vehicle-panel{padding:12px}.aba-vehicle-metrics{grid-template-columns:1fr}.aba-panel-fuel .monthly-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 </style>
 </head>
 <body>
@@ -3364,7 +3397,7 @@ function renderDrill() {
     sub.textContent = 'Lançamentos registrados em ' + state.drillDiaKey;
     body.innerHTML = renderNivel5(state.drillPrefixo, state.drillDiaKey);
   }
-  if (state.drillPrefixo && window.abaRenderTreatmentPanel) window.abaRenderTreatmentPanel(state.drillPrefixo, body);
+  // A análise mensal agora apresenta os quatro painéis operacionais; tratativas não são renderizadas nesta tela.
 }
 
 function alternarEvolucaoVerso(event) {
@@ -3397,7 +3430,7 @@ function renderEvolucaoVerso() {
   alvo.innerHTML=(state.drillNivel>1?'<div class="evolucao-face-head"><div><strong>'+titulo+'</strong><span>'+subtitulo+'</span></div><button type="button" class="flip-trigger flip-voltar" onclick="drillVoltar()" aria-label="Voltar um nível na evolução">← <span>Voltar</span></button></div>':'')+conteudo;
   alvo.querySelector('#selContratoDrill')?.addEventListener('change',e=>{state.drillContrato=e.target.value;renderEvolucaoVerso();});
   alvo.querySelector('#selMesAnalise')?.addEventListener('change',e=>{state.drillMesKey=e.target.value;renderEvolucaoVerso();});
-  if (state.drillPrefixo && window.abaRenderTreatmentPanel) window.abaRenderTreatmentPanel(state.drillPrefixo, alvo);
+  // A análise mensal agora apresenta os quatro painéis operacionais; tratativas não são renderizadas nesta tela.
 }
 function abrirModalInvestigacao() {
   const m=document.getElementById('modalInvestigacao');
@@ -3587,10 +3620,24 @@ function renderNivel2(p) {
     const fim=todoPeriodo?s.fim:(s.fim>mes.fim?mes.fim:s.fim), semanaParcial=fim>DATA_REF;
     html+=renderCardSemanaMes({...s,fim},v.exp,todoPeriodo?'todos':mes.key,semanaParcial);
   });
+  html+='</div>';
+  const abastecimentoHtml=html;
   const audit=calcularAuditoria(p,'acumulado');
-  if(audit) html+=`</div><div class="audit-nota" style="margin-top:14px"><b>Conferência complementar — Rastreador × Globus</b><br>Rastreador: ${fmtKmNum(audit.kmRast)} km · Globus: ${fmtKmNum(audit.kmGlobus)} km · diferença: ${fmtKmNum(audit.deltaKm)} km (${fmt1(audit.deltaKmPct)}%) · ${audit.rastDiasComDados}/${audit.rastDiasEsperados} dias com dados · ${audit.rastFalhas} falhas.</div>`;
-  else html+='</div>';
-  return html;
+  let rastreadorHtml='';
+  if(audit){
+    const maxKm=Math.max(Number(audit.kmRast)||0,Number(audit.kmGlobus)||0,1);
+    const rastW=Math.max(2,Math.min(100,(Number(audit.kmRast)||0)/maxKm*100));
+    const globW=Math.max(2,Math.min(100,(Number(audit.kmGlobus)||0)/maxKm*100));
+    rastreadorHtml=`<div class="aba-vehicle-metrics"><div><span>RASTREADOR</span><b>${fmtKmNum(audit.kmRast)} km</b></div><div><span>GLOBUS</span><b>${fmtKmNum(audit.kmGlobus)} km</b></div><div><span>DIFERENÇA</span><b>${fmtKmNum(audit.deltaKm)} km</b></div></div><div class="aba-vehicle-bars"><div><label>Rastreador</label><span><i style="width:${rastW}%"></i></span></div><div><label>Globus</label><span><i class="globus" style="width:${globW}%"></i></span></div></div><div class="aba-vehicle-note">${audit.rastDiasComDados}/${audit.rastDiasEsperados} dias com dados · ${audit.rastFalhas} falhas registradas. A comparação depende da cobertura do relatório e não confirma, isoladamente, erro de hodômetro ou irregularidade.</div>`;
+  } else {
+    rastreadorHtml='<div class="aba-vehicle-empty"><b>Relatório de rastreador não disponível para este veículo/período.</b><span>Sem cobertura documentada, a quilometragem não será estimada nem tratada como zero.</span></div>';
+  }
+  return `<div class="aba-vehicle-dashboard">
+    <section class="aba-vehicle-panel aba-panel-maintenance"><header><div><span class="aba-vehicle-index">01</span><div><h3>Manutenção mecânica</h3><p>Serviços, falhas e intervenções realizadas</p></div></div><span class="aba-vehicle-source">HISTÓRICO</span></header><div class="aba-vehicle-empty"><b>Histórico de manutenção ainda não recebido.</b><span>Quando você enviar ordens de serviço, revisões, peças substituídas, datas e quilometragens, os registros serão organizados cronologicamente e convertidos em indicadores de recorrência e evolução.</span></div><div class="aba-vehicle-foot">Leituras previstas: ocorrências por sistema · intervalo entre intervenções · reincidência de defeitos</div></section>
+    <section class="aba-vehicle-panel aba-panel-driving"><header><div><span class="aba-vehicle-index">02</span><div><h3>Condução</h3><p>Escala e responsabilidade por motorista</p></div></div><span class="aba-vehicle-source">ESCALA</span></header><div class="aba-vehicle-empty"><b>Escala de motoristas ainda não recebida para este veículo.</b><span>Com os períodos e nomes da escala, será possível relacionar cada motorista aos intervalos de consumo e aos dados de operação, respeitando a cobertura disponível.</span></div><div class="aba-vehicle-foot">Leituras previstas: motorista por período · consumo por responsabilidade · mudanças de padrão</div></section>
+    <section class="aba-vehicle-panel aba-panel-tracker"><header><div><span class="aba-vehicle-index">03</span><div><h3>Rastreador</h3><p>Movimentação, cobertura e qualidade do sinal</p></div></div><span class="aba-vehicle-source">TELEMETRIA</span></header>${rastreadorHtml}</section>
+    <section class="aba-vehicle-panel aba-panel-fuel"><header><div><span class="aba-vehicle-index">04</span><div><h3>Abastecimentos</h3><p>Globus · consumo e evolução por período</p></div></div><span class="aba-vehicle-source">GLOBUS</span></header>${abastecimentoHtml}</section>
+  </div>`;
 }
 
 function renderNivel3(p, mesKey) {
