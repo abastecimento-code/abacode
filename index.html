@@ -912,8 +912,33 @@ body.aba-auth-required .page{visibility:hidden;pointer-events:none}
 @media(max-width:640px){.aba-treatment-grid{grid-template-columns:1fr}.aba-treatment-field.full{grid-column:auto}.aba-treatment-panel{padding:13px}}
 
 
-/* CONFRONTO GLOBUS × RASTREADOR × EXPECTATIVA */
-.aba-compare{grid-column:1/-1;margin:4px 0 8px;padding:15px;border:1px solid rgba(239,68,68,.25);border-radius:12px;background:linear-gradient(145deg,#18191e,#0f1014)}.aba-compare-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}.aba-compare-title{font-size:12px;font-weight:800;color:#fff}.aba-compare-sub{font-size:9px;color:#9ca3af;margin-top:3px}.aba-compare-month{display:flex;align-items:center;gap:7px;font-size:9px;color:#a1a1aa;font-weight:800}.aba-compare-month select,.aba-compare-field input,.aba-compare-field select,.aba-compare-field textarea{background:#101217;color:#f4f4f5;border:1px solid #3a3d46;border-radius:7px;padding:8px;font:10px var(--f-ui)}.aba-compare-sources,.aba-compare-deltas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.aba-compare-source{min-width:0;padding:11px;border:1px solid #34363e;border-radius:9px;background:rgba(255,255,255,.025)}.aba-compare-source h4{font-size:9px;letter-spacing:.8px;color:#b8bbc4;margin-bottom:7px}.aba-compare-source.globus{border-top:2px solid #5b8def}.aba-compare-source.tracker{border-top:2px solid #20a99a}.aba-compare-source.expect{border-top:2px solid #d94b5b}.aba-compare-value{font:700 19px var(--f-num);color:#fff}.aba-compare-caption{font-size:9px;color:#8f929c;margin-top:4px}.aba-compare-deltas{margin-top:9px}.aba-compare-delta{padding:9px 10px;border-radius:8px;background:#202229}.aba-compare-delta span{display:block;font-size:8px;color:#a1a1aa;text-transform:uppercase}.aba-compare-delta b{display:block;margin-top:4px;font:700 13px var(--f-num);color:#f4f4f5}@media(max-width:680px){.aba-compare-sources,.aba-compare-deltas{grid-template-columns:1fr}.aba-compare-month{width:100%;justify-content:space-between}}
+/* COMPARATIVO GERENCIAL */
+.aba-compare{grid-column:1/-1;margin:4px 0 8px;padding:16px;border:1px solid rgba(239,68,68,.25);border-radius:12px;background:linear-gradient(145deg,#18191e,#0f1014);color:#f4f4f5}
+.aba-compare-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:13px;align-items:flex-start}
+.aba-compare-title{font-size:13px;font-weight:800;color:#fff;letter-spacing:.2px}
+.aba-compare-sub{font-size:10px;color:#a1a1aa;margin-top:4px;max-width:760px;line-height:1.5}
+.aba-compare-month{display:flex;align-items:center;gap:8px;font-size:9px;color:#c4c4cc;font-weight:800}
+.aba-compare-month select{background:#101217;color:#f4f4f5;border:1px solid #3a3d46;border-radius:7px;padding:8px;font:10px var(--f-ui)}
+.aba-compare-guide{padding:10px 12px;margin-bottom:12px;border:1px solid #34363e;border-radius:9px;background:rgba(255,255,255,.035);font-size:10px;line-height:1.55;color:#c4c4cc}
+.aba-compare-guide b{color:#fff}
+.aba-compare-sources{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.aba-compare-source{min-width:0;padding:13px;border:1px solid #34363e;border-radius:9px;background:rgba(255,255,255,.025)}
+.aba-compare-source h4{font-size:9px;letter-spacing:.8px;color:#d0d2d8;margin-bottom:9px}
+.aba-compare-source.globus{border-top:2px solid #5b8def}.aba-compare-source.tracker{border-top:2px solid #20a99a}.aba-compare-source.expect{border-top:2px solid #d94b5b}
+.aba-compare-metric-label{font-size:9px;color:#a1a1aa;margin-top:7px}
+.aba-compare-value{font:700 19px var(--f-num);color:#fff;overflow-wrap:anywhere}
+.aba-compare-value.small{font-size:15px;margin-top:3px}
+.aba-compare-caption{font-size:9px;color:#a1a1aa;margin-top:4px;line-height:1.45}
+.aba-compare-explain{font-size:10px;color:#d4d4d8;line-height:1.5;margin-top:9px;padding-top:8px;border-top:1px solid #34363e}
+.aba-compare-result{margin-top:11px;padding:13px;border-radius:9px;border:1px solid #45404a;background:#202229}
+.aba-compare-result-title{font-size:10px;font-weight:800;color:#fff;letter-spacing:.5px;margin-bottom:9px}
+.aba-compare-result-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.aba-compare-result-item{min-width:0}.aba-compare-result-item span{display:block;font-size:8px;color:#a1a1aa;text-transform:uppercase;letter-spacing:.4px;line-height:1.4}
+.aba-compare-result-item b{display:block;margin-top:4px;font:700 14px var(--f-num);color:#fff;overflow-wrap:anywhere}
+.aba-compare-conclusion{font-size:10px;line-height:1.55;color:#e5e7eb;margin-top:10px;padding:9px 11px;border-radius:7px;background:rgba(255,255,255,.045)}
+.aba-compare-conclusion.good{border-left:3px solid #20a99a}.aba-compare-conclusion.warn{border-left:3px solid #d94b5b}.aba-compare-conclusion.neutral{border-left:3px solid #9ca3af}
+.aba-compare-foot{font-size:9px;color:#9ca3af;line-height:1.5;margin-top:9px}
+@media(max-width:680px){.aba-compare-sources,.aba-compare-result-grid{grid-template-columns:1fr}.aba-compare-month{width:100%;justify-content:space-between}}
 </style>
 </head>
 <body>
@@ -4831,65 +4856,59 @@ Object.defineProperty(window, 'DIVERGENCIAS_FROTA', { get: () => DIVERGENCIAS_FR
   }
   function monthBounds(key){if(!/^\d{4}-\d{2}$/.test(key||''))return null;const [y,m]=key.split('-').map(Number);return {start:new Date(y,m-1,1),end:new Date(y,m,0),days:new Date(y,m,0).getDate()};}
   function comparisonSnapshot(prefix,key,data,row){
-    const bounds=monthBounds(key),exp=Number(prefix)>=500&&Number(prefix)<=699?9:3;
-    if(!bounds)return {bounds:null,expectedKmL:exp};
+    const bounds=monthBounds(key),expectedKmL=Number(prefix)>=500&&Number(prefix)<=699?9:3;
+    if(!bounds)return {bounds:null,expectedKmL,trackerStatus:'not_reported',consumptionStatus:'no_data',consumptionConclusion:'Selecione um período para calcular a comparação.'};
     const fills=fillsNoPeriodo(String(prefix),bounds.start,bounds.end),globus=fills.length?agregarPeriodo(fills):null;
     const tm=data?.months?.find(m=>m.key===key)||null,days=(data?.days||[]).filter(d=>d.date?.startsWith(key));
-    const imported=tm&&tm.total_km!=null&&Number.isFinite(Number(tm.total_km))?Number(tm.total_km):null;
-    const tracker=imported,trackerStatus=tm?.coverage_status||(tm?'reported':'not_reported');
-    const comparable=trackerStatus==='reported'||trackerStatus==='complete';
+    const trackerKm=tm&&tm.total_km!=null&&Number.isFinite(Number(tm.total_km))?Number(tm.total_km):null;
+    const trackerStatus=tm?.coverage_status||(tm?'reported':'not_reported');
+    const trackerComparable=(trackerStatus==='reported'||trackerStatus==='complete')&&trackerKm!=null;
     const trackerDaysWithEvents=tm?.days_with_events===null?null:(tm?.days_with_events??(days.length?days.length:null));
-    return {bounds,globus,trackerMonth:tm,trackerKmImported:imported,trackerKm:tracker,trackerRecords:tm?.records??null,trackerDaysWithEvents,trackerStatus,expectedKmL:exp,expectedLiters:tracker!=null&&comparable?tracker/exp:null,kmDivergence:comparable&&tracker!=null&&globus?.km!=null?tracker-globus.km:null,litersDivergence:comparable&&tracker!=null&&globus?.litros!=null?globus.litros-tracker/exp:null};
+    const globusKm=globus?.km!=null&&Number.isFinite(Number(globus.km))?Number(globus.km):null;
+    const globusLiters=globus?.litros!=null&&Number.isFinite(Number(globus.litros))?Number(globus.litros):null;
+    const globusKmL=globus?.kmL!=null&&Number.isFinite(Number(globus.kmL))?Number(globus.kmL):(globusKm>0&&globusLiters!=null?globusKm/globusLiters:null);
+    const expectedLitersGlobus=globusKm!=null?globusKm/expectedKmL:null;
+    const expectedLitersTracker=trackerComparable?trackerKm/expectedKmL:null;
+    const litersDifference=globusLiters!=null&&expectedLitersGlobus!=null?globusLiters-expectedLitersGlobus:null;
+    const kmDifference=trackerComparable&&globusKm!=null?trackerKm-globusKm:null;
+    const performancePct=globusKmL!=null&&expectedKmL>0?((globusKmL/expectedKmL)-1)*100:null;
+    let consumptionStatus='no_data',consumptionConclusion='Sem dados suficientes do Globus para avaliar o consumo neste mês.';
+    if(globusKmL!=null){
+      if(Math.abs(globusKmL-expectedKmL)<=0.05){consumptionStatus='on_target';consumptionConclusion='Consumo dentro da expectativa: o resultado do Globus está próximo da meta corporativa.';}
+      else if(globusKmL>expectedKmL){consumptionStatus='above';consumptionConclusion='KM/L acima da meta: o veículo percorreu mais quilômetros por litro do que a expectativa corporativa.';}
+      else{consumptionStatus='below';consumptionConclusion='KM/L abaixo da meta: o veículo consumiu mais litros por quilômetro do que a expectativa corporativa. Recomenda-se investigar.';}
+    }
+    return {bounds,globus,trackerMonth:tm,trackerKm,trackerStatus,trackerComparable,trackerRecords:tm?.records??null,trackerDaysWithEvents,expectedKmL,globusKm,globusLiters,globusKmL,expectedLitersGlobus,expectedLitersTracker,litersDifference,kmDifference,performancePct,consumptionStatus,consumptionConclusion};
   }
   function fmtCompare(v,s=''){return v==null||!Number.isFinite(Number(v))?'—':Number(v).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})+s;}
+  function consumptionStatusCaption(x){
+    if(x.consumptionStatus==='above')return 'ACIMA DA META · MAIS KM/L';
+    if(x.consumptionStatus==='below')return 'ABAIXO DA META · MENOS KM/L';
+    if(x.consumptionStatus==='on_target')return 'DENTRO DA META';
+    return 'SEM DADOS';
+  }
   function updateComparisonPreview(panel,prefix,data){
     const key=panel.querySelector('#abaComparisonMonth')?.value||'',x=comparisonSnapshot(prefix,key,data,null);
     const set=(id,v)=>{const e=panel.querySelector('#'+id);if(e)e.textContent=v;};
-    set('abaCmpGlobusKm',fmtCompare(x.globus?.km,' km'));
-    set('abaCmpGlobusLiters',fmtCompare(x.globus?.litros,' L'));
-    set('abaCmpGlobusKmL',fmtCompare(x.globus?.kmL,' km/L'));
-    set('abaCmpTrackerKm',trackerKmCaption(x));
-    set('abaCmpTrackerDays',trackerCoverageCaption(x));
-    set('abaCmpTrackerSource',trackerSourceCaption(x));
-    set('abaCmpExpected',fmtCompare(x.expectedLiters,' L'));
-    set('abaCmpExpectedCaption',trackerExpectedCaption(x));
-    set('abaCmpDeltaKm',trackerDeltaCaption(x,x.kmDivergence,' km'));
-    set('abaCmpDeltaLiters',trackerDeltaCaption(x,x.litersDivergence,' L'));
-    set('abaCmpPeriod',trackerPeriodCaption(x));
+    set('abaCmpGlobusKm',fmtCompare(x.globusKm,' km'));set('abaCmpGlobusLiters',fmtCompare(x.globusLiters,' L'));set('abaCmpGlobusKmL',fmtCompare(x.globusKmL,' km/L'));
+    set('abaCmpTrackerKm',trackerKmCaption(x));set('abaCmpTrackerDays',trackerCoverageCaption(x));set('abaCmpTrackerSource',trackerSourceCaption(x));
+    set('abaCmpExpectedKmL',fmtCompare(x.expectedKmL,' km/L'));set('abaCmpExpectedGlobus',fmtCompare(x.expectedLitersGlobus,' L'));set('abaCmpExpectedTracker',fmtCompare(x.expectedLitersTracker,' L'));
+    set('abaCmpDeltaKm',trackerDeltaCaption(x,x.kmDifference,' km'));set('abaCmpDeltaLiters',fmtCompare(x.litersDifference,' L'));
+    set('abaCmpPerformance',x.performancePct==null?'—':fmtCompare(x.performancePct,'%'));set('abaCmpConsumptionStatus',consumptionStatusCaption(x));set('abaCmpConclusion',x.consumptionConclusion);set('abaCmpPeriod',trackerPeriodCaption(x));
+    const conclusion=panel.querySelector('#abaCmpConclusion');if(conclusion)conclusion.className='aba-compare-conclusion '+(x.consumptionStatus==='above'||x.consumptionStatus==='on_target'?'good':x.consumptionStatus==='below'?'warn':'neutral');
   }
-
   function trackerCoverageCaption(x){
-    if(x.trackerStatus==='not_reported')return 'Nenhum relatório recebido neste período';
-    if(x.trackerStatus==='partial')return 'Cobertura parcial · '+(x.trackerDaysWithEvents==null?'dias com registros não consolidados':x.trackerDaysWithEvents+' dia(s) com registros')+' · '+(x.trackerRecords==null?'eventos não informados':x.trackerRecords+' eventos')+' · falhas de comunicação em grande parte do mês';
+    if(x.trackerStatus==='not_reported')return 'Nenhum relatório recebido neste período. Isso não significa veículo parado.';
+    if(x.trackerStatus==='partial')return 'Cobertura parcial · '+(x.trackerDaysWithEvents==null?'dias com registros não consolidados':x.trackerDaysWithEvents+' dia(s) com registros')+' · '+(x.trackerRecords==null?'eventos não informados':x.trackerRecords+' eventos')+'. Não usar como total mensal.';
     if(x.trackerDaysWithEvents==null)return 'Relatório mensal recebido · resumo consolidado';
     return x.trackerDaysWithEvents+' dia(s) com eventos · '+(x.trackerRecords==null?'detalhe diário não consolidado':x.trackerRecords+' registros');
   }
-  function trackerKmCaption(x){
-    if(x.trackerStatus==='not_reported')return 'Sem relatório';
-    const value=fmtCompare(x.trackerKm,' km');
-    return x.trackerStatus==='partial'?value+' · parcial':value;
-  }
-  function trackerExpectedCaption(x){
-    if(x.trackerStatus==='not_reported')return 'Sem base do rastreador';
-    if(x.trackerStatus==='partial')return 'Sem estimativa mensal · relatório parcial';
-    return 'Litros esperados pela KM do rastreador';
-  }
-  function trackerDeltaCaption(x,value,suffix){
-    if(x.trackerStatus==='not_reported')return 'Sem relatório';
-    if(x.trackerStatus==='partial')return 'Não comparável · cobertura parcial';
-    return fmtCompare(value,suffix);
-  }
-  function trackerPeriodCaption(x){
-    if(x.trackerStatus==='not_reported')return 'Sem relatório do rastreador';
-    if(x.trackerStatus==='partial')return 'Mês com cobertura parcial';
-    return x.bounds?x.bounds.days+' dias no calendário':'Selecione um mês';
-  }
+  function trackerKmCaption(x){if(x.trackerStatus==='not_reported')return 'Sem relatório';const value=fmtCompare(x.trackerKm,' km');return x.trackerStatus==='partial'?value+' · parcial':value;}
+  function trackerDeltaCaption(x,value,suffix){if(x.trackerStatus==='not_reported')return 'Sem relatório';if(x.trackerStatus==='partial')return 'Não comparável · cobertura parcial';return fmtCompare(value,suffix);}
+  function trackerPeriodCaption(x){if(x.trackerStatus==='not_reported')return 'Sem relatório do rastreador';if(x.trackerStatus==='partial')return 'Mês com cobertura parcial · confronto suspenso';return x.bounds?x.bounds.days+' dias no calendário':'Selecione um mês';}
   function trackerSourceCaption(x){
     if(x.trackerStatus==='not_reported')return 'Fonte: nenhum relatório recebido';
-    const m=x.trackerMonth||{};
-    if(m.source_file)return 'Fonte: '+m.source_file.split('/').pop();
-    if(m.source)return 'Fonte: '+m.source;
-    return 'Fonte: resumo mensal';
+    const m=x.trackerMonth||{};if(m.source_file)return 'Fonte: '+m.source_file.split('/').pop();if(m.source)return 'Fonte: '+m.source;return 'Fonte: resumo mensal';
   }
 
   function statusLabel(status) {
@@ -4923,13 +4942,45 @@ Object.defineProperty(window, 'DIVERGENCIAS_FROTA', { get: () => DIVERGENCIAS_FR
           <div class="aba-treatment-grid">
             <div class="aba-treatment-field full"><label for="abaReport">Relatório / diagnóstico</label><textarea id="abaReport" placeholder="Descreva o sinal identificado, evidências e contexto operacional…">${safe(row?.report || (String(prefix)==='1038'?'ANÁLISE ATUALIZADA EM 04/12/2026 — PREFIXO 1038\n\nGLOBUS — FONTE DE ABASTECIMENTO\nO arquivo 1038 CORRIGIDO.TXT contém 43 lançamentos entre 03/07 e 20/11: 18.058 km, 3.828,06 L pela soma das linhas detalhadas e R$ 26.590,27. O rodapé do relatório informa 3.828,07 L; a diferença de 0,01 L decorre do arredondamento do total impresso.\n\nOs abastecimentos de 18/11 (713 km e 111,22 L) e 20/11 (536 km e 102,06 L) somam 1.249 km e 213,28 L, equivalentes a 5,856 km/L calculados exclusivamente sobre esses lançamentos Globus. Esse resultado não é distância do rastreador.\n\nRASTREADOR — FONTE DE MOVIMENTAÇÃO\nJulho e agosto tiveram relatórios mensais normais. Julho: 1.780,7 km no rastreador contra 1.768 km no Globus (+12,7 km; +0,72%). Agosto: 4.002 km no rastreador contra 3.422 km no Globus (+580 km; +16,95%), divergência que exige conciliação. Setembro foi parcial: somente 2 eventos em 01/09, totalizando 0,1 km, com falhas de comunicação na maior parte dos dias. Outubro e novembro não reportaram; de 01/12 a 04/12 também não houve relatório.\n\nCONCLUSÃO\nJulho apresenta aderência próxima. Agosto deve ser revisado. Setembro não permite comparação mensal por cobertura parcial. Outubro, novembro e 01–04/12 não têm base do rastreador para comparação. Ausência de relatório não significa veículo parado ou 0 km. A situação Concluída refere-se à correção anterior do hodômetro; a divergência de agosto é um achado separado para conciliação.':''))}</textarea></div>
             <section class="aba-compare">
-              <div class="aba-compare-top"><div><div class="aba-compare-title">CONFRONTO OPERACIONAL · GLOBUS × RASTREADOR × EXPECTATIVA</div><div class="aba-compare-sub">Comparação automática das fontes no mesmo mês</div></div><label class="aba-compare-month">MÊS <select id="abaComparisonMonth">${monthSelectHtml}</select></label></div>
-              <div class="aba-compare-sources">
-                <div class="aba-compare-source globus"><h4>GLOBUS · ABASTECIMENTOS</h4><div class="aba-compare-value" id="abaCmpGlobusKm">${fmtCompare(comparison.globus?.km,' km')}</div><div class="aba-compare-caption">KM atribuídos aos abastecimentos do mês</div><div class="aba-compare-value" style="font-size:15px;margin-top:8px" id="abaCmpGlobusLiters">${fmtCompare(comparison.globus?.litros,' L')}</div><div class="aba-compare-caption">Litros · KM/L: <b id="abaCmpGlobusKmL">${fmtCompare(comparison.globus?.kmL,' km/L')}</b></div></div>
-                <div class="aba-compare-source tracker"><h4>RASTREADOR · MOVIMENTAÇÃO</h4><div class="aba-compare-value" id="abaCmpTrackerKm">${trackerKmCaption(comparison)}</div><div class="aba-compare-caption" id="abaCmpTrackerDays">${trackerCoverageCaption(comparison)}</div><div class="aba-compare-caption" id="abaCmpTrackerSource">${trackerSourceCaption(comparison)}</div></div>
-                <div class="aba-compare-source expect"><h4>EXPECTATIVA · PARÂMETRO</h4><div class="aba-compare-value">${comparison.expectedKmL} km/L</div><div class="aba-compare-caption">Regra aplicada ao prefixo ${safe(prefix)}</div><div class="aba-compare-value" style="font-size:15px;margin-top:8px" id="abaCmpExpected">${fmtCompare(comparison.expectedLiters,' L')}</div><div class="aba-compare-caption" id="abaCmpExpectedCaption">${trackerExpectedCaption(comparison)}</div></div>
+              <div class="aba-compare-top">
+                <div><div class="aba-compare-title">ANÁLISE COMPARATIVA · RESULTADO × META × RASTREADOR</div><div class="aba-compare-sub">O Globus calcula o consumo com quilômetros e litros abastecidos. O rastreador confirma a distância percorrida. A expectativa é a meta corporativa aplicada ao prefixo.</div></div>
+                <label class="aba-compare-month">PERÍODO <select id="abaComparisonMonth">\${monthSelectHtml}</select></label>
               </div>
-              <div class="aba-compare-deltas"><div class="aba-compare-delta"><span>Diferença de KM · Rastreador − Globus</span><b id="abaCmpDeltaKm">${trackerDeltaCaption(comparison,comparison.kmDivergence,' km')}</b></div><div class="aba-compare-delta"><span>Diferença de litros · Globus − esperado</span><b id="abaCmpDeltaLiters">${trackerDeltaCaption(comparison,comparison.litersDivergence,' L')}</b></div><div class="aba-compare-delta"><span>Referência temporal</span><b id="abaCmpPeriod">${trackerPeriodCaption(comparison)}</b></div></div>
+              <div class="aba-compare-guide"><b>Como interpretar:</b> compare o KM/L do Globus com a meta. Depois confira se a quilometragem do Globus está próxima da quilometragem do rastreador. O rastreador não informa litros abastecidos e, sozinho, não calcula KM/L.</div>
+              <div class="aba-compare-sources">
+                <div class="aba-compare-source globus">
+                  <h4>1 · RESULTADO REAL — GLOBUS</h4>
+                  <div class="aba-compare-metric-label">Distância calculada nos abastecimentos</div><div class="aba-compare-value" id="abaCmpGlobusKm">\${fmtCompare(comparison.globusKm,' km')}</div>
+                  <div class="aba-compare-metric-label">Combustível abastecido</div><div class="aba-compare-value small" id="abaCmpGlobusLiters">\${fmtCompare(comparison.globusLiters,' L')}</div>
+                  <div class="aba-compare-metric-label">Consumo médio calculado</div><div class="aba-compare-value" id="abaCmpGlobusKmL">\${fmtCompare(comparison.globusKmL,' km/L')}</div>
+                  <div class="aba-compare-explain">Este é o consumo observado: quilômetros registrados no Globus divididos pelos litros abastecidos no mesmo período.</div>
+                </div>
+                <div class="aba-compare-source tracker">
+                  <h4>2 · DISTÂNCIA — RASTREADOR</h4>
+                  <div class="aba-compare-metric-label">Quilometragem identificada</div><div class="aba-compare-value" id="abaCmpTrackerKm">\${trackerKmCaption(comparison)}</div>
+                  <div class="aba-compare-caption" id="abaCmpTrackerDays">\${trackerCoverageCaption(comparison)}</div>
+                  <div class="aba-compare-explain" id="abaCmpTrackerSource">\${trackerSourceCaption(comparison)}. Serve para conferir a distância, não para calcular combustível.</div>
+                </div>
+                <div class="aba-compare-source expect">
+                  <h4>3 · META CORPORATIVA — EXPECTATIVA</h4>
+                  <div class="aba-compare-metric-label">Consumo esperado para este prefixo</div><div class="aba-compare-value" id="abaCmpExpectedKmL">\${fmtCompare(comparison.expectedKmL,' km/L')}</div>
+                  <div class="aba-compare-metric-label">Litros esperados pela KM do Globus</div><div class="aba-compare-value small" id="abaCmpExpectedGlobus">\${fmtCompare(comparison.expectedLitersGlobus,' L')}</div>
+                  <div class="aba-compare-caption">Cálculo: KM do Globus ÷ meta de KM/L.</div>
+                  <div class="aba-compare-metric-label">Litros teóricos pela KM do rastreador</div><div class="aba-compare-value small" id="abaCmpExpectedTracker">\${fmtCompare(comparison.expectedLitersTracker,' L')}</div>
+                  <div class="aba-compare-caption">Referência independente; só aparece com relatório completo do rastreador.</div>
+                </div>
+              </div>
+              <div class="aba-compare-result">
+                <div class="aba-compare-result-title">O QUE A COMPARAÇÃO MOSTRA</div>
+                <div class="aba-compare-result-grid">
+                  <div class="aba-compare-result-item"><span>Diferença de distância · Rastreador − Globus</span><b id="abaCmpDeltaKm">\${trackerDeltaCaption(comparison,comparison.kmDifference,' km')}</b></div>
+                  <div class="aba-compare-result-item"><span>Diferença de combustível · Globus − esperado pela KM Globus</span><b id="abaCmpDeltaLiters">\${fmtCompare(comparison.litersDifference,' L')}</b></div>
+                  <div class="aba-compare-result-item"><span>Desempenho frente à meta de KM/L</span><b id="abaCmpPerformance">\${comparison.performancePct==null?'—':fmtCompare(comparison.performancePct,'%')}</b></div>
+                </div>
+                <div class="aba-compare-conclusion neutral" id="abaCmpConclusion">\${comparison.consumptionConclusion}</div>
+                <div class="aba-compare-foot"><b id="abaCmpConsumptionStatus">\${consumptionStatusCaption(comparison)}</b> · Diferença positiva de litros significa que o Globus registrou mais combustível que o esperado; negativa significa menos. Divergência de quilometragem é alerta de conciliação, não prova automática de irregularidade.</div>
+              </div>
+              <div class="aba-compare-foot">Período selecionado: <b id="abaCmpPeriod">\${trackerPeriodCaption(comparison)}</b>. Sem relatório ou com cobertura parcial, a distância do rastreador não é tratada como zero e o confronto entre fontes fica indisponível.</div>
             </section>
             <div class="aba-treatment-field full"><label for="abaActionPlan">Plano de ação</label><textarea id="abaActionPlan" placeholder="Ações necessárias, verificações e providências…">${safe(row?.action_plan || (String(prefix)==='1038'?'Corrigir a leitura do hodômetro no lançamento de origem do Globus com base na sequência das DANFEs posteriores; reprocessar os indicadores semanais e acumulados do prefixo 1038; manter os litros, valores e cupons originais; conferir a continuidade do hodômetro nas próximas DANFEs; registrar a correção no histórico da tratativa. Não aplicar ajuste manual de quilometragem no comparativo.':''))}</textarea></div>
             <div class="aba-treatment-field"><label for="abaTreatmentStatus">Situação</label><select id="abaTreatmentStatus">
