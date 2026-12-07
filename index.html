@@ -3590,38 +3590,53 @@ function fillsHistoricoCompleto(prefixo) {
 }
 
 function renderNivel2(p) {
-  const todoPeriodo=state.drillMesKey==='todos';
-  const v=FROTA.find(x=>x.p===p), fills=todoPeriodo?fillsHistoricoCompleto(p):fillsAteReferencia(p);
-  if(!fills.length) return '<div class="sem-dados" style="padding:40px">Sem dados de abastecimento para este veículo.</div>';
-  const meses=agruparPorMes(fills);
-  if(!meses.length) return '<div class="sem-dados">Não há períodos mensais válidos.</div>';
-  const mes=todoPeriodo?null:(meses.find(m=>m.key===state.drillMesKey)||meses[meses.length-1]);
-  state.drillMesKey=todoPeriodo?'todos':mes.key;
-  const fillsPeriodo=todoPeriodo?fills:mes.fills, total=agregarPeriodo(fillsPeriodo), semanas=agruparPorSemana(fillsPeriodo), totalHistorico=agregarPeriodo(fills);
-  const parcial=!todoPeriodo&&mes.ano===DATA_REF.getFullYear()&&mes.mes===DATA_REF.getMonth();
-  const opcoes='<option value="todos" '+(todoPeriodo?'selected':'')+'>Todo o período</option>'+meses.map(m=>`<option value="${m.key}" ${!todoPeriodo&&m.key===mes.key?'selected':''}>${rotuloMes(m)}</option>`).join('');
-  let html=`<section class="monthly-overview">
-    <div class="monthly-topline">
-      <div><div class="monthly-eyebrow">VEÍCULO EM ANÁLISE</div><div class="monthly-vehicle">${v.modelo} · ${v.ano} · ${CONTRATO_LABEL[v.contrato]}</div></div>
-      <label class="monthly-month-select">${todoPeriodo?'TODO O PERÍODO':'MÊS ANALISADO'} <select id="selMesAnalise" aria-label="Selecionar mês ou todo o período">${opcoes}</select></label>
-    </div>
-    <div class="monthly-kpis">
-      <div class="monthly-kpi"><span>${todoPeriodo?'MÉDIA DO PERÍODO':'MÉDIA DO MÊS'}</span><strong>${total.kmL!=null?fmt3safe(total.kmL):'—'} <small>km/L</small></strong><em>Referência: ${fmt2(v.exp)} km/L</em></div>
-      <div class="monthly-kpi"><span>ABASTECIMENTOS</span><strong>${total.abast}</strong><em>${semanas.length} semana(s) com registros</em></div>
-      <div class="monthly-kpi"><span>QUILÔMETROS</span><strong>${total.km!=null?fmtKmNum(total.km):'—'}</strong><em>KM considerados no ${todoPeriodo?'histórico':'mês'}</em></div>
-      <div class="monthly-kpi"><span>LITROS</span><strong>${total.litros!=null?fmtL(total.litros):'—'}</strong><em>Total abastecido no ${todoPeriodo?'histórico':'mês'}</em></div>
-    </div>
-    <div class="monthly-history">Histórico disponível: <b>${totalHistorico.kmL!=null?fmt3safe(totalHistorico.kmL)+' km/L':'Dados insuficientes'}</b> · ${meses.length} mês(es) com registros${parcial?' · mês em andamento':''}</div>
-  </section>
-  ${renderGraficoAbastecimentosSemanais(semanas,{todoPeriodo})}
-  <div class="monthly-weeks-title"><b>${todoPeriodo?'Semanas do histórico':'Semanas do mês'}</b><span>Selecione um card para investigar os dias</span></div>
-  <div class="drill-grid monthly-weeks-grid">`;
-  semanas.forEach(s=>{
-    const fim=todoPeriodo?s.fim:(s.fim>mes.fim?mes.fim:s.fim), semanaParcial=fim>DATA_REF;
-    html+=renderCardSemanaMes({...s,fim},v.exp,todoPeriodo?'todos':mes.key,semanaParcial);
-  });
-  html+='</div>';
-  const abastecimentoHtml=html;
+  const v=FROTA.find(x=>x.p===p);
+  if(!v) return '<div class="sem-dados">Veículo não encontrado.</div>';
+  const fills=fillsHistoricoCompleto(p);
+  let abastecimentoHtml='';
+  if(!fills.length){
+    state.drillMesKey='todos';
+    abastecimentoHtml='<div class="aba-vehicle-empty"><b>Não há abastecimentos válidos cadastrados para este veículo.</b><span>Os demais painéis permanecem disponíveis. Quando os registros do Globus forem incorporados, a evolução, os indicadores e os históricos de abastecimento aparecerão automaticamente.</span></div>';
+  } else {
+    try {
+    const todoPeriodo=state.drillMesKey==='todos';
+    const todoPeriodo=state.drillMesKey==='todos';
+    const meses=agruparPorMes(fills);
+    if(!meses.length) throw new Error('NO_VALID_MONTHS');
+    const mes=todoPeriodo?null:(meses.find(m=>m.key===state.drillMesKey)||meses[meses.length-1]);
+    state.drillMesKey=todoPeriodo?'todos':mes.key;
+    const fillsPeriodo=todoPeriodo?fills:mes.fills, total=agregarPeriodo(fillsPeriodo), semanas=agruparPorSemana(fillsPeriodo), totalHistorico=agregarPeriodo(fills);
+    const parcial=!todoPeriodo&&mes.ano===DATA_REF.getFullYear()&&mes.mes===DATA_REF.getMonth();
+    const opcoes='<option value="todos" '+(todoPeriodo?'selected':'')+'>Todo o período</option>'+meses.map(m=>`<option value="${m.key}" ${!todoPeriodo&&m.key===mes.key?'selected':''}>${rotuloMes(m)}</option>`).join('');
+    let html=`<section class="monthly-overview">
+      <div class="monthly-topline">
+        <div><div class="monthly-eyebrow">VEÍCULO EM ANÁLISE</div><div class="monthly-vehicle">${v.modelo} · ${v.ano} · ${CONTRATO_LABEL[v.contrato]}</div></div>
+        <label class="monthly-month-select">${todoPeriodo?'TODO O PERÍODO':'MÊS ANALISADO'} <select id="selMesAnalise" aria-label="Selecionar mês ou todo o período">${opcoes}</select></label>
+      </div>
+      <div class="monthly-kpis">
+        <div class="monthly-kpi"><span>${todoPeriodo?'MÉDIA DO PERÍODO':'MÉDIA DO MÊS'}</span><strong>${total.kmL!=null?fmt3safe(total.kmL):'—'} <small>km/L</small></strong><em>Referência: ${fmt2(v.exp)} km/L</em></div>
+        <div class="monthly-kpi"><span>ABASTECIMENTOS</span><strong>${total.abast}</strong><em>${semanas.length} semana(s) com registros</em></div>
+        <div class="monthly-kpi"><span>QUILÔMETROS</span><strong>${total.km!=null?fmtKmNum(total.km):'—'}</strong><em>KM considerados no ${todoPeriodo?'histórico':'mês'}</em></div>
+        <div class="monthly-kpi"><span>LITROS</span><strong>${total.litros!=null?fmtL(total.litros):'—'}</strong><em>Total abastecido no ${todoPeriodo?'histórico':'mês'}</em></div>
+      </div>
+      <div class="monthly-history">Histórico disponível: <b>${totalHistorico.kmL!=null?fmt3safe(totalHistorico.kmL)+' km/L':'Dados insuficientes'}</b> · ${meses.length} mês(es) com registros${parcial?' · mês em andamento':''}</div>
+    </section>
+    ${renderGraficoAbastecimentosSemanais(semanas,{todoPeriodo})}
+    <div class="monthly-weeks-title"><b>${todoPeriodo?'Semanas do histórico':'Semanas do mês'}</b><span>Selecione um card para investigar os dias</span></div>
+    <div class="drill-grid monthly-weeks-grid">`;
+    semanas.forEach(s=>{
+      const fim=todoPeriodo?s.fim:(s.fim>mes.fim?mes.fim:s.fim), semanaParcial=fim>DATA_REF;
+      html+=renderCardSemanaMes({...s,fim},v.exp,todoPeriodo?'todos':mes.key,semanaParcial);
+    });
+    html+='</div>';
+  
+      abastecimentoHtml=html;
+    } catch(e) {
+      if(e.message!=='NO_VALID_MONTHS') throw e;
+      state.drillMesKey='todos';
+      abastecimentoHtml='<div class="aba-vehicle-empty"><b>Há registros, mas não existem datas mensais válidas para montar a evolução.</b><span>Os dados de origem precisam ser conferidos antes de gerar indicadores.</span></div>';
+    }
+  }
   const audit=calcularAuditoria(p,'acumulado');
   let rastreadorHtml='';
   if(audit){
@@ -3640,6 +3655,7 @@ function renderNivel2(p) {
   </div>`;
 }
 
+}
 function renderNivel3(p, mesKey) {
   const v=FROTA.find(x=>x.p===p), mes=agruparPorMes(fillsAteReferencia(p)).find(m=>m.key===mesKey);
   if(!mes) return '<div class="sem-dados">Mês não encontrado.</div>';
