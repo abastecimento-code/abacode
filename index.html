@@ -3600,7 +3600,6 @@ function renderNivel2(p) {
   } else {
     try {
     const todoPeriodo=state.drillMesKey==='todos';
-    const todoPeriodo=state.drillMesKey==='todos';
     const meses=agruparPorMes(fills);
     if(!meses.length) throw new Error('NO_VALID_MONTHS');
     const mes=todoPeriodo?null:(meses.find(m=>m.key===state.drillMesKey)||meses[meses.length-1]);
