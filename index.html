@@ -3653,8 +3653,6 @@ function renderNivel2(p) {
     <section class="aba-vehicle-panel aba-panel-fuel"><header><div><span class="aba-vehicle-index">04</span><div><h3>Abastecimentos</h3><p>Globus · consumo e evolução por período</p></div></div><span class="aba-vehicle-source">GLOBUS</span></header>${abastecimentoHtml}</section>
   </div>`;
 }
-
-}
 function renderNivel3(p, mesKey) {
   const v=FROTA.find(x=>x.p===p), mes=agruparPorMes(fillsAteReferencia(p)).find(m=>m.key===mesKey);
   if(!mes) return '<div class="sem-dados">Mês não encontrado.</div>';
