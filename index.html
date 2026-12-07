@@ -995,13 +995,13 @@ body.aba-auth-required .page{visibility:hidden;pointer-events:none}
 .aba-vehicle-bars span{height:8px;overflow:hidden;border-radius:10px;background:#292c34}
 .aba-vehicle-bars i{display:block;height:100%;border-radius:10px;background:#d83a4e}
 .aba-vehicle-bars i.globus{background:#8b929f}
-.aba-panel-fuel{grid-column:1/-1}
+.aba-panel-fuel{grid-column:auto}
 .aba-panel-fuel>.aba-vehicle-panel-body{min-width:0}
 .aba-panel-fuel .monthly-overview{margin-top:0}
 .aba-panel-fuel .monthly-weeks-grid{grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}
 .aba-panel-fuel .monthly-flow-chart{max-width:100%;overflow-x:auto}
-.aba-panel-fuel .monthly-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
-@media(max-width:900px){.aba-vehicle-dashboard{grid-template-columns:1fr}.aba-panel-fuel{grid-column:auto}}
+.aba-panel-fuel .monthly-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:900px){.aba-vehicle-dashboard{grid-template-columns:1fr}}
 @media(max-width:600px){.aba-vehicle-panel{padding:12px}.aba-vehicle-metrics{grid-template-columns:1fr}.aba-panel-fuel .monthly-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 </style>
