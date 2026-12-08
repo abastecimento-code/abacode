@@ -1014,49 +1014,27 @@ body.aba-auth-required .page{visibility:hidden;pointer-events:none}
 @media(max-width:650px){#modalDrill.modal-overlay{padding:8px}#modalDrill .modal{max-height:96vh}#modalDrill .modal-head{padding:14px 16px}#modalDrill .modal-body{padding:14px 16px 18px}}
 /* MANUTENÇÃO — gráficos sem cartões e camadas de detalhe */
 .manut-main{border:0;border-radius:0;background:transparent;overflow:visible}
-.manut-main-top{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:4px 0 8px}
+.manut-main-top{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:4px 0 12px}
 .manut-main-top>div:first-child{display:grid;gap:4px;min-width:0}
 .manut-eyebrow{font-size:8px;letter-spacing:1px;color:#e17b86;font-weight:800}
 .manut-main-top strong{font-size:13px;color:#fff}
 .manut-main-top small{font-size:9px;color:#9ca3af;line-height:1.5}
-.manut-count{display:grid;text-align:center;flex:0 0 auto;padding:0;border:0;border-radius:0;background:transparent}
+.manut-count{display:grid;text-align:center;flex:0 0 auto;padding:0;border:0;background:transparent}
 .manut-count b{font:800 19px var(--f-num);color:#f07180}
 .manut-count span{font-size:7px;color:#aeb4bf;letter-spacing:.6px}
-.manut-chart-wrap{padding:0}
-.manut-main-svg{display:block;width:100%;height:auto;max-height:190px;overflow:visible}
+.manut-period-toolbar{display:flex;align-items:center;justify-content:flex-end;gap:9px;margin:0 0 8px}
+.manut-period-toolbar label{font-size:8px;font-weight:800;letter-spacing:.8px;color:#9299a5}
+.manut-period-toolbar select{background:rgba(255,255,255,.06);color:#f4f4f5;border:1px solid rgba(255,255,255,.16);border-radius:7px;padding:6px 26px 6px 9px;font:600 10px var(--f-ui);outline:none}
+.manut-period-toolbar select option{background:#17191f;color:#fff}
+.manut-chart-scroll{width:100%;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:#555 #17191f}
+.manut-integrated-svg{display:block;width:100%;min-width:620px;height:auto;max-height:260px;overflow:visible}
+.manut-legend{display:flex;flex-wrap:wrap;gap:8px 15px;padding:9px 0 5px;color:#aeb4bf;font-size:8px}
+.manut-legend span{display:inline-flex;align-items:center;gap:5px}
+.manut-legend i{display:inline-block;width:8px;height:8px;border-radius:2px}
+.manut-chart-caption{font-size:8px;color:#9299a5;padding:2px 0 8px}
 .manut-no-chart{padding:22px 0;text-align:left;color:#aeb4bf;font-size:10px}
-.manut-legend{display:flex;gap:15px;justify-content:flex-start;padding:5px 0 9px;color:#aeb4bf;font-size:8px}
-.manut-legend span{display:flex;align-items:center;gap:5px}
-.manut-legend i{width:12px;height:2px;background:#e05260}
-.manut-legend i.os-dot{height:7px;width:7px;border-radius:50%;background:#d6a34a}
-.manut-main-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid rgba(255,255,255,.08);color:#9ca3af;font-size:8px}
-.manut-toggle{border:0;background:transparent;color:#f3a0a8;border-radius:0;padding:6px 0;font:700 9px var(--f-ui);cursor:pointer}
-.manut-details{padding:12px 0;border-top:1px solid rgba(255,255,255,.08)}
-.manut-details[hidden]{display:none}
-.manut-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px}
-.manut-topic{position:relative;min-width:0;padding:0;border:0;border-radius:0;background:transparent}
-.manut-topic>summary{list-style:none;cursor:pointer;display:block}
-.manut-topic>summary::-webkit-details-marker{display:none}
-.manut-topic-title{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:5px}
-.manut-topic-title b{color:#f4f4f5;font-size:11px}
-.manut-topic-title span{color:#9299a5;font-size:8px}
-.manut-topic-desc{color:#9ca3af;font-size:8px;line-height:1.45;margin-bottom:4px}
-.manut-topic-svg{display:block;width:100%;height:auto;max-height:112px}
-.manut-topic-cta{display:block;margin-top:4px;color:#e17b86;font-size:8px}
-.manut-layer{position:fixed;inset:0;z-index:10020;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(5,7,11,.38);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
-.manut-layer-inner{width:min(900px,96vw);max-height:86vh;overflow:auto;padding:22px 24px;background:rgba(14,16,21,.56);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid rgba(255,255,255,.13);border-radius:18px;box-shadow:0 24px 90px rgba(0,0,0,.3)}
-.manut-layer-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:16px}
-.manut-layer-head h4{font-size:16px;color:#fff;margin-bottom:5px}
-.manut-layer-head p{font-size:10px;color:#aeb4bf;line-height:1.5}
-.manut-layer-close{border:0;background:transparent;color:#f3a0a8;font:700 10px var(--f-ui);cursor:pointer;padding:5px}
-.manut-event{display:grid;grid-template-columns:70px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid rgba(255,255,255,.09)}
-.manut-event time{font:700 9px var(--f-num);color:#e17b86}
-.manut-event div{display:grid;gap:3px;min-width:0}
-.manut-event b{font-size:9px;color:#e5e7eb}
-.manut-event span{font-size:9px;color:#9ca3af;line-height:1.5}
-.manut-event em{grid-column:2;color:#d6a34a;font-size:8px;font-style:normal}
-.manut-caveat{margin-top:12px;color:#9ca3af;font-size:9px;line-height:1.55}
-@media(max-width:650px){.manut-grid{grid-template-columns:1fr}.manut-layer{padding:10px}.manut-layer-inner{width:100%;max-height:92vh;padding:16px}.manut-main-top{align-items:flex-start}}
+.manut-caveat{margin-top:10px;color:#9ca3af;font-size:9px;line-height:1.55}
+@media(max-width:650px){.manut-main-top{align-items:flex-start}.manut-main-top strong{font-size:12px}.manut-period-toolbar{justify-content:space-between}.manut-integrated-svg{min-width:560px}}
 </style>
 </head>
 <body>
@@ -3661,51 +3639,104 @@ const MANUTENCAO_2003_OS=[
 {abertura:'29/10/2026',execucao:'29/10/2026',os:'0069815',grupo:'Carroceria',itens:['Retrovisor caindo']},
 {abertura:'07/12/2026',execucao:null,os:'0070715',grupo:'Freio',itens:['Cuíca']}
 ];
-function manutGrupoOS(x,tipo){
- const texto=(x.grupo+' '+x.itens.join(' ')).toLowerCase();
- if(tipo==='motor')return /motor|vazamento|arrefecimento/.test(texto);
- if(tipo==='freios')return /freio|catraca|cu[ií]ca/.test(texto);
- if(tipo==='rodagem')return /rodagem|suspens|dire[cç][aã]o|pneu|alinhamento|balanceamento|mola|bucha|caixa de dire/.test(texto);
- return true;
+const MANUT_CATEGORIAS=[
+ {id:'motor',label:'Motor',color:'#e05260'},
+ {id:'freios',label:'Freios',color:'#e3a64b'},
+ {id:'rodagem',label:'Rodagem',color:'#4b9bd6'},
+ {id:'suspensao',label:'Suspensão e direção',color:'#9b83d6'},
+ {id:'outros',label:'Elétrica, carroceria e serviços gerais',color:'#7da58b'}
+];
+function classificarItemManutencao(item){
+ const t=String(item||'').toLowerCase();
+ if(/freio|catraca|cu[ií]ca/.test(t))return 'freios';
+ if(/motor|arrefecimento|vazamento/.test(t))return 'motor';
+ if(/pneu|alinhamento|balanceamento/.test(t))return 'rodagem';
+ if(/suspens|dire[cç][aã]o|mola|bucha|embuchamento/.test(t))return 'suspensao';
+ return 'outros';
 }
-function manutGraficoConsumo(pontos,eventos,titulo){
- if(pontos.length<2)return '<div class="manut-no-chart">Dados de KM/L insuficientes para comparar este tópico no período.</div>';
- const min=Math.min(...pontos.map(x=>x.km)),max=Math.max(...pontos.map(x=>x.km)),a=pontos[0].dt.getTime(),b=pontos[pontos.length-1].dt.getTime()||a+1;
- const coords=pontos.map(x=>({x:18+(x.dt.getTime()-a)/(b-a)*564,y:104-(x.km-min)/(Math.max(.01,max-min))*72}));
- const path=coords.map((p,i)=>(i?'L':'M')+p.x.toFixed(1)+' '+p.y.toFixed(1)).join(' ');
- const marcadores=eventos.map(x=>{const d=parseData(x.abertura);const xx=18+(d.getTime()-a)/(b-a)*564;return d>=pontos[0].dt&&d<=pontos[pontos.length-1].dt?'<line x1="'+xx.toFixed(1)+'" y1="8" x2="'+xx.toFixed(1)+'" y2="110" stroke="#d6a34a" stroke-dasharray="3 4" opacity=".8"><title>OS '+x.os+'</title></line>':'';}).join('');
- return '<svg class="manut-topic-svg" viewBox="0 0 600 124" role="img" aria-label="'+titulo+' e evolução KM/L"><line x1="18" y1="104" x2="582" y2="104" stroke="#6b7280" opacity=".35"/>'+marcadores+'<path d="'+path+'" fill="none" stroke="#e05260" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>'+coords.map(p=>'<circle cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="3" fill="#e05260"/>').join('')+'<text x="18" y="120" fill="#9ca3af" font-size="9">'+pontos.length+' registros de consumo · KM/L</text></svg>';
+function dataManutencao(valor){
+ const p=String(valor||'').split('/');
+ return p.length===3?new Date(Number(p[2]),Number(p[1])-1,Number(p[0])):new Date(NaN);
 }
-function manutGraficoOS(os){
- const meses={};os.forEach(x=>{const m=x.abertura.slice(3,10);meses[m]=(meses[m]||0)+1;});
- const vals=Object.entries(meses).sort((a,b)=>{const [da,ya]=a[0].split('/'),[db,yb]=b[0].split('/');return new Date(Number(ya),Number(da)-1)-new Date(Number(yb),Number(db)-1);});
- if(!vals.length)return '<div class="manut-no-chart">Sem ordens de serviço registradas.</div>';
- const max=Math.max(...vals.map(x=>x[1]),1),w=600/vals.length;
- return '<svg class="manut-topic-svg" viewBox="0 0 600 124" role="img" aria-label="Ordens de serviço por mês">'+vals.map((x,i)=>{const h=x[1]/max*76;return '<rect x="'+(i*w+12).toFixed(1)+'" y="'+(96-h).toFixed(1)+'" width="'+Math.max(8,w-20).toFixed(1)+'" height="'+h.toFixed(1)+'" rx="3" fill="#d65b68" opacity=".85"><title>'+x[0]+': '+x[1]+' OS</title></rect><text x="'+(i*w+w/2).toFixed(1)+'" y="112" text-anchor="middle" fill="#9ca3af" font-size="9">'+x[0].slice(0,2)+'</text>';}).join('')+'</svg>';
+function inicioSemanaManutencao(data){
+ const d=new Date(data.getFullYear(),data.getMonth(),data.getDate());
+ d.setDate(d.getDate()-((d.getDay()+6)%7));
+ return d;
+}
+function rotuloDataManutencao(data){
+ return String(data.getDate()).padStart(2,'0')+'/'+String(data.getMonth()+1).padStart(2,'0');
+}
+function agruparExecucoesManutencao(os,periodo){
+ const grupos=new Map();
+ os.forEach(ordem=>{
+  const data=dataManutencao(ordem.abertura);
+  if(!Number.isFinite(data.getTime()))return;
+  const itens=ordem.itens||[];
+  itens.forEach(item=>{
+   let chave,label;
+   if(periodo==='semanal'){
+    const ini=inicioSemanaManutencao(data),fim=new Date(ini);fim.setDate(fim.getDate()+6);
+    chave=ini.getFullYear()+'-'+String(ini.getMonth()+1).padStart(2,'0')+'-'+String(ini.getDate()).padStart(2,'0');
+    label=rotuloDataManutencao(ini)+'–'+rotuloDataManutencao(fim);
+   }else if(periodo==='mensal'){
+    chave=data.getFullYear()+'-'+String(data.getMonth()+1).padStart(2,'0');
+    label=data.toLocaleDateString('pt-BR',{month:'short'}).replace('.','')+'/'+String(data.getFullYear()).slice(-2);
+   }else if(periodo==='trimestral'){
+    const tri=Math.floor(data.getMonth()/3)+1;
+    chave=data.getFullYear()+'-T'+tri;label=tri+'º tri/'+String(data.getFullYear()).slice(-2);
+   }else{
+    chave='total';label='Todo o período';
+   }
+   if(!grupos.has(chave)){
+    const cont={key:chave,label,total:0,motor:0,freios:0,rodagem:0,suspensao:0,outros:0};
+    grupos.set(chave,cont);
+   }
+   const bucket=grupos.get(chave),categoria=classificarItemManutencao(item);
+   bucket[categoria]++;bucket.total++;
+  });
+ });
+ return [...grupos.values()].sort((a,b)=>a.key.localeCompare(b.key));
+}
+function graficoManutencaoIntegrado(os,periodo){
+ const dados=agruparExecucoesManutencao(os,periodo);
+ if(!dados.length)return '<div class="manut-no-chart">Não há execuções com data válida para este período.</div>';
+ const larguraBarra=periodo==='semanal'?34:periodo==='mensal'?54:periodo==='trimestral'?90:150;
+ const gap=periodo==='semanal'?13:periodo==='mensal'?24:periodo==='trimestral'?36:0;
+ const margem=periodo==='total'?150:periodo==='semanal'?52:periodo==='mensal'?70:100;
+ const largura=Math.max(620,margem*2+dados.length*(larguraBarra+gap)-gap);
+ const altura=218,topo=22,base=166,alturaUtil=base-topo;
+ const max=Math.max(...dados.map(x=>x.total),1),passo=Math.max(1,Math.ceil(max/4));
+ let svg='<svg class="manut-integrated-svg" viewBox="0 0 '+largura+' '+altura+'" role="img" aria-label="Execuções de manutenção por '+periodo+' em colunas empilhadas">';
+ for(let n=0;n<=max;n+=passo){
+  const y=base-(n/max)*alturaUtil;
+  svg+='<line x1="34" y1="'+y.toFixed(1)+'" x2="'+(largura-18)+'" y2="'+y.toFixed(1)+'" stroke="#ffffff" opacity=".09"/><text x="25" y="'+(y+3).toFixed(1)+'" text-anchor="end" fill="#9299a5" font-size="9">'+n+'</text>';
+ }
+ dados.forEach((d,i)=>{
+  const x=margem+i*(larguraBarra+gap);
+  let y=base;
+  MANUT_CATEGORIAS.forEach(cat=>{
+   const qtd=d[cat.id];if(!qtd)return;
+   const h=qtd/max*alturaUtil;y-=h;
+   svg+='<rect x="'+x+'" y="'+y.toFixed(1)+'" width="'+larguraBarra+'" height="'+h.toFixed(1)+'" rx="2" fill="'+cat.color+'"><title>'+d.label+' · '+cat.label+': '+qtd+'</title></rect>';
+  });
+  svg+='<text x="'+(x+larguraBarra/2)+'" y="'+(y-7).toFixed(1)+'" text-anchor="middle" fill="#f4f4f5" font-size="10" font-weight="700">'+d.total+'</text>';
+  svg+='<text x="'+(x+larguraBarra/2)+'" y="187" text-anchor="middle" fill="#aeb4bf" font-size="'+(periodo==='semanal'?8:9)+'">'+d.label+'</text>';
+ });
+ svg+='</svg>';
+ const total=dados.reduce((s,x)=>s+x.total,0);
+ return '<div class="manut-chart-scroll">'+svg+'</div><div class="manut-legend">'+MANUT_CATEGORIAS.map(c=>'<span><i style="background:'+c.color+'"></i>'+c.label+'</span>').join('')+'</div><div class="manut-chart-caption">'+total+' execuções contabilizadas · agrupamento pela data de abertura da OS</div>';
+}
+function renderGraficoManutencao(periodo){
+ const alvo=document.getElementById('manutIntegratedChart');
+ if(!alvo)return;
+ alvo.innerHTML=graficoManutencaoIntegrado(MANUTENCAO_2003_OS,periodo||'mensal');
 }
 function renderManutencaoVeiculo(prefixo,fills){
  if(String(prefixo).replace(/^0+/,'')!=='2003'){
   return '<div class="aba-vehicle-empty"><b>Relatório de manutenção ainda não cadastrado para este veículo.</b><span>O painel está preparado para receber as ordens de serviço e cruzá-las com o histórico de abastecimento, sem estimar dados ausentes.</span></div>';
  }
- const os=MANUTENCAO_2003_OS;
- const pontos=fills.map(f=>({dt:parseData(f.data,f.ano),km:f.kmPorLitro??f.kmPorLitroGlobus??(Number(f.km)>0&&Number(f.litros)>0?Number(f.km)/Number(f.litros):null)})).filter(x=>Number.isFinite(x.dt.getTime())&&Number.isFinite(x.km)&&x.km>0).sort((a,b)=>a.dt-b.dt);
- const relevantes=os.filter(x=>/Motor|Freio|Rodagem|Suspensão|Direção/.test(x.grupo));
- const grupos=[
-  {id:'motor',titulo:'Motor',desc:'Vazamentos, arrefecimento e ocorrências de motor'},
-  {id:'freios',titulo:'Freios',desc:'Regulagens, catracas, freio puxando e cuíca'},
-  {id:'rodagem',titulo:'Rodagem e dirigibilidade',desc:'Pneus, alinhamento, balanceamento, suspensão e direção'},
-  {id:'evidencias',titulo:'Histórico e recorrência',desc:'Distribuição mensal das OS, datas de execução e reincidências'}
- ];
- const eventos=os.map(x=>'<div class="manut-event"><time>'+x.abertura.slice(0,5)+'</time><div><b>OS '+x.os+' · '+x.grupo+'</b><span>'+x.itens.join(' · ')+'</span></div><em>'+(x.execucao?'Execução '+x.execucao:'Execução não informada')+'</em></div>').join('');
- const topicos=grupos.map(g=>{
-  const filtradas=os.filter(x=>g.id==='evidencias'?true:manutGrupoOS(x,g.id));
-  const graf=g.id==='evidencias'?manutGraficoOS(os):manutGraficoConsumo(pontos,filtradas,g.titulo);
-  const lista=filtradas.map(x=>'<div class="manut-event"><time>'+x.abertura.slice(0,5)+'</time><div><b>OS '+x.os+' · '+x.grupo+'</b><span>'+x.itens.join(' · ')+'</span></div><em>'+(x.execucao?'Execução '+x.execucao:'Execução não informada')+'</em></div>').join('');
-  const explicacao=g.id==='evidencias'?'Distribuição das ordens por mês. O gráfico mostra volume documental, não eficiência mecânica.': 'A linha mostra os registros de KM/L disponíveis; os marcadores indicam as OS deste grupo. A proximidade temporal orienta a investigação, mas não comprova causa.';
-  return '<details class="manut-topic"><summary><div class="manut-topic-title"><b>'+g.titulo+'</b><span>'+filtradas.length+' OS relacionadas</span></div><p class="manut-topic-desc">'+g.desc+'</p>'+graf+'<span class="manut-topic-cta">Expandir análise ↗</span></summary><div class="manut-layer"><div class="manut-layer-inner"><div class="manut-layer-head"><div><h4>'+g.titulo+'</h4><p>'+explicacao+'</p></div><button type="button" class="manut-layer-close" onclick="this.closest(\'details\').open=false">FECHAR ✕</button></div><div class="manut-chart-wrap">'+graf+'</div>'+lista+'</div></div></details>';
- }).join('');
- const principal=manutGraficoConsumo(pontos,relevantes,'Manutenção e consumo');
- return '<div class="manut-main"><div class="manut-main-top"><div><span class="manut-eyebrow">VEÍCULO 2003 · 01/07 A 07/12/2026</span><strong>Manutenção × comportamento do consumo</strong><small>KM/L do Globus e eventos mecânicos na mesma linha temporal.</small></div><div class="manut-count"><b>16</b><span>ORDENS DE SERVIÇO</span></div></div><div class="manut-chart-wrap">'+principal+'<div class="manut-legend"><span><i></i> KM/L Globus</span><span><i class="os-dot"></i> Data de OS mecânica</span></div></div><div class="manut-main-bottom"><span>27 itens/execuções descritos · 16 OS</span><span>Selecione um tópico para abrir a camada analítica</span></div><div class="manut-details"><div class="manut-grid">'+topicos+'</div></div><p class="manut-caveat">Comparações antes/depois só podem ser concluídas quando houver registros suficientes de KM/L nos dois lados da intervenção. Intervalo entre abertura e execução não comprova imobilização. A OS 0070715 não informa data de execução.</p></div>';
+ const totalExecucoes=MANUTENCAO_2003_OS.reduce((s,x)=>s+(x.itens||[]).length,0);
+ return '<div class="manut-main"><div class="manut-main-top"><div><span class="manut-eyebrow">VEÍCULO 2003 · 01/07 A 07/12/2026</span><strong>Histórico integrado de manutenção</strong><small>Uma única visualização · distribuição das execuções por categoria e período.</small></div><div class="manut-count"><b>'+totalExecucoes+'</b><span>EXECUÇÕES · 16 OS</span></div></div><div class="manut-period-toolbar"><label for="manutPeriodSelect">AGRUPAR POR</label><select id="manutPeriodSelect" onchange="renderGraficoManutencao(this.value)"><option value="semanal">Semanal</option><option value="mensal" selected>Mensal</option><option value="trimestral">Trimestral</option><option value="total">Todo o período</option></select></div><div id="manutIntegratedChart">'+graficoManutencaoIntegrado(MANUTENCAO_2003_OS,'mensal')+'</div><p class="manut-caveat">Cada segmento representa uma execução/serviço, não uma OS. A classificação segue a descrição do serviço; os itens sem vínculo mecânico direto ficam em elétrica, carroceria e serviços gerais. O gráfico usa a data de abertura da OS, não a data de execução. Ausência de data de execução não significa, por si só, serviço pendente.</p></div>';
 }
 
 function renderNivel2(p) {
