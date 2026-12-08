@@ -1279,6 +1279,19 @@ body.aba-auth-required .page{visibility:hidden;pointer-events:none}
 #modalDrill .manut-period-toolbar{display:none!important}
 @media(max-width:760px){#modalDrill .modal-body{padding:10px 16px 70px!important}#modalDrill .aba-vehicle-dashboard{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"evolution" "quantity" "driving" "tracker" "maintenance"!important;gap:26px!important}}
 
+
+/* Títulos sem caixas cinzas e hierarquia semanal limpa no detalhe do veículo. */
+#modalDrill .aba-vehicle-panel>header,#modalDrill .aba-vehicle-panel>header h3{background:transparent!important;border:0!important;box-shadow:none!important}
+#modalDrill .aba-vehicle-panel>header{padding:0!important;margin:0 0 12px!important}
+#modalDrill .monthly-weeks-title{margin:0 0 10px!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important;align-items:baseline!important}
+#modalDrill .monthly-weeks-title b{font-size:11px!important;font-weight:650!important}
+#modalDrill .monthly-weeks-title span{font-size:9px!important;line-height:1.35!important;text-align:right!important}
+#modalDrill .drill-semana-heading{display:flex;flex-direction:column;gap:2px;min-width:0}
+#modalDrill .drill-semana-heading>b{font-size:12px;line-height:1.2;color:#f1f3f6;font-weight:750}
+#modalDrill .drill-semana-data{font-size:9px!important;color:#9ca3af!important;line-height:1.3}
+#modalDrill .drill-semana-head{align-items:center!important;gap:8px!important}
+#modalDrill .aba-global-period{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:0 0 22px!important}
+#modalDrill .aba-global-period>span{font-size:9px;color:#969daa}
 </style>
 </head>
 <body>
@@ -3662,7 +3675,6 @@ function renderDrill() {
     body.innerHTML = renderNivel2(state.drillPrefixo);
     body.querySelector('#selDrillPeriodo')?.addEventListener('change',e=>{state.drillPeriodoModo=e.target.value;renderDrill();});
     body.querySelector('#selDrillMes')?.addEventListener('change',e=>{state.drillMesKey=e.target.value;renderDrill();});
-    body.querySelector('#selDrillSemana')?.addEventListener('change',e=>{state.drillSemanaFiltro=e.target.value;renderDrill();});
   } else if (state.drillNivel === 3) {
     titulo.textContent = 'Análise semanal — ' + state.drillPrefixo;
     sub.textContent = contexto + ' · ' + state.drillMesKey;
@@ -3829,13 +3841,13 @@ function renderMiniDiasSemana(semana, ref, mesKey) {
   }
   return html+'</div>';
 }
-function renderCardSemanaMes(semana, ref, mesKey, parcial=false) {
+function renderCardSemanaMes(semana, ref, mesKey, parcial=false, tituloSemana='') {
   const r=agregarPeriodo(semana.fills), st=statusPorKmL(r.kmL,ref);
   const inicio=semana.inicio, fim=semana.fim;
   const key=chaveDiaDrill(inicio);
   const rotulo=dataLabel(inicio)+' – '+dataLabel(fim);
   return `<div class="drill-semana" onclick="drillAbrirSemana('${key}')">
-    <div class="drill-semana-head"><span class="drill-semana-data">${rotulo}${parcial?' · PARCIAL':''}</span><span class="drill-semana-fills">${r.abast} abastecimento(s)</span></div>
+    <div class="drill-semana-head"><div class="drill-semana-heading"><b>${tituloSemana||rotulo}</b><span class="drill-semana-data">${rotulo}${parcial?' · PARCIAL':''}</span><span class="drill-semana-fills">${r.abast} abastecimento(s)</span></div>
     <div class="drill-semana-km" style="color:${r.kmL==null?'var(--tx2)':st.cls==='ps-acima'?'#64b5f6':st.cls==='ps-abaixo'?'#e05252':'#38a169'}">${r.kmL!=null?fmt3safe(r.kmL):'Dados insuficientes'}<span class="un">km/L na semana</span></div>
     ${renderMiniDiasSemana(semana,ref,mesKey)}
     <div class="drill-semana-meta">
@@ -4082,27 +4094,25 @@ function renderNivel2(p) {
  const todos=fillsHistoricoCompleto(p);
  const meses=agruparPorMes(todos);
  const semanasTodas=agruparPorSemana(todos);
- if(!state.drillPeriodoModo)state.drillPeriodoModo='mensal';
+ if(!state.drillPeriodoModo||state.drillPeriodoModo==='semanal')state.drillPeriodoModo='mensal';
  if(state.drillPeriodoModo==='mensal'&&!state.drillMesKey&&meses.length)state.drillMesKey=meses[meses.length-1].key;
- if(state.drillPeriodoModo==='semanal'&&!state.drillSemanaFiltro&&semanasTodas.length)state.drillSemanaFiltro=semanasTodas[semanasTodas.length-1].inicio.toISOString().slice(0,10);
- const modo=state.drillPeriodoModo;
+
+ const modo=state.drillPeriodoModo==='todos'?'todos':'mensal';
  const mes=meses.find(m=>m.key===state.drillMesKey)||meses[meses.length-1]||null;
- const semana=semanasTodas.find(x=>x.inicio.toISOString().slice(0,10)===state.drillSemanaFiltro)||semanasTodas[semanasTodas.length-1]||null;
- const fillsPeriodo=modo==='mensal'?(mes?mes.fills:[]):modo==='semanal'?(semana?semana.fills:[]):todos;
+ const fillsPeriodo=modo==='mensal'?(mes?mes.fills:[]):todos;
  const semanas=agruparPorSemana(fillsPeriodo);
  const total=agregarPeriodo(fillsPeriodo);
  const audit=calcularAuditoriaPeriodoDrill(p,fillsPeriodo,modo);
- const modoLabel=modo==='mensal'?(mes?rotuloMes(mes):'Mês indisponível'):modo==='semanal'?(semana?semana.label:'Semana indisponível'):'Todo o período';
+ const modoLabel=modo==='mensal'?(mes?rotuloMes(mes):'Mês indisponível'):'Todo o período';
  const opcoesMes=meses.map(m=>'<option value="'+m.key+'" '+(mes&&m.key===mes.key?'selected':'')+'>'+rotuloMes(m)+'</option>').join('');
- const opcoesSemana=semanasTodas.map((x,i)=>'<option value="'+x.inicio.toISOString().slice(0,10)+'" '+(semana&&x.inicio.toISOString().slice(0,10)===semana.inicio.toISOString().slice(0,10)?'selected':'')+'>'+x.label+' · '+x.inicio.toLocaleDateString('pt-BR')+'</option>').join('');
- const filtro='<div class="aba-global-period"><label>PERÍODO</label><select id="selDrillPeriodo"><option value="semanal" '+(modo==='semanal'?'selected':'')+'>Semanal</option><option value="mensal" '+(modo==='mensal'?'selected':'')+'>Mensal</option><option value="todos" '+(modo==='todos'?'selected':'')+'>Todo o período</option></select>'+(modo==='mensal'?'<select id="selDrillMes" aria-label="Selecionar mês">'+opcoesMes+'</select>':modo==='semanal'?'<select id="selDrillSemana" aria-label="Selecionar semana">'+opcoesSemana+'</select>':'')+'<span>'+modoLabel+'</span></div>';
+ const filtro='<div class="aba-global-period"><label>PERÍODO</label><select id="selDrillPeriodo"><option value="mensal" '+(modo==='mensal'?'selected':'')+'>Mensal</option><option value="todos" '+(modo==='todos'?'selected':'')+'>Todo o período</option></select>'+(modo==='mensal'?'<select id="selDrillMes" aria-label="Selecionar mês">'+opcoesMes+'</select>':modo==='semanal'?'<select id="selDrillSemana" aria-label="Selecionar semana">'+opcoesSemana+'</select>':'')+'<span>'+modoLabel+'</span></div>';
  let evolucao='';
  if(!fillsPeriodo.length)evolucao='<div class="aba-vehicle-empty"><b>Não há abastecimentos válidos neste período.</b></div>';
  else{
-  evolucao='<div class="monthly-weeks-title"><b>'+ (modo==='semanal'?'Dias da semana':modo==='mensal'?'Semanas do mês':'Semanas do histórico') +'</b><span>Selecione uma semana para investigar os dias</span></div><div class="drill-grid monthly-weeks-grid">';
-  semanas.forEach(x=>{
+  evolucao='<div class="monthly-weeks-title"><b>'+ (modo==='mensal'?'Semanas do mês':'Semanas do histórico') +'</b><span>Selecione uma semana para investigar os dias</span></div><div class="drill-grid monthly-weeks-grid">';
+  semanas.forEach((x,i)=>{
    const fim=modo==='mensal'&&mes&&x.fim>mes.fim?mes.fim:x.fim;
-   evolucao+=renderCardSemanaMes({...x,fim},v.exp,modo==='mensal'?mes.key:'todos',fim>DATA_REF);
+   evolucao+=renderCardSemanaMes({...x,fim},v.exp,modo==='mensal'?mes.key:'todos',fim>DATA_REF,'Semana '+(i+1));
   });
   evolucao+='</div>';
  }
