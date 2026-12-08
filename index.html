@@ -1035,6 +1035,46 @@ body.aba-auth-required .page{visibility:hidden;pointer-events:none}
 .manut-no-chart{padding:22px 0;text-align:left;color:#aeb4bf;font-size:10px}
 .manut-caveat{margin-top:10px;color:#9ca3af;font-size:9px;line-height:1.55}
 @media(max-width:650px){.manut-main-top{align-items:flex-start}.manut-main-top strong{font-size:12px}.manut-period-toolbar{justify-content:space-between}.manut-integrated-svg{min-width:560px}}
+
+/* Detalhes do veículo: superfície de vidro sem caixa e painéis sem cartões */
+#modalDrill.modal-overlay{padding:3vh 3vw;background:rgba(3,5,9,.22);backdrop-filter:blur(19px);-webkit-backdrop-filter:blur(19px)}
+#modalDrill .modal.modal--largo{width:min(1500px,94vw);max-width:94vw;max-height:94vh;background:rgba(16,18,24,.48);border:0;border-radius:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;overflow:hidden}
+#modalDrill .modal-head.modal-head--drill{background:transparent;border:0;padding:8px 4px 14px;min-height:0}
+#modalDrill .modal-head .modal-title{font-size:15px;font-weight:750;letter-spacing:.1px}
+#modalDrill .modal-head .modal-sub{font-size:10px;color:#aeb4bf}
+#modalDrill .modal-body{padding:8px 4px 24px;background:transparent;overflow-y:auto}
+#modalDrill .modal-x{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.13)}
+.aba-vehicle-dashboard{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 42px;align-items:start;margin:0}
+.aba-vehicle-panel{padding:0;min-width:0;background:transparent;border:0;border-radius:0;box-shadow:none}
+.aba-vehicle-panel>header{margin:0 0 13px;padding:0 0 8px;border:0}
+.aba-vehicle-panel h3{font-size:14px;font-weight:750;letter-spacing:0}
+.aba-panel-maintenance,.aba-panel-fuel{grid-column:1/-1}
+.aba-panel-maintenance .manut-integrated-svg{min-width:0;width:100%;max-height:310px}
+.aba-panel-maintenance .manut-chart-scroll{overflow-x:auto}
+.aba-panel-maintenance .manut-main-top{padding:0 0 8px}
+.aba-panel-maintenance .manut-period-toolbar{justify-content:flex-start;margin:0 0 8px}
+.aba-panel-driving,.aba-panel-tracker{min-height:150px}
+.demo-chart{padding:0;background:transparent;border:0;border-radius:0}
+.demo-chart-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:17px;color:#e5e7eb;font-size:11px}
+.demo-chart-head b{font-size:8px;letter-spacing:.7px;color:#d9a45a;border:1px solid rgba(217,164,90,.35);padding:4px 7px;border-radius:20px}
+.demo-bars{display:grid;gap:14px}
+.demo-bars>div{display:grid;grid-template-columns:95px minmax(50px,1fr) 66px;gap:10px;align-items:center}
+.demo-bars label,.demo-bars strong{font-size:9px;color:#c3c8d1}
+.demo-bars strong{text-align:right;font-variant-numeric:tabular-nums}
+.demo-bars span,.demo-track{height:6px;border-radius:20px;background:rgba(255,255,255,.09);overflow:hidden}
+.demo-bars i,.demo-track i{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#b63d4b,#e47b83)}
+.demo-chart>small{display:block;margin-top:14px;color:#8f97a4;font-size:9px;line-height:1.5}
+.demo-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:8px 0 15px}
+.demo-metrics div{display:grid;gap:5px}
+.demo-metrics small{font-size:8px;color:#969eaa}
+.demo-metrics strong{font:700 17px var(--f-num);color:#f3f4f6}
+.demo-track{height:7px}
+.aba-demo-note{margin-top:12px;color:#d9a45a;font-size:9px;letter-spacing:.15px}
+#modalDrill .monthly-overview{background:transparent;border:0;border-radius:0;padding:0;margin:0 0 16px}
+#modalDrill .monthly-kpi{background:transparent;border:0;border-radius:0;padding:5px 0}
+#modalDrill .monthly-weeks-title{margin-top:18px}
+@media(max-width:760px){#modalDrill.modal-overlay{padding:8px}#modalDrill .modal.modal--largo{width:100%;max-width:100%;max-height:96vh}.aba-vehicle-dashboard{grid-template-columns:1fr;gap:24px}.aba-panel-maintenance,.aba-panel-fuel{grid-column:auto}.aba-panel-maintenance .manut-integrated-svg{min-width:560px}.demo-metrics{gap:8px}}
+
 </style>
 </head>
 <body>
@@ -3411,8 +3451,8 @@ function renderDrill() {
   const contexto = v.modelo + ' · ' + v.ano + ' · ' + CONTRATO_LABEL[v.contrato];
 
   if (state.drillNivel === 2) {
-    titulo.textContent = (state.drillMesKey==='todos'?'Análise de todo o período — ':'Análise mensal — ') + state.drillPrefixo;
-    sub.textContent = contexto + (state.drillMesKey==='todos'?' · histórico completo disponível':' · cada mês tem cálculo próprio');
+    titulo.textContent = 'Detalhes do veículo · ' + state.drillPrefixo;
+    sub.textContent = contexto;
     body.innerHTML = renderNivel2(state.drillPrefixo);
     body.querySelector('#selMesAnalise')?.addEventListener('change', e => { state.drillMesKey=e.target.value; renderDrill(); });
   } else if (state.drillNivel === 3) {
@@ -3453,7 +3493,7 @@ function renderEvolucaoVerso() {
   } else {
     const v=FROTA.find(x=>x.p===state.drillPrefixo);
     const contexto=v?v.modelo+' · '+v.ano+' · '+CONTRATO_LABEL[v.contrato]:'';
-    if(state.drillNivel===2){titulo=(state.drillMesKey==='todos'?'Análise de todo o período — ':'Análise mensal — ')+state.drillPrefixo;subtitulo=contexto+(state.drillMesKey==='todos'?' · histórico completo disponível':' · cada mês tem cálculo próprio');conteudo=renderNivel2(state.drillPrefixo);}
+    if(state.drillNivel===2){titulo='Detalhes do veículo · '+state.drillPrefixo;subtitulo=contexto;conteudo=renderNivel2(state.drillPrefixo);}
     else if(state.drillNivel===3){titulo='Análise semanal — '+state.drillPrefixo;subtitulo=contexto+' · '+state.drillMesKey;conteudo=renderNivel3(state.drillPrefixo,state.drillMesKey);}
     else if(state.drillNivel===4){titulo='Análise diária — '+state.drillPrefixo;subtitulo=contexto+' · '+state.drillSemanaKey;conteudo=renderNivel4(state.drillPrefixo,state.drillSemanaKey);}
     else {titulo='Abastecimentos — '+state.drillPrefixo;subtitulo='Lançamentos registrados em '+state.drillDiaKey;conteudo=renderNivel5(state.drillPrefixo,state.drillDiaKey);}
@@ -3732,11 +3772,19 @@ function renderGraficoManutencao(periodo){
  alvo.innerHTML=graficoManutencaoIntegrado(MANUTENCAO_2003_OS,periodo||'mensal');
 }
 function renderManutencaoVeiculo(prefixo,fills){
- if(String(prefixo).replace(/^0+/,'')!=='2003'){
-  return '<div class="aba-vehicle-empty"><b>Relatório de manutenção ainda não cadastrado para este veículo.</b><span>O painel está preparado para receber as ordens de serviço e cruzá-las com o histórico de abastecimento, sem estimar dados ausentes.</span></div>';
- }
- const totalExecucoes=MANUTENCAO_2003_OS.reduce((s,x)=>s+(x.itens||[]).length,0);
- return '<div class="manut-main"><div class="manut-main-top"><div><span class="manut-eyebrow">VEÍCULO 2003 · 01/07 A 07/12/2026</span><strong>Histórico integrado de manutenção</strong><small>Uma única visualização · distribuição das execuções por categoria e período.</small></div><div class="manut-count"><b>'+totalExecucoes+'</b><span>EXECUÇÕES · 16 OS</span></div></div><div class="manut-period-toolbar"><label for="manutPeriodSelect">AGRUPAR POR</label><select id="manutPeriodSelect" onchange="renderGraficoManutencao(this.value)"><option value="semanal">Semanal</option><option value="mensal" selected>Mensal</option><option value="trimestral">Trimestral</option><option value="total">Todo o período</option></select></div><div id="manutIntegratedChart">'+graficoManutencaoIntegrado(MANUTENCAO_2003_OS,'mensal')+'</div><p class="manut-caveat">Cada segmento representa uma execução/serviço, não uma OS. A classificação segue a descrição do serviço; os itens sem vínculo mecânico direto ficam em elétrica, carroceria e serviços gerais. O gráfico usa a data de abertura da OS, não a data de execução. Ausência de data de execução não significa, por si só, serviço pendente.</p></div>';
+ const real=String(prefixo).replace(/^0+/,'')==='2003';
+ const os=real?MANUTENCAO_2003_OS:[];
+ const demoOS=[
+  {abertura:'07/07/2026',itens:['motor','regulagem freio','pneu','suspensão']},
+  {abertura:'18/07/2026',itens:['motor','freio','elétrica']},
+  {abertura:'08/08/2026',itens:['pneu','freio','motor']},
+  {abertura:'14/09/2026',itens:['suspensão','direção','motor']},
+  {abertura:'05/10/2026',itens:['freio','motor','pneu','carroceria']},
+  {abertura:'17/11/2026',itens:['motor','elétrica']}
+ ];
+ const total=real?os.reduce((s,x)=>s+(x.itens||[]).length,0):21;
+ const dados=graficoManutencaoIntegrado(real?os:demoOS,'mensal');
+ return '<div class="manut-main"><div class="manut-main-top"><div><strong>Histórico de manutenção</strong><small>Distribuição das intervenções por sistema e período</small></div><div class="manut-count"><b>'+total+'</b><span>EXECUÇÕES</span></div></div><div class="manut-period-toolbar"><label for="manutPeriodSelect">PERÍODO</label><select id="manutPeriodSelect" onchange="renderGraficoManutencao(this.value)"><option value="semanal">Semanal</option><option value="mensal" selected>Mensal</option><option value="trimestral">Trimestral</option><option value="total">Todo o período</option></select></div><div id="manutIntegratedChart">'+dados+'</div>'+(real?'<p class="manut-caveat">Dados reais do relatório de OS do veículo 2003. Contagem por execução, agrupada pela data de abertura da ordem.</p>':'<div class="aba-demo-note">DEMONSTRAÇÃO VISUAL · valores fictícios para validar a apresentação; serão substituídos pelas OS reais.</div>')+'</div>';
 }
 
 function renderNivel2(p) {
@@ -3796,13 +3844,17 @@ function renderNivel2(p) {
   } else {
     rastreadorHtml='<div class="aba-vehicle-empty"><b>Relatório de rastreador não disponível para este veículo/período.</b><span>Sem cobertura documentada, a quilometragem não será estimada nem tratada como zero.</span></div>';
   }
-  return `<div class="aba-vehicle-dashboard">
-    <section class="aba-vehicle-panel aba-panel-maintenance"><header><div><span class="aba-vehicle-index">01</span><div><h3>Manutenção mecânica</h3><p>Serviços, falhas e intervenções realizadas</p></div></div><span class="aba-vehicle-source">HISTÓRICO</span></header>${renderManutencaoVeiculo(p,fills)}<div class="aba-vehicle-foot">Análise investigativa: os eventos mecânicos são cruzados com o consumo Globus; correlação não é tratada como causa comprovada.</div></section>
-    <section class="aba-vehicle-panel aba-panel-driving"><header><div><span class="aba-vehicle-index">02</span><div><h3>Condução</h3><p>Escala e responsabilidade por motorista</p></div></div><span class="aba-vehicle-source">ESCALA</span></header><div class="aba-vehicle-empty"><b>Escala de motoristas ainda não recebida para este veículo.</b><span>Com os períodos e nomes da escala, será possível relacionar cada motorista aos intervalos de consumo e aos dados de operação, respeitando a cobertura disponível.</span></div><div class="aba-vehicle-foot">Leituras previstas: motorista por período · consumo por responsabilidade · mudanças de padrão</div></section>
-    <section class="aba-vehicle-panel aba-panel-tracker"><header><div><span class="aba-vehicle-index">03</span><div><h3>Rastreador</h3><p>Movimentação, cobertura e qualidade do sinal</p></div></div><span class="aba-vehicle-source">TELEMETRIA</span></header>${rastreadorHtml}</section>
-    <section class="aba-vehicle-panel aba-panel-fuel"><header><div><span class="aba-vehicle-index">04</span><div><h3>Abastecimentos</h3><p>Globus · consumo e evolução por período</p></div></div><span class="aba-vehicle-source">GLOBUS</span></header>${abastecimentoHtml}</section>
-  </div>`;
+  const demoDriving='<div class="demo-chart"><div class="demo-chart-head"><span>Consumo por motorista</span><b>DEMONSTRAÇÃO</b></div><div class="demo-bars"><div><label>Motorista A</label><span><i style="width:82%"></i></span><strong>3,4 km/L</strong></div><div><label>Motorista B</label><span><i style="width:67%"></i></span><strong>2,8 km/L</strong></div><div><label>Motorista C</label><span><i style="width:94%"></i></span><strong>3,9 km/L</strong></div></div><small>Exemplo ilustrativo, sem atribuição a pessoas reais.</small></div>';
+  const demoTracker='<div class="demo-chart"><div class="demo-chart-head"><span>Cobertura de telemetria</span><b>DEMONSTRAÇÃO</b></div><div class="demo-metrics"><div><small>Dias monitorados</small><strong>26/30</strong></div><div><small>Disponibilidade</small><strong>86,7%</strong></div><div><small>Distância registrada</small><strong>2.840 km</strong></div></div><div class="demo-track"><i style="width:86.7%"></i></div><small>Indicadores ilustrativos para demonstrar a futura leitura da cobertura e quilometragem.</small></div>';
+  const trackerConteudo=audit?rastreadorHtml:demoTracker;
+  return '<div class="aba-vehicle-dashboard">'+
+    '<section class="aba-vehicle-panel aba-panel-maintenance"><header><div><h3>Manutenção mecânica</h3></div></header>'+renderManutencaoVeiculo(p,fills)+'</section>'+
+    '<section class="aba-vehicle-panel aba-panel-driving"><header><div><h3>Condução</h3></div></header>'+demoDriving+'</section>'+
+    '<section class="aba-vehicle-panel aba-panel-tracker"><header><div><h3>Rastreador</h3></div></header>'+trackerConteudo+'</section>'+
+    '<section class="aba-vehicle-panel aba-panel-fuel"><header><div><h3>Abastecimentos</h3></div></header>'+abastecimentoHtml+'</section>'+
+  '</div>';
 }
+
 function renderNivel3(p, mesKey) {
   const v=FROTA.find(x=>x.p===p), mes=agruparPorMes(fillsAteReferencia(p)).find(m=>m.key===mesKey);
   if(!mes) return '<div class="sem-dados">Mês não encontrado.</div>';
