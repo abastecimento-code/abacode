@@ -972,43 +972,83 @@ body.aba-auth-required .page{visibility:hidden;pointer-events:none}
 @media(max-width:760px){.aba-compare-kpis,.aba-compare-clean .aba-compare-sources{grid-template-columns:1fr}.aba-compare-clean .aba-compare-result-grid{grid-template-columns:1fr}.aba-compare-clean .aba-compare-top{align-items:flex-start}.aba-compare-clean .aba-compare-month{width:100%;justify-content:space-between}}
 
 
-/* PAINEL INTEGRADO DO VEÍCULO — quatro áreas simultâneas */
-.aba-vehicle-dashboard{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;align-items:stretch;margin:2px 0 8px}
-.aba-vehicle-panel{min-width:0;overflow:hidden;padding:15px;border:1px solid rgba(148,163,184,.2);border-radius:13px;background:linear-gradient(150deg,rgba(25,27,33,.97),rgba(14,15,19,.97));color:#f4f4f5;box-shadow:0 12px 28px rgba(0,0,0,.14)}
-.aba-vehicle-panel>header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:13px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.09)}
+/* PAINEL DO VEÍCULO — camadas translúcidas */
+.aba-vehicle-dashboard{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 26px;align-items:start;margin:8px 0 12px}
+.aba-vehicle-panel{min-width:0;overflow:visible;padding:8px 2px;border:0;border-radius:0;background:transparent;color:#f4f4f5;box-shadow:none}
+.aba-vehicle-panel>header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px;padding:0 0 9px;border-bottom:1px solid rgba(255,255,255,.11)}
 .aba-vehicle-panel>header>div{display:flex;align-items:flex-start;gap:9px;min-width:0}
-.aba-vehicle-index{display:grid;place-items:center;flex:0 0 27px;height:27px;border:1px solid rgba(220,48,67,.45);border-radius:7px;color:#f07180;font:800 10px var(--f-num)}
+.aba-vehicle-index{display:none}
 .aba-vehicle-panel h3{margin:1px 0 4px;color:#fff;font-size:13px;font-weight:800;letter-spacing:.1px}
 .aba-vehicle-panel header p{margin:0;color:#9ca3af;font-size:9px;line-height:1.4}
-.aba-vehicle-source{padding:4px 7px;border:1px solid rgba(255,255,255,.12);border-radius:5px;color:#b8bdc7;font-size:8px;font-weight:800;letter-spacing:.65px;white-space:nowrap}
-.aba-vehicle-empty{display:flex;flex-direction:column;gap:6px;justify-content:center;min-height:112px;padding:13px;border:1px dashed rgba(148,163,184,.25);border-radius:9px;background:rgba(255,255,255,.018)}
+.aba-vehicle-source{padding:0;border:0;border-radius:0;color:#9299a5;font-size:8px;font-weight:800;letter-spacing:.65px;white-space:nowrap}
+.aba-vehicle-empty{display:flex;flex-direction:column;gap:6px;justify-content:center;min-height:112px;padding:13px 2px;border:0;border-radius:0;background:transparent}
 .aba-vehicle-empty b{color:#e5e7eb;font-size:10px;line-height:1.45}
 .aba-vehicle-empty span{color:#9ca3af;font-size:9px;line-height:1.55}
 .aba-vehicle-foot,.aba-vehicle-note{margin-top:10px;color:#9299a5;font-size:9px;line-height:1.55}
-.aba-vehicle-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
-.aba-vehicle-metrics>div{min-width:0;padding:10px;border:1px solid rgba(255,255,255,.08);border-radius:8px;background:rgba(255,255,255,.025)}
+.aba-vehicle-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.aba-vehicle-metrics>div{min-width:0;padding:7px 0;border:0;border-radius:0;background:transparent}
 .aba-vehicle-metrics span{display:block;color:#9ca3af;font-size:8px;font-weight:800;letter-spacing:.5px}
 .aba-vehicle-metrics b{display:block;margin-top:6px;color:#f4f4f5;font:700 15px var(--f-num);overflow-wrap:anywhere}
 .aba-vehicle-bars{display:grid;gap:10px;margin-top:14px}
 .aba-vehicle-bars>div{display:grid;grid-template-columns:86px minmax(0,1fr);gap:9px;align-items:center}
 .aba-vehicle-bars label{color:#b9bec8;font-size:9px}
-.aba-vehicle-bars span{height:8px;overflow:hidden;border-radius:10px;background:#292c34}
+.aba-vehicle-bars span{height:5px;overflow:hidden;border-radius:10px;background:#292c34}
 .aba-vehicle-bars i{display:block;height:100%;border-radius:10px;background:#d83a4e}
 .aba-vehicle-bars i.globus{background:#8b929f}
-.aba-panel-fuel{grid-column:auto}
+.aba-panel-fuel{grid-column:1/-1}
 .aba-panel-fuel>.aba-vehicle-panel-body{min-width:0}
 .aba-panel-fuel .monthly-overview{margin-top:0}
 .aba-panel-fuel .monthly-weeks-grid{grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}
 .aba-panel-fuel .monthly-flow-chart{max-width:100%;overflow-x:auto}
 .aba-panel-fuel .monthly-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
-@media(max-width:900px){.aba-vehicle-dashboard{grid-template-columns:1fr}}
-@media(max-width:600px){.aba-vehicle-panel{padding:12px}.aba-vehicle-metrics{grid-template-columns:1fr}.aba-panel-fuel .monthly-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.aba-vehicle-dashboard{grid-template-columns:1fr}.aba-panel-fuel{grid-column:auto}}
+@media(max-width:600px){.aba-vehicle-panel{padding:8px 0}.aba-vehicle-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.aba-panel-fuel .monthly-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-
-/* MANUTENÇÃO MECÂNICA — linha temporal e análises expansíveis */
-.manut-main{border:1px solid rgba(255,255,255,.1);border-radius:11px;background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.015));overflow:hidden}
-.manut-main-top{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:13px 14px 8px}.manut-main-top>div:first-child{display:grid;gap:4px;min-width:0}.manut-eyebrow{font-size:8px;letter-spacing:1px;color:#e17b86;font-weight:800}.manut-main-top strong{font-size:12px;color:#fff}.manut-main-top small{font-size:9px;color:#9ca3af;line-height:1.5}.manut-count{display:grid;text-align:center;flex:0 0 auto;padding:7px 10px;border:1px solid rgba(224,82,96,.35);border-radius:8px}.manut-count b{font:800 20px var(--f-num);color:#f07180}.manut-count span{font-size:7px;color:#aeb4bf;letter-spacing:.6px}.manut-chart-wrap{padding:0 10px}.manut-main-svg{display:block;width:100%;height:auto;max-height:160px}.manut-no-chart{padding:28px 12px;text-align:center;color:#aeb4bf;font-size:10px}.manut-legend{display:flex;gap:15px;justify-content:center;padding:3px 0 9px;color:#aeb4bf;font-size:8px}.manut-legend span{display:flex;align-items:center;gap:5px}.manut-legend i{width:12px;height:2px;background:#e05260}.manut-legend i.os-dot{height:7px;width:7px;border-radius:50%;background:#d6a34a}.manut-main-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 13px;border-top:1px solid rgba(255,255,255,.08);color:#9ca3af;font-size:8px}.manut-toggle{border:1px solid rgba(224,82,96,.45);background:rgba(224,82,96,.1);color:#f3a0a8;border-radius:7px;padding:7px 10px;font:700 9px var(--f-ui);cursor:pointer}.manut-details{padding:12px;border-top:1px solid rgba(255,255,255,.08)}.manut-details[hidden]{display:none}.manut-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.manut-card{position:relative;min-width:0;padding:11px;border:1px solid rgba(255,255,255,.09);border-radius:9px;background:rgba(255,255,255,.025)}.manut-card-index{font:800 8px var(--f-num);color:#e17b86}.manut-card h4{margin:4px 0;color:#f4f4f5;font-size:10px}.manut-card p{min-height:28px;color:#9ca3af;font-size:8px;line-height:1.45}.manut-mini-row{display:flex;align-items:center;gap:6px;margin-top:7px;font-size:8px;color:#bfc4ce}.manut-mini-row>div{height:5px;flex:1;border-radius:5px;background:#30343d;overflow:hidden}.manut-mini-row i{display:block;height:100%;border-radius:5px;background:#d65b68}.manut-mini-row b{font:700 9px var(--f-num);color:#f3a0a8}.manut-card-total{margin-top:8px;font:800 20px var(--f-num);color:#f3a0a8}.manut-card-total small{display:block;font:8px var(--f-ui);color:#9ca3af}.manut-timeline{margin-top:12px;padding:11px;border:1px solid rgba(255,255,255,.09);border-radius:9px}.manut-timeline h4{margin-bottom:8px;color:#fff;font-size:10px}.manut-event{display:grid;grid-template-columns:42px minmax(0,1fr);gap:8px;padding:8px 0;border-top:1px solid rgba(255,255,255,.07)}.manut-event time{font:700 9px var(--f-num);color:#e17b86}.manut-event div{display:grid;gap:3px;min-width:0}.manut-event b{font-size:8px;color:#e5e7eb}.manut-event span{font-size:8px;color:#9ca3af;line-height:1.45}.manut-event em{grid-column:2;color:#d6a34a;font-size:7px;font-style:normal}.manut-caveat{margin-top:10px;color:#9ca3af;font-size:8px;line-height:1.55}
-
+/* MANUTENÇÃO — gráficos sem cartões e camadas de detalhe */
+.manut-main{border:0;border-radius:0;background:transparent;overflow:visible}
+.manut-main-top{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:4px 0 8px}
+.manut-main-top>div:first-child{display:grid;gap:4px;min-width:0}
+.manut-eyebrow{font-size:8px;letter-spacing:1px;color:#e17b86;font-weight:800}
+.manut-main-top strong{font-size:13px;color:#fff}
+.manut-main-top small{font-size:9px;color:#9ca3af;line-height:1.5}
+.manut-count{display:grid;text-align:center;flex:0 0 auto;padding:0;border:0;border-radius:0;background:transparent}
+.manut-count b{font:800 19px var(--f-num);color:#f07180}
+.manut-count span{font-size:7px;color:#aeb4bf;letter-spacing:.6px}
+.manut-chart-wrap{padding:0}
+.manut-main-svg{display:block;width:100%;height:auto;max-height:190px;overflow:visible}
+.manut-no-chart{padding:22px 0;text-align:left;color:#aeb4bf;font-size:10px}
+.manut-legend{display:flex;gap:15px;justify-content:flex-start;padding:5px 0 9px;color:#aeb4bf;font-size:8px}
+.manut-legend span{display:flex;align-items:center;gap:5px}
+.manut-legend i{width:12px;height:2px;background:#e05260}
+.manut-legend i.os-dot{height:7px;width:7px;border-radius:50%;background:#d6a34a}
+.manut-main-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid rgba(255,255,255,.08);color:#9ca3af;font-size:8px}
+.manut-toggle{border:0;background:transparent;color:#f3a0a8;border-radius:0;padding:6px 0;font:700 9px var(--f-ui);cursor:pointer}
+.manut-details{padding:12px 0;border-top:1px solid rgba(255,255,255,.08)}
+.manut-details[hidden]{display:none}
+.manut-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px}
+.manut-topic{position:relative;min-width:0;padding:0;border:0;border-radius:0;background:transparent}
+.manut-topic>summary{list-style:none;cursor:pointer;display:block}
+.manut-topic>summary::-webkit-details-marker{display:none}
+.manut-topic-title{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:5px}
+.manut-topic-title b{color:#f4f4f5;font-size:11px}
+.manut-topic-title span{color:#9299a5;font-size:8px}
+.manut-topic-desc{color:#9ca3af;font-size:8px;line-height:1.45;margin-bottom:4px}
+.manut-topic-svg{display:block;width:100%;height:auto;max-height:112px}
+.manut-topic-cta{display:block;margin-top:4px;color:#e17b86;font-size:8px}
+.manut-layer{position:fixed;inset:0;z-index:10020;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(5,7,11,.38);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.manut-layer-inner{width:min(900px,96vw);max-height:86vh;overflow:auto;padding:22px 24px;background:rgba(14,16,21,.56);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid rgba(255,255,255,.13);border-radius:18px;box-shadow:0 24px 90px rgba(0,0,0,.3)}
+.manut-layer-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:16px}
+.manut-layer-head h4{font-size:16px;color:#fff;margin-bottom:5px}
+.manut-layer-head p{font-size:10px;color:#aeb4bf;line-height:1.5}
+.manut-layer-close{border:0;background:transparent;color:#f3a0a8;font:700 10px var(--f-ui);cursor:pointer;padding:5px}
+.manut-event{display:grid;grid-template-columns:70px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid rgba(255,255,255,.09)}
+.manut-event time{font:700 9px var(--f-num);color:#e17b86}
+.manut-event div{display:grid;gap:3px;min-width:0}
+.manut-event b{font-size:9px;color:#e5e7eb}
+.manut-event span{font-size:9px;color:#9ca3af;line-height:1.5}
+.manut-event em{grid-column:2;color:#d6a34a;font-size:8px;font-style:normal}
+.manut-caveat{margin-top:12px;color:#9ca3af;font-size:9px;line-height:1.55}
+@media(max-width:650px){.manut-grid{grid-template-columns:1fr}.manut-layer{padding:10px}.manut-layer-inner{width:100%;max-height:92vh;padding:16px}.manut-main-top{align-items:flex-start}}
 </style>
 </head>
 <body>
@@ -3613,32 +3653,51 @@ const MANUTENCAO_2003_OS=[
 {abertura:'29/10/2026',execucao:'29/10/2026',os:'0069815',grupo:'Carroceria',itens:['Retrovisor caindo']},
 {abertura:'07/12/2026',execucao:null,os:'0070715',grupo:'Freio',itens:['Cuíca']}
 ];
-function alternarDetalhesManutencao(btn){
- const alvo=document.getElementById('manutencaoDetalhes');
- if(!alvo)return;
- const abrir=alvo.hidden;
- alvo.hidden=!abrir;
- btn.setAttribute('aria-expanded',String(abrir));
- btn.querySelector('.manut-toggle-label').textContent=abrir?'Recolher análises':'Expandir análises';
+function manutGrupoOS(x,tipo){
+ const texto=(x.grupo+' '+x.itens.join(' ')).toLowerCase();
+ if(tipo==='motor')return /motor|vazamento|arrefecimento/.test(texto);
+ if(tipo==='freios')return /freio|catraca|cu[ií]ca/.test(texto);
+ if(tipo==='rodagem')return /rodagem|suspens|dire[cç][aã]o|pneu|alinhamento|balanceamento|mola|bucha|caixa de dire/.test(texto);
+ return true;
+}
+function manutGraficoConsumo(pontos,eventos,titulo){
+ if(pontos.length<2)return '<div class="manut-no-chart">Dados de KM/L insuficientes para comparar este tópico no período.</div>';
+ const min=Math.min(...pontos.map(x=>x.km)),max=Math.max(...pontos.map(x=>x.km)),a=pontos[0].dt.getTime(),b=pontos[pontos.length-1].dt.getTime()||a+1;
+ const coords=pontos.map(x=>({x:18+(x.dt.getTime()-a)/(b-a)*564,y:104-(x.km-min)/(Math.max(.01,max-min))*72}));
+ const path=coords.map((p,i)=>(i?'L':'M')+p.x.toFixed(1)+' '+p.y.toFixed(1)).join(' ');
+ const marcadores=eventos.map(x=>{const d=parseData(x.abertura);const xx=18+(d.getTime()-a)/(b-a)*564;return d>=pontos[0].dt&&d<=pontos[pontos.length-1].dt?'<line x1="'+xx.toFixed(1)+'" y1="8" x2="'+xx.toFixed(1)+'" y2="110" stroke="#d6a34a" stroke-dasharray="3 4" opacity=".8"><title>OS '+x.os+'</title></line>':'';}).join('');
+ return '<svg class="manut-topic-svg" viewBox="0 0 600 124" role="img" aria-label="'+titulo+' e evolução KM/L"><line x1="18" y1="104" x2="582" y2="104" stroke="#6b7280" opacity=".35"/>'+marcadores+'<path d="'+path+'" fill="none" stroke="#e05260" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>'+coords.map(p=>'<circle cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="3" fill="#e05260"/>').join('')+'<text x="18" y="120" fill="#9ca3af" font-size="9">'+pontos.length+' registros de consumo · KM/L</text></svg>';
+}
+function manutGraficoOS(os){
+ const meses={};os.forEach(x=>{const m=x.abertura.slice(3,10);meses[m]=(meses[m]||0)+1;});
+ const vals=Object.entries(meses).sort((a,b)=>{const [da,ya]=a[0].split('/'),[db,yb]=b[0].split('/');return new Date(Number(ya),Number(da)-1)-new Date(Number(yb),Number(db)-1);});
+ if(!vals.length)return '<div class="manut-no-chart">Sem ordens de serviço registradas.</div>';
+ const max=Math.max(...vals.map(x=>x[1]),1),w=600/vals.length;
+ return '<svg class="manut-topic-svg" viewBox="0 0 600 124" role="img" aria-label="Ordens de serviço por mês">'+vals.map((x,i)=>{const h=x[1]/max*76;return '<rect x="'+(i*w+12).toFixed(1)+'" y="'+(96-h).toFixed(1)+'" width="'+Math.max(8,w-20).toFixed(1)+'" height="'+h.toFixed(1)+'" rx="3" fill="#d65b68" opacity=".85"><title>'+x[0]+': '+x[1]+' OS</title></rect><text x="'+(i*w+w/2).toFixed(1)+'" y="112" text-anchor="middle" fill="#9ca3af" font-size="9">'+x[0].slice(0,2)+'</text>';}).join('')+'</svg>';
 }
 function renderManutencaoVeiculo(prefixo,fills){
  if(String(prefixo).replace(/^0+/,'')!=='2003'){
   return '<div class="aba-vehicle-empty"><b>Relatório de manutenção ainda não cadastrado para este veículo.</b><span>O painel está preparado para receber as ordens de serviço e cruzá-las com o histórico de abastecimento, sem estimar dados ausentes.</span></div>';
  }
- const os=MANUTENCAO_2003_OS, relevantes=os.filter(x=>/Motor|Freio|Rodagem|Suspensão|Direção/.test(x.grupo));
- const grupos=[['Motor',6,'Vazamentos, arrefecimento e ocorrências de motor'],['Freios',6,'Regulagens, catracas, freio puxando e cuíca'],['Rodagem e dirigibilidade',8,'Pneus, alinhamento, balanceamento, suspensão e direção'],['Evidências e OS',16,'Ordens de serviço e intervalos documentados']];
- const barras=grupos.slice(0,3).map((g,i)=>'<div class="manut-mini-row"><span>'+g[0]+'</span><div><i style="width:'+([75,75,100][i])+'%"></i></div><b>'+g[1]+'</b></div>').join('');
- const eventos=os.map(x=>'<div class="manut-event"><time>'+x.abertura.slice(0,5)+'</time><div><b>OS '+x.os+' · '+x.grupo+'</b><span>'+x.itens.join(' · ')+'</span></div><em>'+(x.execucao?'Execução '+x.execucao.slice(0,5):'Execução não informada')+'</em></div>').join('');
- const pontos=fills.filter(f=>Number.isFinite(parseData(f.data,f.ano).getTime())).map(f=>({dt:parseData(f.data,f.ano),km:f.kmPorLitro??f.kmPorLitroGlobus??(Number(f.km)>0&&Number(f.litros)>0?Number(f.km)/Number(f.litros):null)})).filter(x=>Number.isFinite(x.km)&&x.km>0);
- let grafico='<div class="manut-no-chart">Não há pontos de KM/L suficientes neste período para desenhar a evolução.</div>';
- if(pontos.length>=2){
-  const min=Math.min(...pontos.map(x=>x.km)),max=Math.max(...pontos.map(x=>x.km)),a=pontos[0].dt.getTime(),b=pontos[pontos.length-1].dt.getTime()||a+1;
-  const coords=pontos.map(x=>({x:18+(x.dt.getTime()-a)/(b-a)*564,y:116-(x.km-min)/(Math.max(.01,max-min))*82}));
-  const path=coords.map((p,i)=>(i?'L':'M')+p.x.toFixed(1)+' '+p.y.toFixed(1)).join(' ');
-  const markers=os.filter(x=>/Motor|Freio|Rodagem|Suspensão|Direção/.test(x.grupo)).map(x=>{const d=parseData(x.abertura.slice(0,5),Number(x.abertura.slice(6)));const xx=18+(d.getTime()-a)/(b-a)*564;return d>=pontos[0].dt&&d<=pontos[pontos.length-1].dt?'<line x1="'+xx.toFixed(1)+'" y1="15" x2="'+xx.toFixed(1)+'" y2="124" stroke="#d6a34a" stroke-dasharray="3 4" opacity=".75"><title>OS '+x.os+'</title></line>':'';}).join('');
-  grafico='<svg viewBox="0 0 600 145" role="img" aria-label="Evolução dos registros de KM por litro com marcadores de manutenção" class="manut-main-svg"><line x1="18" y1="116" x2="582" y2="116" stroke="#626875" opacity=".5"/>'+markers+'<path d="'+path+'" fill="none" stroke="#e05260" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>'+coords.map(p=>'<circle cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="3.5" fill="#e05260"/>').join('')+'<text x="18" y="138" fill="#9ca3af" font-size="9">Registros Globus disponíveis</text><text x="582" y="138" text-anchor="end" fill="#9ca3af" font-size="9">KM/L</text></svg>';
- }
- return '<div class="manut-main"><div class="manut-main-top"><div><span class="manut-eyebrow">VEÍCULO 2003 · RELATÓRIO 01/07 A 07/12/2026</span><strong>Manutenção × comportamento do consumo</strong><small>OS mecânicas são marcadas na linha temporal para investigar coincidências com alterações do KM/L.</small></div><div class="manut-count"><b>16</b><span>ORDENS DE SERVIÇO</span></div></div><div class="manut-chart-wrap">'+grafico+'<div class="manut-legend"><span><i></i> KM/L Globus</span><span><i class="os-dot"></i> Intervenção mecânica</span></div></div><div class="manut-main-bottom"><span>27 execuções/itens registrados no relatório · 16 OS</span><button type="button" class="manut-toggle" aria-expanded="false" onclick="alternarDetalhesManutencao(this)"><span class="manut-toggle-label">Expandir análises</span> <b>⌄</b></button></div></div><div id="manutencaoDetalhes" class="manut-details" hidden><div class="manut-grid">'+grupos.map((g,i)=>'<article class="manut-card"><span class="manut-card-index">0'+(i+1)+'</span><h4>'+g[0]+'</h4><p>'+g[2]+'</p>'+(i<3?'<div class="manut-mini-row"><span>'+g[0]+'</span><div><i style="width:'+([75,75,100][i])+'%"></i></div><b>'+g[1]+'</b></div>':'<div class="manut-card-total">16 <small>OS documentadas</small></div>')+'</article>').join('')+'</div><section class="manut-timeline"><h4>Histórico cronológico das ordens de serviço</h4>'+eventos+'</section><p class="manut-caveat">A coincidência temporal entre manutenção e consumo não comprova causalidade. A OS 0067129 tem 34 dias entre abertura e execução; a OS 0069843, 11 dias; isso não comprova imobilização. A OS 0070715 não informa data de execução. O gráfico só apresenta comparação quando há registros válidos de KM/L.</p></div>';
+ const os=MANUTENCAO_2003_OS;
+ const pontos=fills.map(f=>({dt:parseData(f.data,f.ano),km:f.kmPorLitro??f.kmPorLitroGlobus??(Number(f.km)>0&&Number(f.litros)>0?Number(f.km)/Number(f.litros):null)})).filter(x=>Number.isFinite(x.dt.getTime())&&Number.isFinite(x.km)&&x.km>0).sort((a,b)=>a.dt-b.dt);
+ const relevantes=os.filter(x=>/Motor|Freio|Rodagem|Suspensão|Direção/.test(x.grupo));
+ const grupos=[
+  {id:'motor',titulo:'Motor',desc:'Vazamentos, arrefecimento e ocorrências de motor'},
+  {id:'freios',titulo:'Freios',desc:'Regulagens, catracas, freio puxando e cuíca'},
+  {id:'rodagem',titulo:'Rodagem e dirigibilidade',desc:'Pneus, alinhamento, balanceamento, suspensão e direção'},
+  {id:'evidencias',titulo:'Histórico e recorrência',desc:'Distribuição mensal das OS, datas de execução e reincidências'}
+ ];
+ const eventos=os.map(x=>'<div class="manut-event"><time>'+x.abertura.slice(0,5)+'</time><div><b>OS '+x.os+' · '+x.grupo+'</b><span>'+x.itens.join(' · ')+'</span></div><em>'+(x.execucao?'Execução '+x.execucao:'Execução não informada')+'</em></div>').join('');
+ const topicos=grupos.map(g=>{
+  const filtradas=os.filter(x=>g.id==='evidencias'?true:manutGrupoOS(x,g.id));
+  const graf=g.id==='evidencias'?manutGraficoOS(os):manutGraficoConsumo(pontos,filtradas,g.titulo);
+  const lista=filtradas.map(x=>'<div class="manut-event"><time>'+x.abertura.slice(0,5)+'</time><div><b>OS '+x.os+' · '+x.grupo+'</b><span>'+x.itens.join(' · ')+'</span></div><em>'+(x.execucao?'Execução '+x.execucao:'Execução não informada')+'</em></div>').join('');
+  const explicacao=g.id==='evidencias'?'Distribuição das ordens por mês. O gráfico mostra volume documental, não eficiência mecânica.': 'A linha mostra os registros de KM/L disponíveis; os marcadores indicam as OS deste grupo. A proximidade temporal orienta a investigação, mas não comprova causa.';
+  return '<details class="manut-topic"><summary><div class="manut-topic-title"><b>'+g.titulo+'</b><span>'+filtradas.length+' OS relacionadas</span></div><p class="manut-topic-desc">'+g.desc+'</p>'+graf+'<span class="manut-topic-cta">Expandir análise ↗</span></summary><div class="manut-layer"><div class="manut-layer-inner"><div class="manut-layer-head"><div><h4>'+g.titulo+'</h4><p>'+explicacao+'</p></div><button type="button" class="manut-layer-close" onclick="this.closest(\'details\').open=false">FECHAR ✕</button></div><div class="manut-chart-wrap">'+graf+'</div>'+lista+'</div></div></details>';
+ }).join('');
+ const principal=manutGraficoConsumo(pontos,relevantes,'Manutenção e consumo');
+ return '<div class="manut-main"><div class="manut-main-top"><div><span class="manut-eyebrow">VEÍCULO 2003 · 01/07 A 07/12/2026</span><strong>Manutenção × comportamento do consumo</strong><small>KM/L do Globus e eventos mecânicos na mesma linha temporal.</small></div><div class="manut-count"><b>16</b><span>ORDENS DE SERVIÇO</span></div></div><div class="manut-chart-wrap">'+principal+'<div class="manut-legend"><span><i></i> KM/L Globus</span><span><i class="os-dot"></i> Data de OS mecânica</span></div></div><div class="manut-main-bottom"><span>27 itens/execuções descritos · 16 OS</span><span>Selecione um tópico para abrir a camada analítica</span></div><div class="manut-details"><div class="manut-grid">'+topicos+'</div></div><p class="manut-caveat">Comparações antes/depois só podem ser concluídas quando houver registros suficientes de KM/L nos dois lados da intervenção. Intervalo entre abertura e execução não comprova imobilização. A OS 0070715 não informa data de execução.</p></div>';
 }
 
 function renderNivel2(p) {
