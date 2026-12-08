@@ -3948,8 +3948,8 @@ function agruparExecucoesManutencao(os,periodo){
 function graficoManutencaoIntegrado(os,periodo){
  const dados=agruparExecucoesManutencao(os,periodo);
  if(!dados.length)return '<div class="manut-no-chart">Não há execuções com data válida para este período.</div>';
- const larguraBarra=periodo==='semanal'?34:periodo==='mensal'?54:periodo==='trimestral'?90:150;
- const gap=periodo==='semanal'?13:periodo==='mensal'?24:periodo==='trimestral'?36:0;
+ const larguraBarra=periodo==='semanal'?34:periodo==='mensal'?54:150;
+ const gap=periodo==='semanal'?13:periodo==='mensal'?24:0;
  const margem=periodo==='total'?150:periodo==='semanal'?52:periodo==='mensal'?70:100;
  const largura=Math.max(620,margem*2+dados.length*(larguraBarra+gap)-gap);
  const altura=218,topo=22,base=166,alturaUtil=base-topo;
@@ -3988,9 +3988,9 @@ function renderGraficoManutencao(periodo){
  ];
  alvo.innerHTML=graficoManutencaoIntegrado(String(prefixo).replace(/^0+/,'')==='2003'?MANUTENCAO_2003_OS:demoOS,periodo||'mensal');
 }
-function renderManutencaoVeiculo(prefixo,fills){
+function renderManutencaoVeiculo(prefixo,fills,modo){
  const real=String(prefixo).replace(/^0+/,'')==='2003';
- const os=real?MANUTENCAO_2003_OS:[];
+ const base=real?MANUTENCAO_2003_OS:[];
  const demoOS=[
   {abertura:'07/07/2026',itens:['motor','regulagem freio','pneu','suspensão']},
   {abertura:'18/07/2026',itens:['motor','freio','elétrica']},
@@ -3999,9 +3999,23 @@ function renderManutencaoVeiculo(prefixo,fills){
   {abertura:'05/10/2026',itens:['freio','motor','pneu','carroceria']},
   {abertura:'17/11/2026',itens:['motor','elétrica']}
  ];
- const total=real?os.reduce((s,x)=>s+(x.itens||[]).length,0):demoOS.reduce((s,x)=>s+x.itens.length,0);
- const dados=graficoManutencaoIntegrado(real?os:demoOS,'mensal');
- return '<div class="manut-main"><div class="manut-main-top"><div><strong>Histórico de manutenção</strong><small>Distribuição das intervenções por sistema e período</small></div><div class="manut-count"><b>'+total+'</b><span>EXECUÇÕES</span></div></div><div class="manut-period-toolbar"><label for="manutPeriodSelect">PERÍODO</label><select id="manutPeriodSelect" data-prefixo="'+prefixo+'" onchange="renderGraficoManutencao(this.value)"><option value="semanal">Semanal</option><option value="mensal" selected>Mensal</option><option value="trimestral">Trimestral</option><option value="total">Todo o período</option></select></div><div id="manutIntegratedChart">'+dados+'</div>'+(real?'<p class="manut-caveat">Dados reais do relatório de OS do veículo 2003. Contagem por execução, agrupada pela data de abertura da ordem.</p>':'<div class="aba-demo-note">DEMONSTRAÇÃO VISUAL · valores fictícios para validar a apresentação; serão substituídos pelas OS reais.</div>')+'</div>';
+ const origem=real?base:demoOS;
+ const modoGrafico=modo==='todos'?'total':modo==='semanal'?'semanal':'mensal';
+ const os=origem.filter(item=>{
+  const dt=dataManutencao(item);if(!dt)return false;
+  if(modo==='todos')return true;
+  if(modo==='mensal')return dt.getFullYear()===Number(String(state.drillMesKey||'').slice(0,4))&&dt.getMonth()+1===Number(String(state.drillMesKey||'').slice(5,7));
+  if(modo==='semanal'){
+   const key=state.drillSemanaFiltro||'';
+   const inicio=new Date(key+'T00:00:00');if(!Number.isFinite(inicio.getTime()))return false;
+   const fim=new Date(inicio);fim.setDate(fim.getDate()+6);
+   return dt>=inicio&&dt<=fim;
+  }
+  return true;
+ });
+ const total=os.reduce((s,x)=>s+(x.itens||[]).length,0);
+ const dados=graficoManutencaoIntegrado(os,modoGrafico);
+ return '<div class="manut-main"><div class="manut-main-top"><div><strong>Histórico de manutenção</strong></div></div><div id="manutIntegratedChart">'+dados+'</div>'+(real?'<p class="manut-caveat">Ordens reais do veículo 2003, agrupadas pela data de abertura.</p>':'<div class="aba-demo-note">DEMONSTRAÇÃO VISUAL · valores fictícios para validar a apresentação.</div>')+'</div>';
 }
 
 function graficoEvolucaoSemanalVeiculo(semanas,referencia){
