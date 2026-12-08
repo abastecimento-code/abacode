@@ -4049,6 +4049,33 @@ function graficoEvolucaoSemanalVeiculo(semanas,referencia){
  svg+='<text x="'+(w/2)+'" y="220" fill="#8e96a3" text-anchor="middle" font-size="9">Semanas do período · km/L calculado pelos totais semanais</text></svg>';
  return '<div class="aba-chart-scroll">'+svg+'</div><div class="aba-chart-legend"><span><i class="ref"></i>Referência do veículo</span><span><i class="real"></i>Consumo semanal</span></div>';
 }
+function calcularAuditoriaPeriodoDrill(prefixo,fillsPeriodo,modo){
+ const rast=RASTREADOR.find(r=>r.p===prefixo);
+ const veiculo=FROTA.find(v=>v.p===prefixo);
+ if(!rast||rast.semRastreador||!veiculo)return null;
+ let kmRast=0,diasEsperados=0,diasComDados=0,falhas=0;
+ (rast.semanas||[]).forEach((sem,idx)=>{
+  const faixa=PERIODOS_RAST_DATAS[idx];if(!faixa)return;
+  const inicioParts=faixa[0].split('/'),inicio=new Date(2026,Number(inicioParts[1])-1,Number(inicioParts[0]));
+  sem.forEach((valor,diaIdx)=>{
+   const dt=new Date(inicio);dt.setDate(dt.getDate()+diaIdx);
+   let incluir=modo==='todos';
+   if(modo==='mensal')incluir=dt.getFullYear()===Number(String(state.drillMesKey||'').slice(0,4))&&dt.getMonth()+1===Number(String(state.drillMesKey||'').slice(5,7));
+   if(modo==='semanal'){
+    const ini=new Date((state.drillSemanaFiltro||'')+'T00:00:00'),fim=new Date(ini);fim.setDate(fim.getDate()+6);
+    incluir=Number.isFinite(ini.getTime())&&dt>=ini&&dt<=fim;
+   }
+   if(!incluir)return;
+   diasEsperados++;
+   if(typeof valor==='number'){kmRast+=valor;diasComDados++;}
+   else if(valor==='falha')falhas++;
+  });
+ });
+ const kmGlobus=(fillsPeriodo||[]).reduce((sum,f)=>sum+(Number(f.km)||0),0);
+ const litrosGlobus=(fillsPeriodo||[]).reduce((sum,f)=>sum+(Number(f.litros)||0),0);
+ const deltaKm=kmGlobus-kmRast;
+ return {kmRast,kmGlobus,deltaKm,deltaKmPct:kmRast?(deltaKm/kmRast)*100:0,litrosGlobus,litrosEsperados:kmRast/veiculo.exp,deltaLitros:kmRast/veiculo.exp-litrosGlobus,reaisImpacto:0,rastDiasEsperados:diasEsperados,rastDiasComDados:diasComDados,rastFalhas:falhas,exp:veiculo.exp,modelo:veiculo.modelo,contrato:veiculo.contrato,ano:veiculo.ano};
+}
 function renderNivel2(p) {
  const v=FROTA.find(x=>x.p===p);
  if(!v)return '<div class="sem-dados">Veículo não encontrado.</div>';
@@ -4064,7 +4091,7 @@ function renderNivel2(p) {
  const fillsPeriodo=modo==='mensal'?(mes?mes.fills:[]):modo==='semanal'?(semana?semana.fills:[]):todos;
  const semanas=agruparPorSemana(fillsPeriodo);
  const total=agregarPeriodo(fillsPeriodo);
- const audit=calcularAuditoria(p,'acumulado');
+ const audit=calcularAuditoriaPeriodoDrill(p,fillsPeriodo,modo);
  const modoLabel=modo==='mensal'?(mes?rotuloMes(mes):'Mês indisponível'):modo==='semanal'?(semana?semana.label:'Semana indisponível'):'Todo o período';
  const opcoesMes=meses.map(m=>'<option value="'+m.key+'" '+(mes&&m.key===mes.key?'selected':'')+'>'+rotuloMes(m)+'</option>').join('');
  const opcoesSemana=semanasTodas.map((x,i)=>'<option value="'+x.inicio.toISOString().slice(0,10)+'" '+(semana&&x.inicio.toISOString().slice(0,10)===semana.inicio.toISOString().slice(0,10)?'selected':'')+'>'+x.label+' · '+x.inicio.toLocaleDateString('pt-BR')+'</option>').join('');
@@ -4084,7 +4111,7 @@ function renderNivel2(p) {
  if(audit){
   const maxKm=Math.max(Number(audit.kmRast)||0,Number(audit.kmGlobus)||0,1);
   const rastW=Math.max(2,Math.min(100,(Number(audit.kmRast)||0)/maxKm*100)),globW=Math.max(2,Math.min(100,(Number(audit.kmGlobus)||0)/maxKm*100));
-  rastreadorHtml='<div class="aba-vehicle-metrics"><div><span>RASTREADOR</span><b>'+fmtKmNum(audit.kmRast)+' km</b></div><div><span>GLOBUS</span><b>'+fmtKmNum(audit.kmGlobus)+' km</b></div><div><span>DIFERENÇA</span><b>'+fmtKmNum(audit.deltaKm)+' km</b></div></div><div class="aba-vehicle-bars"><div><label>Rastreador</label><span><i style="width:'+rastW+'%"></i></span></div><div><label>Globus</label><span><i class="globus" style="width:'+globW+'%"></i></span></div></div><div class="aba-vehicle-note">Comparativo do intervalo documentado no relatório de rastreamento. O período selecionado acima filtra os demais painéis; a base de rastreador disponível ainda cobre intervalo próprio.</div>';
+  rastreadorHtml='<div class="aba-vehicle-metrics"><div><span>RASTREADOR</span><b>'+fmtKmNum(audit.kmRast)+' km</b></div><div><span>GLOBUS</span><b>'+fmtKmNum(audit.kmGlobus)+' km</b></div><div><span>DIFERENÇA</span><b>'+fmtKmNum(audit.deltaKm)+' km</b></div></div><div class="aba-vehicle-bars"><div><label>Rastreador</label><span><i style="width:'+rastW+'%"></i></span></div><div><label>Globus</label><span><i class="globus" style="width:'+globW+'%"></i></span></div></div><div class="aba-vehicle-note">Comparativo do mesmo intervalo selecionado, limitado à cobertura disponível no relatório de rastreamento.</div>';
  }else{
   rastreadorHtml='<div class="demo-chart"><div class="demo-chart-head"><span>Cobertura de telemetria</span><b>DEMONSTRAÇÃO</b></div><div class="demo-metrics"><div><small>Dias monitorados</small><strong>26/30</strong></div><div><small>Disponibilidade</small><strong>86,7%</strong></div><div><small>Distância registrada</small><strong>2.840 km</strong></div></div><div class="demo-track"><i style="width:86.7%"></i></div><small>Dados ilustrativos; não representam medições reais deste veículo.</small></div>';
  }
