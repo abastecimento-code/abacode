@@ -1249,6 +1249,36 @@ body.aba-auth-required .page{visibility:hidden;pointer-events:none}
  #abaLogout{left:12px!important;bottom:10px!important}
 }
 
+
+/* Reapresentação sem caixas: preservar cards semanais e dias originais */
+#modalDrill .modal.modal--largo{width:100vw!important;max-width:none!important;height:100vh!important;max-height:100vh!important;margin:0!important;border:0!important;border-radius:0!important;outline:0!important;box-shadow:none!important;background:transparent!important}
+#modalDrill.modal-overlay{padding:0!important;align-items:stretch!important;background:rgba(4,6,10,.16)!important;backdrop-filter:blur(24px) saturate(118%)!important;-webkit-backdrop-filter:blur(24px) saturate(118%)!important}
+#modalDrill .modal-head.modal-head--drill,#modalDrill .modal-body{background:transparent!important;border:0!important;box-shadow:none!important}
+#modalDrill .modal-body{padding:12px 3.2vw 68px!important}
+#modalDrill .aba-global-period{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 26px;color:#aeb4bf;font-size:10px}
+#modalDrill .aba-global-period label{letter-spacing:.12em;font-weight:700}
+#modalDrill .aba-global-period select{background:rgba(255,255,255,.055);color:#f2f3f5;border:1px solid rgba(255,255,255,.16);border-radius:7px;padding:7px 10px;font:inherit}
+#modalDrill .aba-global-period option{background:#17191f;color:#f2f3f5}
+#modalDrill .aba-global-period span{color:rgba(220,226,236,.5)}
+#modalDrill .aba-vehicle-dashboard{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-template-areas:"evolution quantity" "driving tracker" "maintenance maintenance"!important;gap:34px 5vw!important;width:100%!important;margin:0!important}
+#modalDrill .aba-vehicle-panel{min-width:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+#modalDrill .aba-vehicle-panel>header{margin:0 0 13px!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
+#modalDrill .aba-vehicle-panel>header:before,#modalDrill .aba-vehicle-panel>header:after{display:none!important}
+#modalDrill .aba-vehicle-panel h3{margin:0!important;padding:0!important;background:transparent!important;border:0!important;color:#f4f5f7!important;font-size:14px!important;font-weight:650!important}
+#modalDrill .aba-panel-evolution{grid-area:evolution!important}
+#modalDrill .aba-panel-quantity{grid-area:quantity!important}
+#modalDrill .aba-panel-driving{grid-area:driving!important}
+#modalDrill .aba-panel-tracker{grid-area:tracker!important}
+#modalDrill .aba-panel-maintenance{grid-area:maintenance!important}
+#modalDrill .monthly-overview{display:none!important}
+#modalDrill .monthly-weeks-title{display:flex;justify-content:space-between;gap:8px;margin:0 0 10px;color:#d9dde5;font-size:10px}
+#modalDrill .monthly-weeks-title span{color:#8e96a3}
+#modalDrill .drill-grid.monthly-weeks-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+#modalDrill .drill-semana-card,#modalDrill .drill-card-semana{background:transparent!important;border:0!important;box-shadow:none!important}
+#modalDrill .monthly-flow,#modalDrill .monthly-flow-chart{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+#modalDrill .manut-period-toolbar{display:none!important}
+@media(max-width:760px){#modalDrill .modal-body{padding:10px 16px 70px!important}#modalDrill .aba-vehicle-dashboard{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"evolution" "quantity" "driving" "tracker" "maintenance"!important;gap:26px!important}}
+
 </style>
 </head>
 <body>
@@ -2277,6 +2307,8 @@ const state = {
   drillPrefixo: null,
   drillSemanaKey: null,
   drillMesKey: null,
+  drillSemanaFiltro: null,
+  drillPeriodoModo: 'mensal',
   drillDiaKey: null,
   drillContrato: 'todos',
   auditModo: 'acumulado',
@@ -3628,7 +3660,9 @@ function renderDrill() {
     titulo.textContent = 'Detalhes do veículo · ' + state.drillPrefixo;
     sub.textContent = contexto;
     body.innerHTML = renderNivel2(state.drillPrefixo);
-    body.querySelector('#selMesAnalise')?.addEventListener('change', e => { state.drillMesKey=e.target.value; renderDrill(); });
+    body.querySelector('#selDrillPeriodo')?.addEventListener('change',e=>{state.drillPeriodoModo=e.target.value;renderDrill();});
+    body.querySelector('#selDrillMes')?.addEventListener('change',e=>{state.drillMesKey=e.target.value;renderDrill();});
+    body.querySelector('#selDrillSemana')?.addEventListener('change',e=>{state.drillSemanaFiltro=e.target.value;renderDrill();});
   } else if (state.drillNivel === 3) {
     titulo.textContent = 'Análise semanal — ' + state.drillPrefixo;
     sub.textContent = contexto + ' · ' + state.drillMesKey;
@@ -4004,27 +4038,49 @@ function graficoEvolucaoSemanalVeiculo(semanas,referencia){
 function renderNivel2(p) {
  const v=FROTA.find(x=>x.p===p);
  if(!v)return '<div class="sem-dados">Veículo não encontrado.</div>';
- const fills=fillsHistoricoCompleto(p);
- const semanas=fills.length?agruparPorSemana(fills):[];
+ const todos=fillsHistoricoCompleto(p);
+ const meses=agruparPorMes(todos);
+ const semanasTodas=agruparPorSemana(todos);
+ if(!state.drillPeriodoModo)state.drillPeriodoModo='mensal';
+ if(state.drillPeriodoModo==='mensal'&&!state.drillMesKey&&meses.length)state.drillMesKey=meses[meses.length-1].key;
+ if(state.drillPeriodoModo==='semanal'&&!state.drillSemanaFiltro&&semanasTodas.length)state.drillSemanaFiltro=semanasTodas[semanasTodas.length-1].inicio.toISOString().slice(0,10);
+ const modo=state.drillPeriodoModo;
+ const mes=meses.find(m=>m.key===state.drillMesKey)||meses[meses.length-1]||null;
+ const semana=semanasTodas.find(x=>x.inicio.toISOString().slice(0,10)===state.drillSemanaFiltro)||semanasTodas[semanasTodas.length-1]||null;
+ const fillsPeriodo=modo==='mensal'?(mes?mes.fills:[]):modo==='semanal'?(semana?semana.fills:[]):todos;
+ const semanas=agruparPorSemana(fillsPeriodo);
+ const total=agregarPeriodo(fillsPeriodo);
  const audit=calcularAuditoria(p,'acumulado');
- const evolucao=graficoEvolucaoSemanalVeiculo(semanas,v.exp);
- const quantidade=semanas.length?renderGraficoAbastecimentosSemanais(semanas,{todoPeriodo:true}):'<div class="aba-chart-empty">Sem registros de abastecimento para este veículo.</div>';
- const demoDriving='<div class="demo-chart"><div class="demo-chart-head"><span>Consumo por motorista</span><b>DEMONSTRAÇÃO</b></div><div class="demo-bars"><div><label>Motorista A</label><span><i style="width:82%"></i></span><strong>3,4 km/L</strong></div><div><label>Motorista B</label><span><i style="width:67%"></i></span><strong>2,8 km/L</strong></div><div><label>Motorista C</label><span><i style="width:94%"></i></span><strong>3,9 km/L</strong></div></div><small>Dados ilustrativos, sem atribuição a pessoas reais.</small></div>';
- let tracker='';
+ const modoLabel=modo==='mensal'?(mes?rotuloMes(mes):'Mês indisponível'):modo==='semanal'?(semana?semana.label:'Semana indisponível'):'Todo o período';
+ const opcoesMes=meses.map(m=>'<option value="'+m.key+'" '+(mes&&m.key===mes.key?'selected':'')+'>'+rotuloMes(m)+'</option>').join('');
+ const opcoesSemana=semanasTodas.map((x,i)=>'<option value="'+x.inicio.toISOString().slice(0,10)+'" '+(semana&&x.inicio.toISOString().slice(0,10)===semana.inicio.toISOString().slice(0,10)?'selected':'')+'>'+x.label+' · '+x.inicio.toLocaleDateString('pt-BR')+'</option>').join('');
+ const filtro='<div class="aba-global-period"><label>PERÍODO</label><select id="selDrillPeriodo"><option value="semanal" '+(modo==='semanal'?'selected':'')+'>Semanal</option><option value="mensal" '+(modo==='mensal'?'selected':'')+'>Mensal</option><option value="todos" '+(modo==='todos'?'selected':'')+'>Todo o período</option></select>'+(modo==='mensal'?'<select id="selDrillMes" aria-label="Selecionar mês">'+opcoesMes+'</select>':modo==='semanal'?'<select id="selDrillSemana" aria-label="Selecionar semana">'+opcoesSemana+'</select>':'')+'<span>'+modoLabel+'</span></div>';
+ let evolucao='';
+ if(!fillsPeriodo.length)evolucao='<div class="aba-vehicle-empty"><b>Não há abastecimentos válidos neste período.</b></div>';
+ else{
+  evolucao='<div class="monthly-weeks-title"><b>'+ (modo==='semanal'?'Dias da semana':modo==='mensal'?'Semanas do mês':'Semanas do histórico') +'</b><span>Selecione uma semana para investigar os dias</span></div><div class="drill-grid monthly-weeks-grid">';
+  semanas.forEach(x=>{
+   const fim=modo==='mensal'&&mes&&x.fim>mes.fim?mes.fim:x.fim;
+   evolucao+=renderCardSemanaMes({...x,fim},v.exp,modo==='mensal'?mes.key:'todos',fim>DATA_REF);
+  });
+  evolucao+='</div>';
+ }
+ const quantidade=semanas.length?renderGraficoAbastecimentosSemanais(semanas,{todoPeriodo:modo==='todos'}):'<div class="aba-vehicle-empty">Sem registros de abastecimento neste período.</div>';
+ let rastreadorHtml='';
  if(audit){
   const maxKm=Math.max(Number(audit.kmRast)||0,Number(audit.kmGlobus)||0,1);
-  const rastW=Math.max(0,Math.min(100,(Number(audit.kmRast)||0)/maxKm*100));
-  const globW=Math.max(0,Math.min(100,(Number(audit.kmGlobus)||0)/maxKm*100));
-  tracker='<div class="aba-vehicle-metrics"><div><span>RASTREADOR</span><b>'+fmtKmNum(audit.kmRast)+' km</b></div><div><span>GLOBUS</span><b>'+fmtKmNum(audit.kmGlobus)+' km</b></div><div><span>DIFERENÇA</span><b>'+fmtKmNum(audit.deltaKm)+' km</b></div></div><div class="aba-vehicle-bars"><div><label>Rastreador</label><span><i style="width:'+rastW+'%"></i></span></div><div><label>Globus</label><span><i class="globus" style="width:'+globW+'%"></i></span></div></div><div class="aba-vehicle-note">'+audit.rastDiasComDados+'/'+audit.rastDiasEsperados+' dias com dados · '+audit.rastFalhas+' falhas. A diferença deve ser interpretada considerando a cobertura do relatório.</div>';
+  const rastW=Math.max(2,Math.min(100,(Number(audit.kmRast)||0)/maxKm*100)),globW=Math.max(2,Math.min(100,(Number(audit.kmGlobus)||0)/maxKm*100));
+  rastreadorHtml='<div class="aba-vehicle-metrics"><div><span>RASTREADOR</span><b>'+fmtKmNum(audit.kmRast)+' km</b></div><div><span>GLOBUS</span><b>'+fmtKmNum(audit.kmGlobus)+' km</b></div><div><span>DIFERENÇA</span><b>'+fmtKmNum(audit.deltaKm)+' km</b></div></div><div class="aba-vehicle-bars"><div><label>Rastreador</label><span><i style="width:'+rastW+'%"></i></span></div><div><label>Globus</label><span><i class="globus" style="width:'+globW+'%"></i></span></div></div><div class="aba-vehicle-note">Comparativo do intervalo documentado no relatório de rastreamento. O período selecionado acima filtra os demais painéis; a base de rastreador disponível ainda cobre intervalo próprio.</div>';
  }else{
-  tracker='<div class="demo-chart"><div class="demo-chart-head"><span>Cobertura de telemetria</span><b>DEMONSTRAÇÃO</b></div><div class="demo-metrics"><div><small>Dias monitorados</small><strong>26/30</strong></div><div><small>Disponibilidade</small><strong>86,7%</strong></div><div><small>Distância registrada</small><strong>2.840 km</strong></div></div><div class="demo-track"><i style="width:86.7%"></i></div><small>Dados ilustrativos. Não representam medições reais deste veículo.</small></div>';
+  rastreadorHtml='<div class="demo-chart"><div class="demo-chart-head"><span>Cobertura de telemetria</span><b>DEMONSTRAÇÃO</b></div><div class="demo-metrics"><div><small>Dias monitorados</small><strong>26/30</strong></div><div><small>Disponibilidade</small><strong>86,7%</strong></div><div><small>Distância registrada</small><strong>2.840 km</strong></div></div><div class="demo-track"><i style="width:86.7%"></i></div><small>Dados ilustrativos; não representam medições reais deste veículo.</small></div>';
  }
- return '<div class="aba-vehicle-dashboard">'+
-  '<section class="aba-vehicle-panel aba-panel-evolution"><header><h3>Evolução semanal</h3></header>'+evolucao+'</section>'+
+ const demoDriving='<div class="demo-chart"><div class="demo-chart-head"><span>Consumo por motorista</span><b>DEMONSTRAÇÃO</b></div><div class="demo-bars"><div><label>Motorista A</label><span><i style="width:82%"></i></span><strong>3,4 km/L</strong></div><div><label>Motorista B</label><span><i style="width:67%"></i></span><strong>2,8 km/L</strong></div><div><label>Motorista C</label><span><i style="width:94%"></i></span><strong>3,9 km/L</strong></div></div><small>Dados ilustrativos, sem atribuição a pessoas reais.</small></div>';
+ return filtro+'<div class="aba-vehicle-dashboard">'+
+  '<section class="aba-vehicle-panel aba-panel-evolution"><header><h3>Evolução</h3></header>'+evolucao+'</section>'+
   '<section class="aba-vehicle-panel aba-panel-quantity"><header><h3>Quantidade de abastecimentos</h3></header>'+quantidade+'</section>'+
   '<section class="aba-vehicle-panel aba-panel-driving"><header><h3>Condução</h3></header>'+demoDriving+'</section>'+
-  '<section class="aba-vehicle-panel aba-panel-tracker"><header><h3>Rastreador</h3></header>'+tracker+'</section>'+
-  '<section class="aba-vehicle-panel aba-panel-maintenance"><header><h3>Manutenção mecânica</h3></header>'+renderManutencaoVeiculo(p,fills)+'</section>'+
+  '<section class="aba-vehicle-panel aba-panel-tracker"><header><h3>Rastreador</h3></header>'+rastreadorHtml+'</section>'+
+  '<section class="aba-vehicle-panel aba-panel-maintenance"><header><h3>Manutenção mecânica</h3></header>'+renderManutencaoVeiculo(p,fillsPeriodo,modo)+'</section>'+
  '</div>';
 }
 
