@@ -1321,6 +1321,10 @@ body.aba-auth-required .page{visibility:hidden;pointer-events:none}
 #modalDrill .monthly-flow-chart svg{display:block!important;width:100%!important;min-width:0!important;max-width:100%!important;height:auto!important}
 #modalDrill .aba-chart-scroll{overflow:hidden!important}
 #modalDrill .aba-evolution-svg{width:100%!important;min-width:0!important;max-width:100%!important}
+
+/* Sem caixa de cabeçalho ou contador de abastecimentos nos cards semanais */
+#modalDrill .drill-semana-head{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+#modalDrill .drill-semana-fills{display:none!important}
 </style>
 </head>
 <body>
@@ -3876,7 +3880,7 @@ function renderCardSemanaMes(semana, ref, mesKey, parcial=false, tituloSemana=''
   const key=chaveDiaDrill(inicio);
   const rotulo=dataLabel(inicio)+' – '+dataLabel(fim);
   return `<div class="drill-semana" onclick="drillAbrirSemana('${key}')">
-    <div class="drill-semana-head"><div class="drill-semana-heading"><b>${tituloSemana||rotulo}</b><span class="drill-semana-data">${rotulo}${parcial?' · PARCIAL':''}</span></div><span class="drill-semana-fills">${r.abast} abastecimento(s)</span></div>
+    <div class="drill-semana-head"><div class="drill-semana-heading"><b>${tituloSemana||rotulo}</b><span class="drill-semana-data">${rotulo}${parcial?' · PARCIAL':''}</span></div></div>
     <div class="drill-semana-km" style="color:${r.kmL==null?'var(--tx2)':st.cls==='ps-acima'?'#64b5f6':st.cls==='ps-abaixo'?'#e05252':'#38a169'}">${r.kmL!=null?fmt3safe(r.kmL):'Dados insuficientes'}<span class="un">km/L na semana</span></div>
     ${renderMiniDiasSemana(semana,ref,mesKey)}
     <div class="drill-semana-meta">
