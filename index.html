@@ -1306,6 +1306,33 @@ body.aba-auth-required .page{visibility:hidden;pointer-events:none}
  box-shadow:none!important;
  transform:none!important;
 }
+
+/* GRID ADAPTATIVO — distribui o conteúdo conforme volume e largura disponível */
+#modalDrill .aba-vehicle-dashboard{
+ display:grid!important;
+ grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))!important;
+ grid-template-areas:none!important;
+ grid-auto-flow:row dense!important;
+ align-items:start!important;
+ gap:clamp(22px,3vw,38px) clamp(22px,4vw,56px)!important;
+}
+#modalDrill .aba-vehicle-panel{min-width:0!important;width:100%!important;align-self:start!important}
+#modalDrill .aba-panel-evolution,#modalDrill .aba-panel-quantity,#modalDrill .aba-panel-driving,#modalDrill .aba-panel-tracker{grid-area:auto!important;grid-column:auto!important}
+#modalDrill .aba-panel-maintenance,#modalDrill .aba-panel-fuel{grid-column:1/-1!important}
+#modalDrill .monthly-weeks-grid{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr))!important;align-items:stretch!important;gap:14px!important}
+#modalDrill .drill-semana{min-width:0!important;width:100%!important;height:100%!important;display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;grid-template-areas:"head head" "km days" "meta meta" "status status"!important;column-gap:12px!important;align-content:start!important}
+#modalDrill .drill-semana-head{grid-area:head!important;min-width:0!important}
+#modalDrill .drill-semana-km{grid-area:km!important;min-width:0!important;align-self:center!important;white-space:nowrap!important}
+#modalDrill .drill-week-days{grid-area:days!important;min-width:0!important;width:100%!important;margin:3px 0 10px!important}
+#modalDrill .drill-semana-meta{grid-area:meta!important;min-width:0!important}
+#modalDrill .drill-semana>div:last-child{grid-area:status!important}
+#modalDrill .monthly-flow-chart{width:100%!important;min-width:0!important;overflow:hidden!important}
+#modalDrill .monthly-flow-chart svg{display:block!important;width:100%!important;min-width:0!important;max-width:100%!important;height:auto!important}
+#modalDrill .aba-chart-scroll{overflow:hidden!important}
+#modalDrill .aba-evolution-svg{width:100%!important;min-width:0!important;max-width:100%!important}
+@media(max-width:900px){#modalDrill .aba-vehicle-dashboard{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))!important}}
+@media(max-width:620px){#modalDrill .aba-vehicle-dashboard{grid-template-columns:minmax(0,1fr)!important;gap:24px!important}#modalDrill .aba-panel-maintenance,#modalDrill .aba-panel-fuel{grid-column:1!important}#modalDrill .monthly-weeks-grid{grid-template-columns:minmax(0,1fr)!important}#modalDrill .drill-semana{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"head" "km" "days" "meta" "status"!important}#modalDrill .drill-week-days{grid-area:days!important}}
+
 </style>
 </head>
 <body>
@@ -3884,10 +3911,10 @@ function renderGraficoAbastecimentosSemanais(semanas, opcoes={}) {
   const pontos=valores.map((v,i)=>{const dt=semanas[i].inicio;return{x:semanas.length>1?esquerda+i*passo:esquerda+areaLargura/2,y:base-(v/maxValor)*areaAltura,v,rotulo:'Semana '+(i+1),data:dt.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'}),fim:semanas[i].fim};});
   const path=pontos.map((p,i)=>(i?'L':'M')+p.x.toFixed(1)+' '+p.y.toFixed(1)).join(' ');
   const grade=ticks.map(v=>{const y=base-(v/maxValor)*areaAltura;return'<line class="flow-grid" x1="'+esquerda+'" y1="'+y.toFixed(1)+'" x2="'+(largura-direita)+'" y2="'+y.toFixed(1)+'"/><text class="flow-axis" x="'+(esquerda-10)+'" y="'+(y+3).toFixed(1)+'" text-anchor="end">'+v+'</text>';}).join('');
-  const labels=pontos.map((p,i)=>{const ocultar=todoPeriodo&&pontos.length>18&&i%Math.ceil(pontos.length/18)!==0;const fim=p.fim.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'}),title=todoPeriodo?'Semana de '+p.data+' a '+fim:'Semana '+(i+1)+' · '+p.data+' a '+fim;const eixo=ocultar?'':'<text class="flow-axis" x="'+p.x.toFixed(1)+'" y="171" text-anchor="middle"><title>'+title+'</title>'+p.rotulo+'</text>';return eixo+'<text class="flow-count" x="'+p.x.toFixed(1)+'" y="'+Math.max(12,p.y-9).toFixed(1)+'" text-anchor="middle">'+p.v+'</text>';}).join('');
+  const intervaloRotulos=Math.max(1,Math.ceil(pontos.length/18));const labels=pontos.map((p,i)=>{const ocultar=todoPeriodo&&pontos.length>18&&i%intervaloRotulos!==0;const fim=p.fim.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'}),title=todoPeriodo?'Semana de '+p.data+' a '+fim:'Semana '+(i+1)+' · '+p.data+' a '+fim;const eixo=ocultar?'':'<text class="flow-axis" x="'+p.x.toFixed(1)+'" y="171" text-anchor="middle"><title>'+title+'</title>'+p.rotulo+'</text>';const valor=ocultar?'':'<text class="flow-count" x="'+p.x.toFixed(1)+'" y="'+Math.max(12,p.y-9).toFixed(1)+'" text-anchor="middle">'+p.v+'</text>';return eixo+valor;}).join('');
   const dots=pontos.map(p=>'<circle class="flow-dot" cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="3.2"><title>'+p.v+' abastecimento(s)</title></circle>').join('');
   const subtitulo=todoPeriodo?'Histórico completo · '+semanas.length+' semanas com registros':'Distribuição por semana no mês', eixoX=todoPeriodo?'Semanas do histórico · data de início da semana':'Semanas do mês';
-  return'<section class="monthly-flow" aria-label="Quantidade de abastecimentos por semana"><div class="monthly-flow-head"><strong>Quantidade de abastecimentos</strong><span>'+subtitulo+'</span></div><div class="monthly-flow-chart"><svg style="width:'+largura+'px;max-width:none" viewBox="0 0 '+largura+' '+altura+'" role="img" aria-label="Eixo horizontal: '+eixoX+'. Eixo vertical: quantidade de abastecimentos."><defs><filter id="flowGlow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>'+grade+'<path class="flow-line" pathLength="1000" d="'+path+'"/>'+dots+labels+'<text class="flow-axis" x="'+(esquerda+areaLargura/2)+'" y="197" text-anchor="middle">'+eixoX+'</text><text class="flow-axis" transform="translate(13 '+((topo+base)/2)+') rotate(-90)" text-anchor="middle">Quantidade de abastecimentos</text></svg></div></section>';
+  return'<section class="monthly-flow" aria-label="Quantidade de abastecimentos por semana"><div class="monthly-flow-head"><strong>Quantidade de abastecimentos</strong><span>'+subtitulo+'</span></div><div class="monthly-flow-chart"><svg style="width:100%;max-width:100%" viewBox="0 0 '+largura+' '+altura+'" role="img" aria-label="Eixo horizontal: '+eixoX+'. Eixo vertical: quantidade de abastecimentos."><defs><filter id="flowGlow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>'+grade+'<path class="flow-line" pathLength="1000" d="'+path+'"/>'+dots+labels+'<text class="flow-axis" x="'+(esquerda+areaLargura/2)+'" y="197" text-anchor="middle">'+eixoX+'</text><text class="flow-axis" transform="translate(13 '+((topo+base)/2)+') rotate(-90)" text-anchor="middle">Quantidade de abastecimentos</text></svg></div></section>';
 }
 
 function fillsHistoricoCompleto(prefixo) {
