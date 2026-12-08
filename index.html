@@ -1075,6 +1075,126 @@ body.aba-auth-required .page{visibility:hidden;pointer-events:none}
 #modalDrill .monthly-weeks-title{margin-top:18px}
 @media(max-width:760px){#modalDrill.modal-overlay{padding:8px}#modalDrill .modal.modal--largo{width:100%;max-width:100%;max-height:96vh}.aba-vehicle-dashboard{grid-template-columns:1fr;gap:24px}.aba-panel-maintenance,.aba-panel-fuel{grid-column:auto}.aba-panel-maintenance .manut-integrated-svg{min-width:560px}.demo-metrics{gap:8px}}
 
+
+/* REFINO VISUAL — detalhes do veículo em vidro, sem tarjas */
+#modalDrill.modal-overlay{
+ background:rgba(5,7,11,.12)!important;
+ -webkit-backdrop-filter:blur(24px) saturate(115%)!important;
+ backdrop-filter:blur(24px) saturate(115%)!important;
+}
+#modalDrill .modal{
+ background:rgba(17,19,25,.20)!important;
+ border:1px solid rgba(255,255,255,.10)!important;
+ border-radius:20px!important;
+ box-shadow:0 24px 80px rgba(0,0,0,.20)!important;
+ -webkit-backdrop-filter:blur(30px) saturate(120%)!important;
+ backdrop-filter:blur(30px) saturate(120%)!important;
+}
+#modalDrill .modal-head{
+ background:transparent!important;
+ border:0!important;
+ box-shadow:none!important;
+ padding:18px 24px 8px!important;
+}
+#modalDrill .modal-body{
+ background:transparent!important;
+ padding:10px 24px 24px!important;
+}
+#modalDrill .modal-title{font-size:17px!important;letter-spacing:-.25px}
+#modalDrill .modal-sub{color:rgba(225,230,239,.58)!important}
+#modalDrill .aba-vehicle-dashboard{
+ display:grid!important;
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:28px 38px!important;
+ align-items:start!important;
+ margin:8px 0 18px!important;
+}
+#modalDrill .aba-vehicle-panel{
+ background:transparent!important;
+ border:0!important;
+ border-radius:0!important;
+ box-shadow:none!important;
+ padding:0!important;
+ min-width:0!important;
+}
+#modalDrill .aba-vehicle-panel>header{
+ display:flex!important;
+ align-items:center!important;
+ min-height:0!important;
+ margin:0 0 14px!important;
+ padding:0!important;
+ background:transparent!important;
+ border:0!important;
+ box-shadow:none!important;
+}
+#modalDrill .aba-vehicle-panel>header:before,
+#modalDrill .aba-vehicle-panel>header:after{display:none!important;content:none!important}
+#modalDrill .aba-vehicle-panel h3{
+ margin:0!important;
+ padding:0!important;
+ background:transparent!important;
+ border:0!important;
+ color:#f4f5f7!important;
+ font-size:15px!important;
+ font-weight:650!important;
+ letter-spacing:-.2px!important;
+}
+#modalDrill .aba-vehicle-panel header p,
+#modalDrill .aba-vehicle-source{display:none!important}
+#modalDrill .aba-panel-maintenance{grid-column:1/-1!important}
+#modalDrill .aba-panel-fuel{grid-column:1/-1!important}
+#modalDrill .manut-main{padding:0!important;margin:0!important}
+#modalDrill .manut-main-top{padding:0 0 6px!important}
+#modalDrill .manut-eyebrow,
+#modalDrill .manut-main-top small,
+#modalDrill .manut-count,
+#modalDrill .manut-chart-caption,
+#modalDrill .manut-caveat{display:none!important}
+#modalDrill .manut-main-top strong{
+ color:#f3f4f6!important;
+ font-size:13px!important;
+ font-weight:550!important;
+}
+#modalDrill .manut-period-toolbar{justify-content:flex-start!important;margin:4px 0 10px!important}
+#modalDrill .manut-period-toolbar label{color:rgba(220,226,236,.55)!important}
+#modalDrill .manut-period-toolbar select{
+ background:rgba(255,255,255,.045)!important;
+ color:#eef0f4!important;
+ border:1px solid rgba(255,255,255,.14)!important;
+ border-radius:8px!important;
+}
+#modalDrill .manut-chart-scroll{overflow-x:auto!important}
+#modalDrill .manut-integrated-svg{
+ width:100%!important;
+ min-width:0!important;
+ max-width:920px!important;
+ max-height:230px!important;
+}
+#modalDrill .manut-legend{
+ gap:9px 18px!important;
+ padding:8px 0 0!important;
+ color:rgba(226,231,239,.68)!important;
+ font-size:9px!important;
+}
+#modalDrill .manut-legend i{width:7px!important;height:7px!important;border-radius:50%!important}
+#modalDrill .aba-vehicle-empty{min-height:70px!important;padding:4px 0!important}
+#modalDrill .aba-vehicle-empty b{font-size:11px!important;color:#e4e7ed!important}
+#modalDrill .aba-vehicle-empty span{font-size:9px!important;color:rgba(220,226,236,.58)!important}
+#modalDrill .aba-vehicle-metrics{gap:18px!important}
+#modalDrill .aba-vehicle-metrics span{color:rgba(220,226,236,.55)!important}
+#modalDrill .aba-vehicle-metrics b{color:#f1f3f6!important}
+#modalDrill .aba-vehicle-bars span{background:rgba(255,255,255,.09)!important}
+#modalDrill .aba-vehicle-foot,
+#modalDrill .aba-vehicle-note{color:rgba(220,226,236,.52)!important}
+@media(max-width:760px){
+ #modalDrill .modal-head{padding:14px 16px 6px!important}
+ #modalDrill .modal-body{padding:8px 16px 18px!important}
+ #modalDrill .aba-vehicle-dashboard{grid-template-columns:1fr!important;gap:22px!important}
+ #modalDrill .aba-panel-maintenance,
+ #modalDrill .aba-panel-fuel{grid-column:1!important}
+ #modalDrill .manut-integrated-svg{min-width:560px!important}
+}
+
 </style>
 </head>
 <body>
