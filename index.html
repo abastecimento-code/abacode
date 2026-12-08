@@ -1004,6 +1004,11 @@ body.aba-auth-required .page{visibility:hidden;pointer-events:none}
 @media(max-width:900px){.aba-vehicle-dashboard{grid-template-columns:1fr}}
 @media(max-width:600px){.aba-vehicle-panel{padding:12px}.aba-vehicle-metrics{grid-template-columns:1fr}.aba-panel-fuel .monthly-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
+
+/* MANUTENÇÃO MECÂNICA — linha temporal e análises expansíveis */
+.manut-main{border:1px solid rgba(255,255,255,.1);border-radius:11px;background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.015));overflow:hidden}
+.manut-main-top{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:13px 14px 8px}.manut-main-top>div:first-child{display:grid;gap:4px;min-width:0}.manut-eyebrow{font-size:8px;letter-spacing:1px;color:#e17b86;font-weight:800}.manut-main-top strong{font-size:12px;color:#fff}.manut-main-top small{font-size:9px;color:#9ca3af;line-height:1.5}.manut-count{display:grid;text-align:center;flex:0 0 auto;padding:7px 10px;border:1px solid rgba(224,82,96,.35);border-radius:8px}.manut-count b{font:800 20px var(--f-num);color:#f07180}.manut-count span{font-size:7px;color:#aeb4bf;letter-spacing:.6px}.manut-chart-wrap{padding:0 10px}.manut-main-svg{display:block;width:100%;height:auto;max-height:160px}.manut-no-chart{padding:28px 12px;text-align:center;color:#aeb4bf;font-size:10px}.manut-legend{display:flex;gap:15px;justify-content:center;padding:3px 0 9px;color:#aeb4bf;font-size:8px}.manut-legend span{display:flex;align-items:center;gap:5px}.manut-legend i{width:12px;height:2px;background:#e05260}.manut-legend i.os-dot{height:7px;width:7px;border-radius:50%;background:#d6a34a}.manut-main-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 13px;border-top:1px solid rgba(255,255,255,.08);color:#9ca3af;font-size:8px}.manut-toggle{border:1px solid rgba(224,82,96,.45);background:rgba(224,82,96,.1);color:#f3a0a8;border-radius:7px;padding:7px 10px;font:700 9px var(--f-ui);cursor:pointer}.manut-details{padding:12px;border-top:1px solid rgba(255,255,255,.08)}.manut-details[hidden]{display:none}.manut-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.manut-card{position:relative;min-width:0;padding:11px;border:1px solid rgba(255,255,255,.09);border-radius:9px;background:rgba(255,255,255,.025)}.manut-card-index{font:800 8px var(--f-num);color:#e17b86}.manut-card h4{margin:4px 0;color:#f4f4f5;font-size:10px}.manut-card p{min-height:28px;color:#9ca3af;font-size:8px;line-height:1.45}.manut-mini-row{display:flex;align-items:center;gap:6px;margin-top:7px;font-size:8px;color:#bfc4ce}.manut-mini-row>div{height:5px;flex:1;border-radius:5px;background:#30343d;overflow:hidden}.manut-mini-row i{display:block;height:100%;border-radius:5px;background:#d65b68}.manut-mini-row b{font:700 9px var(--f-num);color:#f3a0a8}.manut-card-total{margin-top:8px;font:800 20px var(--f-num);color:#f3a0a8}.manut-card-total small{display:block;font:8px var(--f-ui);color:#9ca3af}.manut-timeline{margin-top:12px;padding:11px;border:1px solid rgba(255,255,255,.09);border-radius:9px}.manut-timeline h4{margin-bottom:8px;color:#fff;font-size:10px}.manut-event{display:grid;grid-template-columns:42px minmax(0,1fr);gap:8px;padding:8px 0;border-top:1px solid rgba(255,255,255,.07)}.manut-event time{font:700 9px var(--f-num);color:#e17b86}.manut-event div{display:grid;gap:3px;min-width:0}.manut-event b{font-size:8px;color:#e5e7eb}.manut-event span{font-size:8px;color:#9ca3af;line-height:1.45}.manut-event em{grid-column:2;color:#d6a34a;font-size:7px;font-style:normal}.manut-caveat{margin-top:10px;color:#9ca3af;font-size:8px;line-height:1.55}
+
 </style>
 </head>
 <body>
@@ -3589,6 +3594,53 @@ function fillsHistoricoCompleto(prefixo) {
   return (FILLS[prefixo]||[]).filter(f=>Number.isFinite(parseData(f.data,f.ano).getTime()));
 }
 
+
+const MANUTENCAO_2003_OS=[
+{abertura:'07/07/2026',execucao:'07/07/2026',os:'0066502',grupo:'Elétrica',itens:['Módulo']},
+{abertura:'07/07/2026',execucao:'07/07/2026',os:'0066505',grupo:'Motor / Freio',itens:['Motor','Sirene','Catraca de freio (09/07/2026)']},
+{abertura:'15/07/2026',execucao:'15/07/2026',os:'0066951',grupo:'Motor',itens:['Vazamento de água']},
+{abertura:'16/07/2026',execucao:'16/07/2026',os:'0066811',grupo:'Carroceria',itens:['Para-brisa']},
+{abertura:'20/07/2026',execucao:'20/07/2026',os:'0066905',grupo:'Carroceria',itens:['Para-brisa']},
+{abertura:'28/07/2026',execucao:'31/08/2026',os:'0067129',grupo:'Rodagem',itens:['Alinhamento','Balanceamento','Troca de pneu']},
+{abertura:'08/08/2026',execucao:'08/08/2026',os:'0068422',grupo:'Motor / Freio',itens:['Vazamento de óleo','Regulagem de freio']},
+{abertura:'25/08/2026',execucao:'26/08/2026',os:'0067907',grupo:'Freio',itens:['Regulagem de freio']},
+{abertura:'02/09/2026',execucao:'02/09/2026',os:'0068208',grupo:'Suspensão',itens:['Embuchamento']},
+{abertura:'03/09/2026',execucao:'03/09/2026',os:'0068278',grupo:'Motor',itens:['Vazamento de ar']},
+{abertura:'10/09/2026',execucao:'10/09/2026',os:'0068477',grupo:'Serviço geral',itens:['Lavagem e lubrificação']},
+{abertura:'02/10/2026',execucao:'05/10/2026',os:'0069111',grupo:'Motor / Freio / Suspensão / Direção',itens:['Arrefecimento','Caixa de direção','Molas','Bucha estabilizadora','Freio puxando para esquerda','Catraca de freio','Higienização']},
+{abertura:'22/10/2026',execucao:'22/10/2026',os:'0069670',grupo:'Motor',itens:['Motor']},
+{abertura:'26/10/2026',execucao:'06/11/2026',os:'0069843',grupo:'Rodagem',itens:['Conserto de pneu']},
+{abertura:'29/10/2026',execucao:'29/10/2026',os:'0069815',grupo:'Carroceria',itens:['Retrovisor caindo']},
+{abertura:'07/12/2026',execucao:null,os:'0070715',grupo:'Freio',itens:['Cuíca']}
+];
+function alternarDetalhesManutencao(btn){
+ const alvo=document.getElementById('manutencaoDetalhes');
+ if(!alvo)return;
+ const abrir=alvo.hidden;
+ alvo.hidden=!abrir;
+ btn.setAttribute('aria-expanded',String(abrir));
+ btn.querySelector('.manut-toggle-label').textContent=abrir?'Recolher análises':'Expandir análises';
+}
+function renderManutencaoVeiculo(prefixo,fills){
+ if(String(prefixo).replace(/^0+/,'')!=='2003'){
+  return '<div class="aba-vehicle-empty"><b>Relatório de manutenção ainda não cadastrado para este veículo.</b><span>O painel está preparado para receber as ordens de serviço e cruzá-las com o histórico de abastecimento, sem estimar dados ausentes.</span></div>';
+ }
+ const os=MANUTENCAO_2003_OS, relevantes=os.filter(x=>/Motor|Freio|Rodagem|Suspensão|Direção/.test(x.grupo));
+ const grupos=[['Motor',6,'Vazamentos, arrefecimento e ocorrências de motor'],['Freios',6,'Regulagens, catracas, freio puxando e cuíca'],['Rodagem e dirigibilidade',8,'Pneus, alinhamento, balanceamento, suspensão e direção'],['Evidências e OS',16,'Ordens de serviço e intervalos documentados']];
+ const barras=grupos.slice(0,3).map((g,i)=>'<div class="manut-mini-row"><span>'+g[0]+'</span><div><i style="width:'+([75,75,100][i])+'%"></i></div><b>'+g[1]+'</b></div>').join('');
+ const eventos=os.map(x=>'<div class="manut-event"><time>'+x.abertura.slice(0,5)+'</time><div><b>OS '+x.os+' · '+x.grupo+'</b><span>'+x.itens.join(' · ')+'</span></div><em>'+(x.execucao?'Execução '+x.execucao.slice(0,5):'Execução não informada')+'</em></div>').join('');
+ const pontos=fills.filter(f=>Number.isFinite(parseData(f.data,f.ano).getTime())).map(f=>({dt:parseData(f.data,f.ano),km:f.kmPorLitro??f.kmPorLitroGlobus??(Number(f.km)>0&&Number(f.litros)>0?Number(f.km)/Number(f.litros):null)})).filter(x=>Number.isFinite(x.km)&&x.km>0);
+ let grafico='<div class="manut-no-chart">Não há pontos de KM/L suficientes neste período para desenhar a evolução.</div>';
+ if(pontos.length>=2){
+  const min=Math.min(...pontos.map(x=>x.km)),max=Math.max(...pontos.map(x=>x.km)),a=pontos[0].dt.getTime(),b=pontos[pontos.length-1].dt.getTime()||a+1;
+  const coords=pontos.map(x=>({x:18+(x.dt.getTime()-a)/(b-a)*564,y:116-(x.km-min)/(Math.max(.01,max-min))*82}));
+  const path=coords.map((p,i)=>(i?'L':'M')+p.x.toFixed(1)+' '+p.y.toFixed(1)).join(' ');
+  const markers=os.filter(x=>/Motor|Freio|Rodagem|Suspensão|Direção/.test(x.grupo)).map(x=>{const d=parseData(x.abertura.slice(0,5),Number(x.abertura.slice(6)));const xx=18+(d.getTime()-a)/(b-a)*564;return d>=pontos[0].dt&&d<=pontos[pontos.length-1].dt?'<line x1="'+xx.toFixed(1)+'" y1="15" x2="'+xx.toFixed(1)+'" y2="124" stroke="#d6a34a" stroke-dasharray="3 4" opacity=".75"><title>OS '+x.os+'</title></line>':'';}).join('');
+  grafico='<svg viewBox="0 0 600 145" role="img" aria-label="Evolução dos registros de KM por litro com marcadores de manutenção" class="manut-main-svg"><line x1="18" y1="116" x2="582" y2="116" stroke="#626875" opacity=".5"/>'+markers+'<path d="'+path+'" fill="none" stroke="#e05260" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>'+coords.map(p=>'<circle cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="3.5" fill="#e05260"/>').join('')+'<text x="18" y="138" fill="#9ca3af" font-size="9">Registros Globus disponíveis</text><text x="582" y="138" text-anchor="end" fill="#9ca3af" font-size="9">KM/L</text></svg>';
+ }
+ return '<div class="manut-main"><div class="manut-main-top"><div><span class="manut-eyebrow">VEÍCULO 2003 · RELATÓRIO 01/07 A 07/12/2026</span><strong>Manutenção × comportamento do consumo</strong><small>OS mecânicas são marcadas na linha temporal para investigar coincidências com alterações do KM/L.</small></div><div class="manut-count"><b>16</b><span>ORDENS DE SERVIÇO</span></div></div><div class="manut-chart-wrap">'+grafico+'<div class="manut-legend"><span><i></i> KM/L Globus</span><span><i class="os-dot"></i> Intervenção mecânica</span></div></div><div class="manut-main-bottom"><span>27 execuções/itens registrados no relatório · 16 OS</span><button type="button" class="manut-toggle" aria-expanded="false" onclick="alternarDetalhesManutencao(this)"><span class="manut-toggle-label">Expandir análises</span> <b>⌄</b></button></div></div><div id="manutencaoDetalhes" class="manut-details" hidden><div class="manut-grid">'+grupos.map((g,i)=>'<article class="manut-card"><span class="manut-card-index">0'+(i+1)+'</span><h4>'+g[0]+'</h4><p>'+g[2]+'</p>'+(i<3?barras.split('</div>').slice(i,i+1).join('</div>')+'</div>':'<div class="manut-card-total">16 <small>OS documentadas</small></div>')+'</article>').join('')+'</div><section class="manut-timeline"><h4>Histórico cronológico das ordens de serviço</h4>'+eventos+'</section><p class="manut-caveat">A coincidência temporal entre manutenção e consumo não comprova causalidade. A OS 0067129 tem 34 dias entre abertura e execução; a OS 0069843, 11 dias; isso não comprova imobilização. A OS 0070715 não informa data de execução. O gráfico só apresenta comparação quando há registros válidos de KM/L.</p></div>';
+}
+
 function renderNivel2(p) {
   const v=FROTA.find(x=>x.p===p);
   if(!v) return '<div class="sem-dados">Veículo não encontrado.</div>';
@@ -3647,7 +3699,7 @@ function renderNivel2(p) {
     rastreadorHtml='<div class="aba-vehicle-empty"><b>Relatório de rastreador não disponível para este veículo/período.</b><span>Sem cobertura documentada, a quilometragem não será estimada nem tratada como zero.</span></div>';
   }
   return `<div class="aba-vehicle-dashboard">
-    <section class="aba-vehicle-panel aba-panel-maintenance"><header><div><span class="aba-vehicle-index">01</span><div><h3>Manutenção mecânica</h3><p>Serviços, falhas e intervenções realizadas</p></div></div><span class="aba-vehicle-source">HISTÓRICO</span></header><div class="aba-vehicle-empty"><b>Histórico de manutenção ainda não recebido.</b><span>Quando você enviar ordens de serviço, revisões, peças substituídas, datas e quilometragens, os registros serão organizados cronologicamente e convertidos em indicadores de recorrência e evolução.</span></div><div class="aba-vehicle-foot">Leituras previstas: ocorrências por sistema · intervalo entre intervenções · reincidência de defeitos</div></section>
+    <section class="aba-vehicle-panel aba-panel-maintenance"><header><div><span class="aba-vehicle-index">01</span><div><h3>Manutenção mecânica</h3><p>Serviços, falhas e intervenções realizadas</p></div></div><span class="aba-vehicle-source">HISTÓRICO</span></header>${renderManutencaoVeiculo(p,fills)}<div class="aba-vehicle-foot">Análise investigativa: os eventos mecânicos são cruzados com o consumo Globus; correlação não é tratada como causa comprovada.</div></section>
     <section class="aba-vehicle-panel aba-panel-driving"><header><div><span class="aba-vehicle-index">02</span><div><h3>Condução</h3><p>Escala e responsabilidade por motorista</p></div></div><span class="aba-vehicle-source">ESCALA</span></header><div class="aba-vehicle-empty"><b>Escala de motoristas ainda não recebida para este veículo.</b><span>Com os períodos e nomes da escala, será possível relacionar cada motorista aos intervalos de consumo e aos dados de operação, respeitando a cobertura disponível.</span></div><div class="aba-vehicle-foot">Leituras previstas: motorista por período · consumo por responsabilidade · mudanças de padrão</div></section>
     <section class="aba-vehicle-panel aba-panel-tracker"><header><div><span class="aba-vehicle-index">03</span><div><h3>Rastreador</h3><p>Movimentação, cobertura e qualidade do sinal</p></div></div><span class="aba-vehicle-source">TELEMETRIA</span></header>${rastreadorHtml}</section>
     <section class="aba-vehicle-panel aba-panel-fuel"><header><div><span class="aba-vehicle-index">04</span><div><h3>Abastecimentos</h3><p>Globus · consumo e evolução por período</p></div></div><span class="aba-vehicle-source">GLOBUS</span></header>${abastecimentoHtml}</section>
