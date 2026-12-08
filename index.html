@@ -1292,6 +1292,20 @@ body.aba-auth-required .page{visibility:hidden;pointer-events:none}
 #modalDrill .drill-semana-head{align-items:center!important;gap:8px!important}
 #modalDrill .aba-global-period{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:0 0 22px!important}
 #modalDrill .aba-global-period>span{font-size:9px;color:#969daa}
+
+/* Somente remover a superfície cinza dos cards semanais; manter estrutura e layout originais. */
+#modalDrill .drill-grid.monthly-weeks-grid .drill-semana{
+ background:transparent!important;
+ border:0!important;
+ box-shadow:none!important;
+ transform:none!important;
+}
+#modalDrill .drill-grid.monthly-weeks-grid .drill-semana:hover{
+ background:transparent!important;
+ border:0!important;
+ box-shadow:none!important;
+ transform:none!important;
+}
 </style>
 </head>
 <body>
@@ -3847,7 +3861,7 @@ function renderCardSemanaMes(semana, ref, mesKey, parcial=false, tituloSemana=''
   const key=chaveDiaDrill(inicio);
   const rotulo=dataLabel(inicio)+' – '+dataLabel(fim);
   return `<div class="drill-semana" onclick="drillAbrirSemana('${key}')">
-    <div class="drill-semana-head"><div class="drill-semana-heading"><b>${tituloSemana||rotulo}</b><span class="drill-semana-data">${rotulo}${parcial?' · PARCIAL':''}</span><span class="drill-semana-fills">${r.abast} abastecimento(s)</span></div>
+    <div class="drill-semana-head"><div class="drill-semana-heading"><b>${tituloSemana||rotulo}</b><span class="drill-semana-data">${rotulo}${parcial?' · PARCIAL':''}</span></div><span class="drill-semana-fills">${r.abast} abastecimento(s)</span></div>
     <div class="drill-semana-km" style="color:${r.kmL==null?'var(--tx2)':st.cls==='ps-acima'?'#64b5f6':st.cls==='ps-abaixo'?'#e05252':'#38a169'}">${r.kmL!=null?fmt3safe(r.kmL):'Dados insuficientes'}<span class="un">km/L na semana</span></div>
     ${renderMiniDiasSemana(semana,ref,mesKey)}
     <div class="drill-semana-meta">
