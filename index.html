@@ -1004,6 +1004,14 @@ body.aba-auth-required .page{visibility:hidden;pointer-events:none}
 @media(max-width:900px){.aba-vehicle-dashboard{grid-template-columns:1fr}.aba-panel-fuel{grid-column:auto}}
 @media(max-width:600px){.aba-vehicle-panel{padding:8px 0}.aba-vehicle-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.aba-panel-fuel .monthly-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
+/* Modal de detalhes do veículo — superfície de vidro */
+#modalDrill.modal-overlay{background:rgba(4,6,10,.3);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+#modalDrill .modal{background:rgba(13,15,20,.72);border:1px solid rgba(255,255,255,.13);border-radius:18px;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:0 30px 100px rgba(0,0,0,.42)}
+#modalDrill .modal-head{background:rgba(12,14,19,.48);border-bottom:1px solid rgba(255,255,255,.1);padding:17px 24px}
+#modalDrill .modal-title{font-size:16px;color:#fff}
+#modalDrill .modal-sub{font-size:10px;color:#aeb4bf}
+#modalDrill .modal-body{background:transparent;color:#f4f4f5;padding:18px 24px 24px}
+@media(max-width:650px){#modalDrill.modal-overlay{padding:8px}#modalDrill .modal{max-height:96vh}#modalDrill .modal-head{padding:14px 16px}#modalDrill .modal-body{padding:14px 16px 18px}}
 /* MANUTENÇÃO — gráficos sem cartões e camadas de detalhe */
 .manut-main{border:0;border-radius:0;background:transparent;overflow:visible}
 .manut-main-top{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:4px 0 8px}
