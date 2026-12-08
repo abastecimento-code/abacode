@@ -1307,32 +1307,46 @@ body.aba-auth-required .page{visibility:hidden;pointer-events:none}
  transform:none!important;
 }
 
-/* GRID ADAPTATIVO — distribui o conteúdo conforme volume e largura disponível */
+/* GRID DOS TÓPICOS — duas colunas fixas de leitura; nunca três tópicos lado a lado */
 #modalDrill .aba-vehicle-dashboard{
  display:grid!important;
- grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))!important;
- grid-template-areas:none!important;
- grid-auto-flow:row dense!important;
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ grid-template-areas:
+  "evolution quantity"
+  "driving tracker"
+  "maintenance maintenance"!important;
+ grid-auto-flow:row!important;
  align-items:start!important;
- gap:clamp(22px,3vw,38px) clamp(22px,4vw,56px)!important;
+ gap:clamp(22px,3vw,36px) clamp(22px,3vw,42px)!important;
 }
-#modalDrill .aba-vehicle-panel{min-width:0!important;width:100%!important;align-self:start!important}
-#modalDrill .aba-panel-evolution,#modalDrill .aba-panel-quantity,#modalDrill .aba-panel-driving,#modalDrill .aba-panel-tracker{grid-area:auto!important;grid-column:auto!important}
-#modalDrill .aba-panel-maintenance,#modalDrill .aba-panel-fuel{grid-column:1/-1!important}
-#modalDrill .monthly-weeks-grid{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr))!important;align-items:stretch!important;gap:14px!important}
-#modalDrill .drill-semana{min-width:0!important;width:100%!important;height:100%!important;display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;grid-template-areas:"head head" "km days" "meta meta" "status status"!important;column-gap:12px!important;align-content:start!important}
-#modalDrill .drill-semana-head{grid-area:head!important;min-width:0!important}
-#modalDrill .drill-semana-km{grid-area:km!important;min-width:0!important;align-self:center!important;white-space:nowrap!important}
-#modalDrill .drill-week-days{grid-area:days!important;min-width:0!important;width:100%!important;margin:3px 0 10px!important}
-#modalDrill .drill-semana-meta{grid-area:meta!important;min-width:0!important}
-#modalDrill .drill-semana>div:last-child{grid-area:status!important}
+#modalDrill .aba-vehicle-panel{
+ grid-area:auto!important;grid-column:auto!important;
+ min-width:0!important;width:100%!important;
+ align-self:stretch!important;
+}
+#modalDrill .aba-panel-evolution{grid-area:evolution!important}
+#modalDrill .aba-panel-quantity{grid-area:quantity!important}
+#modalDrill .aba-panel-driving{grid-area:driving!important}
+#modalDrill .aba-panel-tracker{grid-area:tracker!important}
+#modalDrill .aba-panel-maintenance{grid-area:maintenance!important}
+#modalDrill .aba-panel-fuel{grid-column:1/-1!important}
+#modalDrill .monthly-weeks-grid{
+ display:grid!important;
+ grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr))!important;
+ align-items:stretch!important;gap:14px!important;
+}
 #modalDrill .monthly-flow-chart{width:100%!important;min-width:0!important;overflow:hidden!important}
 #modalDrill .monthly-flow-chart svg{display:block!important;width:100%!important;min-width:0!important;max-width:100%!important;height:auto!important}
 #modalDrill .aba-chart-scroll{overflow:hidden!important}
 #modalDrill .aba-evolution-svg{width:100%!important;min-width:0!important;max-width:100%!important}
-@media(max-width:900px){#modalDrill .aba-vehicle-dashboard{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))!important}}
-@media(max-width:620px){#modalDrill .aba-vehicle-dashboard{grid-template-columns:minmax(0,1fr)!important;gap:24px!important}#modalDrill .aba-panel-maintenance,#modalDrill .aba-panel-fuel{grid-column:1!important}#modalDrill .monthly-weeks-grid{grid-template-columns:minmax(0,1fr)!important}#modalDrill .drill-semana{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"head" "km" "days" "meta" "status"!important}#modalDrill .drill-week-days{grid-area:days!important}}
-
+@media(max-width:760px){
+ #modalDrill .aba-vehicle-dashboard{
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-template-areas:"evolution" "quantity" "driving" "tracker" "maintenance"!important;
+  gap:24px!important;
+ }
+ #modalDrill .aba-panel-fuel{grid-column:1!important}
+}
 </style>
 </head>
 <body>
